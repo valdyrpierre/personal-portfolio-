@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuro Unit Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a clinical study notebook. Sticky top bar with mode + deck switches; one centered 760px column of cards below. */
+:root{
+  --bg:#f3f5f8;
+  --surface:#ffffff;
+  --ink:#1b2333;
+  --muted:#5b6478;
+  --line:#d9dee8;
+  --accent:#2747d6;
+  --accent-soft:#e6eafc;
+  --right:#17803d;
+  --right-soft:#e3f4e8;
+  --wrong:#c2341f;
+  --wrong-soft:#fbe7e3;
+  --d1:#2747d6; --d2:#b4530b; --d3:#0f7d74; --d4:#8a2fb3;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141c; --surface:#181e29; --ink:#e7ebf3; --muted:#9aa3b6; --line:#2a3242;
+    --accent:#8ea2ff; --accent-soft:#232c4d; --right:#5fd18a; --right-soft:#16301f; --wrong:#ff8a75; --wrong-soft:#3a1d18;
+    --d1:#8ea2ff; --d2:#f0a35e; --d3:#4fd1c3; --d4:#d18cf2;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141c; --surface:#181e29; --ink:#e7ebf3; --muted:#9aa3b6; --line:#2a3242;
+  --accent:#8ea2ff; --accent-soft:#232c4d; --right:#5fd18a; --right-soft:#16301f; --wrong:#ff8a75; --wrong-soft:#3a1d18;
+  --d1:#8ea2ff; --d2:#f0a35e; --d3:#4fd1c3; --d4:#d18cf2;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:800px;margin:0 auto;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand h1{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:14px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.seg{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.seg[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg[aria-pressed="true"]{color:#10141c}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .seg[aria-pressed="true"]{color:#10141c}}
+.chip{font-size:13px;padding:5px 11px}
+main{max-width:800px;margin:0 auto;padding:20px 16px 80px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tag{display:inline-block;font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;border:1px solid currentColor}
+.t1{color:var(--d1)}.t2{color:var(--d2)}.t3{color:var(--d3)}.t4{color:var(--d4)}
+.intro h2{font-size:24px;margin-bottom:6px}
+.intro p{margin:6px 0 0;color:var(--muted);max-width:65ch}
+.lesson{display:flex;flex-direction:column;gap:10px}
+.lesson h3{font-size:20px}
+.lesson p{margin:0;max-width:68ch}
+.lesson ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.box{border-radius:10px;padding:12px 14px;border-left:4px solid}
+.box b.lbl{display:block;font-family:var(--display);font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.pic{background:var(--accent-soft);border-color:var(--accent)}
+.pic b.lbl{color:var(--accent)}
+.hook{background:var(--right-soft);border-color:var(--right)}
+.hook b.lbl{color:var(--right)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tw{overflow-x:auto}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--display);font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.deckhead{display:flex;align-items:center;gap:10px;margin-top:8px}
+.deckhead h2{font-size:22px}
+/* flashcards */
+.stats{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.stats b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.flip{perspective:1200px;min-height:300px}
+.flip-in{position:relative;width:100%;min-height:300px;transition:transform .45s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px;overflow:auto}
+.back{transform:rotateY(180deg)}
+.front .q{font-family:var(--display);font-size:24px;font-weight:700;margin:auto 0;text-wrap:balance}
+.hint{color:var(--muted);font-size:14px}
+.back .a{font-family:var(--display);font-size:20px;font-weight:700}
+.back p{margin:0}
+@media (prefers-reduced-motion: reduce){.flip-in,.bar i{transition:none}}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 16px;font-weight:600}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.good{border-color:var(--right);color:var(--right)}
+.btn.bad{border-color:var(--wrong);color:var(--wrong)}
+.btn:disabled{opacity:.45;cursor:default}
+/* quiz */
+.qtext{font-size:19px;font-weight:600;margin:10px 0 14px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:11px 14px}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-family:var(--display);font-weight:800;min-width:20px;color:var(--muted)}
+.opt.right{border-color:var(--right);background:var(--right-soft)}
+.opt.wrong{border-color:var(--wrong);background:var(--wrong-soft)}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.fb .verdict{font-family:var(--display);font-size:20px;font-weight:800}
+.fb .verdict.ok{color:var(--right)}
+.fb .verdict.no{color:var(--wrong)}
+.fb p{margin:0}
+.why{border-radius:10px;padding:12px 14px}
+.why.ok{background:var(--right-soft)}
+.why.no{background:var(--wrong-soft)}
+.why b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.03em;font-family:var(--display)}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+summary{font-weight:600;cursor:pointer}
+details ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.score{font-family:var(--display);font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.missed{display:flex;flex-direction:column;gap:12px}
+.missed .m{border-left:4px solid var(--wrong);padding:4px 0 4px 12px}
+.missed .m p{margin:2px 0}
+.muted{color:var(--muted)}
+.jump{display:flex;gap:6px;flex-wrap:wrap}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.bucket{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:14px 10px;font-weight:700;font-family:var(--display)}
+.bucket:hover:not(:disabled){border-color:var(--accent)}
+.bucket.right{border-color:var(--right);background:var(--right-soft)}
+.bucket.wrong{border-color:var(--wrong);background:var(--wrong-soft)}
+.bucket:disabled{cursor:default}
+.opt.chosen{border-color:var(--accent);background:var(--accent-soft)}
+textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+#clock.low{color:var(--d2)}#clock.over{color:var(--wrong)}
+.box.def{background:var(--bg);border-color:var(--ink)}
+.box.def b.lbl{color:var(--ink)}
+.back-term{font-family:var(--display);font-size:15px;font-weight:700;color:var(--muted)}
+.tipline{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand"><h1>Neuro Unit Study Guide</h1><span>Pathophysiology · Dr. Mar's 4 decks</span></div>
+    <div class="row" role="group" aria-label="Mode">
+      <button class="seg" data-mode="cards" id="m-cards">1. Flashcards</button>
+      <button class="seg" data-mode="quiz" id="m-quiz">2. Quiz</button>
+      <button class="seg" data-mode="sort" id="m-sort">3. Which one?</button>
+      <button class="seg" data-mode="exam" id="m-exam">4. Exam simulation</button>
+    </div>
+    <div class="row" role="group" aria-label="Deck filter" id="deckrow"></div>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+const DECKS = {
+  1:{name:"Neural Organization", full:"Organization & Control of Neural Function"},
+  2:{name:"Sensation, Pain & Temp", full:"Somatosensory Function, Pain, Headache & Temperature"},
+  3:{name:"Motor Disorders", full:"Disorders of Motor Function"},
+  4:{name:"Brain Disorders", full:"Disorders of Brain Function"}
+};
+
+/* ---------------- FLASHCARDS ---------------- */
+// [deck, front, answer, simple explanation, memory tip]
+const CARDS = [
+[1,"CNS vs. PNS","CNS = brain + spinal cord. PNS = all nerves outside them.","The CNS is headquarters that processes information. The PNS carries messages in (sensory) and out (motor).","Central = center of the body; Peripheral = periphery, the edges."],
+[1,"Afferent vs. efferent","Afferent = toward the CNS (sensory). Efferent = away from the CNS (motor).","Feeling a pinprick travels afferent; telling your hand to move travels efferent.","Afferent Arrives; Efferent Exits."],
+[1,"The nervous system as a 3-step system","Input → Processing → Output","Input (PNS sensory) → processing (CNS) → output (motor to effector organs). A deficit can come from any of the three.","Sense → think → act."],
+[1,"What do glial cells do?","Support and protect neurons.","CNS glia: astrocytes, oligodendrocytes, microglia. PNS glia: Schwann cells, satellite cells.","Glia = Greek for 'glue': they hold the system together."],
+[1,"Neuron parts and jobs","Dendrites receive → cell body integrates → axon conducts → terminal signals.","Information flows in one direction through the neuron.","Receive, decide, carry, send."],
+[1,"Depolarization","Na⁺ moves INTO the cell; membrane becomes less negative and the signal travels.","Sodium rushing in flips the inside charge and fires the action potential.","Sodium Storms in."],
+[1,"Repolarization","K⁺ moves OUT of the cell; membrane returns toward rest.","Potassium leaving restores the negative inside so the neuron can fire again.","Potassium Pops out."],
+[1,"How does a neuron signal 'stronger'?","By firing action potentials more often (higher frequency).","Each action potential is the same size; intensity is coded by how many come per second.","Louder = faster clicks, not bigger clicks."],
+[1,"Electrical vs. chemical synapse","Electrical = ions pass through gap junctions. Chemical = neurotransmitter crosses the cleft and binds a receptor.","Electrical is direct cell-to-cell; chemical uses a messenger molecule.","Gap junction = open doorway; chemical = mailing a letter."],
+[1,"EPSP vs. IPSP","EPSP = partial depolarization (closer to firing). IPSP = hyperpolarization (less excitable).","The neuron adds them all up (summation) to decide whether to fire.","E = Excite, I = Inhibit."],
+[1,"Why is brain tissue so vulnerable?","Uses ~20% of the body's O₂, can't store O₂, needs continuous glucose.","With no backup supply, the brain fails within minutes when flow stops.","No battery; must stay plugged in."],
+[1,"Dorsal vs. ventral spinal cord","Dorsal (posterior) = sensory in. Ventral (anterior) = motor out.","Sensory fibers enter through dorsal roots; lower motor neurons leave through ventral roots.","Dorsal = Detect; Ventral = moVe."],
+[1,"5 steps of the reflex arc","Stimulus (receptor) → sensory afferent → spinal cord integration → motor efferent → response.","Some reflexes finish at the spinal cord before the brain knows.","Hand off the hot stove before 'ouch.'"],
+[1,"Cerebellum's job","Coordination, smooth movement, posture.","It fine-tunes movement; it does not start it.","Cerebellum = balance and grace."],
+[1,"Diencephalon parts","Thalamus and hypothalamus: integration and homeostasis.","Thalamus relays sensation to the cortex; hypothalamus controls temperature, hunger, hormones.","Hypothalamus = home thermostat."],
+[1,"Brainstem's job","Vital functions (breathing, heart rate) and pathway connections.","Every signal between brain and body passes through it.","Brainstem = life support."],
+[1,"Frontal lobe","Voluntary movement, planning and judgment, speech production.","Damage can cause weakness, poor judgment, or trouble producing speech.","Frontal = forward planning."],
+[1,"Parietal lobe","Body sensation (somatic sensory) and spatial awareness.","It maps touch and knows where your body is in space.","Parietal = position."],
+[1,"Temporal lobe","Hearing, memory, language comprehension.","It sits by the ears (temples).","Temporal = by the temples = hearing."],
+[1,"Occipital lobe","Visual processing.","Located at the back of the head.","Occipital = optics."],
+[1,"Sensory cranial nerves (slide examples)","I Olfactory, II Optic, VIII Vestibulocochlear","Smell, vision, hearing/balance: input only.","'Some Say Marry Money…' I, II, VIII = S."],
+[1,"Mixed cranial nerves (slide examples)","V Trigeminal, VII Facial, X Vagus","Each carries both sensory and motor fibers.","V, VII, X = 'Big Brother, Big Brains.'"],
+[1,"Motor cranial nerves (slide examples)","III Oculomotor, XI Accessory, XII Hypoglossal","Eye movement/pupil, neck/shoulder muscles, tongue.","III squeezed = blown pupil (Deck 4)."],
+[1,"Purpose of the blood–brain barrier","Keep a stable chemical environment for neurons.","Water, O₂, CO₂ cross easily; most other substances are controlled.","BBB = bouncer."],
+[1,"Sympathetic vs. parasympathetic","Sympathetic = fight or flight. Parasympathetic = rest and restore.","Sympathetic raises heart rate and metabolism under threat; parasympathetic supports digestion and recovery.","Para = 'rest and digest.'"],
+[1,"Autonomic neurotransmitter pattern","All preganglionic = ACh. Parasympathetic postganglionic = ACh. Sympathetic postganglionic = mainly norepinephrine.","Only the last sympathetic step uses norepinephrine.","Fight-or-flight runs on norepinephrine."],
+
+[2,"Three steps of somatosensation","Detect (receptors) → Transmit (first-order neurons) → Interpret (cortex).","The brain can only feel what reaches it through an intact pathway.","Sense it, send it, make sense of it."],
+[2,"Sensory relay chain","1st-order neuron → 2nd-order neuron → thalamus → 3rd-order neuron → cortex","The thalamus is the relay station before the cortex.","3 neurons, 1 thalamus stop."],
+[2,"Four sensory modalities","Touch, temperature, body position (proprioception), pain (nociception).","Proprioception = knowing where your limbs are without looking.","T-T-P-P."],
+[2,"Three components of pain","Sensory, emotional (limbic system), autonomic (brainstem).","Pain can raise heart rate, cause sweating, raise BP, and cause fear.","Pain hurts the body, the feelings, and the vitals."],
+[2,"A-delta fibers","Fast, sharp, well-localized pain.","The first quick 'ouch' you can point to.","A = Alert."],
+[2,"C fibers","Slow, dull, aching or burning pain.","The lingering ache after an injury.","C = Crawling slow."],
+[2,"Gate control theory","Input at the spinal cord can amplify or block pain signals.","Rubbing a bump can reduce pain by 'closing the gate.'","Gate at the spinal cord."],
+[2,"Descending pain control","The brain sends inhibitory signals down to the spinal cord.","Your brain can turn pain down from the top.","Top-down volume knob."],
+[2,"Endogenous opioids","Endorphins, enkephalins, dynorphins.","The body's own painkillers.","'Endo' = made inside."],
+[2,"Pain threshold","The point where a stimulus is first perceived as painful.","When 'pressure' becomes 'pain.'","Threshold = doorway."],
+[2,"Pain tolerance","The most pain a person is willing or able to endure before wanting relief.","Varies by person; different from threshold.","Tolerance = how long you can stay in the room."],
+[2,"Nociceptive pain","Receptors activated by actual or threatened tissue injury (incision, sprain, burn).","The pain system is working correctly; there is real damage.","Fire → alarm rings."],
+[2,"Neuropathic pain","Pain from injured or malfunctioning nerves; burning, shooting, electric, tingling.","The wiring itself is faulty, so pain occurs without new tissue injury.","Alarm wiring is broken."],
+[2,"Cutaneous pain","Skin or subcutaneous tissue; sharp and well localized.","Like a paper cut.","Cutaneous = cutis = skin."],
+[2,"Deep somatic pain","Muscle, joints, tendons; aching or throbbing.","Like a sprained ankle.","Deep = the ache under the skin."],
+[2,"Visceral pain","Internal organs; diffuse, poorly localized; from stretching, distention, ischemia.","Hard to point to; it feels 'somewhere in there.'","Viscera = guts."],
+[2,"Referred pain","Organ pain felt in another area that shares spinal segments.","Common example (not on slides): heart pain felt in the left arm.","Same spinal 'address,' wrong mailbox."],
+[2,"Allodynia","A normally nonpainful stimulus becomes painful (e.g., clothing touching skin).","The nervous system misreads gentle touch as pain.","Allo = other: a harmless thing hurts."],
+[2,"Hyperalgesia","A painful stimulus produces an exaggerated pain response.","The pain volume is turned up too high.","Hyper = too much."],
+[2,"Analgesia","A normally painful stimulus is not felt as painful.","Absence of pain.","An- = without."],
+[2,"Trigeminal neuralgia","Brief, severe, shock-like facial pain along CN V branches; light touch triggers it.","Neuropathic pain of the trigeminal nerve.","CN V = face."],
+[2,"Postherpetic neuralgia","Persistent burning, hypersensitive nerve pain after shingles.","The virus damaged the nerve; the pain outlasts the rash.","Herpes zoster → herpetic."],
+[2,"Phantom limb pain","Pain felt in an amputated body part.","Proves pain is created and interpreted by the nervous system. It is real pain.","The brain's map of the limb still exists."],
+[2,"Migraine","Usually one side, throbbing; nausea, photophobia, sometimes aura.","Light and noise make it worse.","Migraine = throb + light hurts."],
+[2,"Tension-type headache","Usually both sides; pressure or 'tight band'; face, jaw, or neck tension.","Feels like a tight hat.","Tension = band."],
+[2,"Cluster headache","Excruciating, one side, behind one eye; tearing and nasal symptoms on that side.","Autonomic signs on the same side as the pain.","Cluster = one eye + tears."],
+[2,"Headache red flags","Sudden/severe/different; new neuro deficits; trauma, fever + stiff neck; change from usual pattern.","These suggest something serious (bleed, infection, mass).","'Worst' or 'new' = worry."],
+[2,"Pain assessment areas","Quality, location & radiation, severity & function, pattern.","The patient is the primary source of information.","Q-L-S-P."],
+[2,"Acute vs. chronic pain","Acute: new, tied to injury, often with tachycardia. Chronic: months, with fatigue and sleep problems.","Acute warns of injury; chronic persists beyond healing.","Acute = alarm; chronic = constant."],
+[2,"Heat production vs. heat loss","Production: metabolism, muscle activity. Loss: radiation, conduction, convection, evaporation.","The hypothalamus balances the two.","Body temp = heat in − heat out."],
+[2,"Fever mechanism","Inflammatory signals → prostaglandin E₂ → hypothalamic set point rises → body heats to the new set point.","The thermostat is turned up on purpose.","Fever = set point MOVED."],
+[2,"Why chills during fever?","The body is below the new, higher set point, so it feels cold while the temperature rises.","Shivering generates heat to reach the new target.","Thermostat says 75, room is 70 → you feel cold."],
+[2,"Hyperthermia","Set point is normal; heat gain exceeds the body's ability to lose heat.","Examples: heat exhaustion, heatstroke, malignant hyperthermia, neuroleptic malignant syndrome.","Thermostat didn't move; the room is overheating."],
+[2,"Hypothermia","Core temperature below 35 °C (95 °F); metabolism and function slow.","Poor coordination, slurred speech, confusion; slow, weak, irregular pulse and breathing.","Cold = everything slows."],
+
+[3,"Motor framework (4 steps)","Command (UMN) → final pathway (LMN) → connection (NMJ, ACh) → movement (muscle, refined by cerebellum and basal ganglia).","Find which link is broken to localize the problem.","Manager → foreman → walkie-talkie → crew."],
+[3,"Motor unit","One lower motor neuron plus all the muscle fibers it innervates.","The final common pathway for movement.","One boss + his whole crew."],
+[3,"UMN lesion signs","Weakness, spasticity (↑ tone), hyperreflexia.","Reflexes remain but lose the brain's calming control.","UMN = everything Up."],
+[3,"LMN lesion signs","Weakness/paralysis, flaccidity (↓ tone), hypo/areflexia, fasciculations, atrophy.","The muscle loses its nerve supply.","LMN = everything Low."],
+[3,"Paresis vs. paralysis","Paresis = weakness. Paralysis = complete loss of movement.","-plegia also means paralysis (paraplegia, tetraplegia).","Paresis = partial."],
+[3,"NMJ sequence","Nerve impulse → ACh released → ACh binds receptor → muscle contracts.","If ACh release or binding fails, the nerve fires but the muscle stays weak.","ACh = the key; receptor = the lock."],
+[3,"Myasthenia gravis mechanism","Autoantibodies reduce functional ACh receptors at the NMJ.","Fewer locks, so fewer keys work.","MG = Muscles Get tired."],
+[3,"Myasthenia gravis pattern","Weakness worsens with repeated activity and improves with rest.","Bulbar or respiratory weakness threatens swallowing and breathing.","Priority = airway and ventilation."],
+[3,"Muscular atrophy","Disuse makes normally innervated muscle fibers shrink and weaken.","The nerve is fine; the muscle just isn't used (e.g., a cast).","Atrophy = 'not fed.'"],
+[3,"Muscular dystrophy","Inherited, progressive muscle degeneration with fiber injury, atrophy, necrosis.","A genetic muscle disease.","Dystrophy = defective (inherited)."],
+[3,"Peripheral nerve injury recovery","Better if crushed (not severed) and close to the target. Schwann cells support regrowth.","The part distal to the injury degenerates first.","Crushed > cut."],
+[3,"Mononeuropathy","One nerve or region: trauma, compression, local infection.","Example: carpal tunnel.","Mono = one."],
+[3,"Polyneuropathy","Many nerves, often symmetric; starts distally (longest axons first).","Begins in the feet and hands.","Poly = many; stocking-glove."],
+[3,"Guillain–Barré syndrome","Acute immune-mediated peripheral neuropathy (often demyelinating): rapid, symmetric, ascending weakness; reflexes reduced or absent.","Can reach breathing muscles and autonomic function.","GBS climbs; watch the breathing."],
+[3,"Cerebellar dysfunction","Ataxia, decomposition of movement, tremor during purposeful movement.","The problem is coordination, not strength.","Drunk-like movements."],
+[3,"Basal ganglia role","Deep nuclei that control and organize learned, automatic movement.","Damage alters tone, posture, and amount of movement.","Start button + volume knob."],
+[3,"Tremor","Rhythmic involuntary oscillating movement.","Shaking.","Tremor = tremble."],
+[3,"Chorea","Irregular, rapid, writhing or dance-like movements.","Uncontrolled flowing movements.","Chorea = choreography."],
+[3,"Dystonia","Sustained or simultaneous contractions causing abnormal postures.","Twisted, held positions.","Dys-tone = bad tone."],
+[3,"Bradykinesia","Slowness and reduced amplitude of voluntary movement.","Small, slow movements.","Brady = slow; kinesia = movement."],
+[3,"Parkinson disease mechanism","Degeneration of the nigrostriatal dopamine pathway → low dopamine in the basal ganglia.","Not enough dopamine to start and smooth movement.","Low dopamine = stuck start button."],
+[3,"Parkinson disease signs","Bradykinesia, rigidity, resting tremor, impaired postural reflexes.","Slow, hard to start; falls are a major risk.","TRAP."],
+[3,"ALS","Degeneration of both UMN and LMN: spasticity/hyperreflexia plus atrophy/fasciculations.","Progresses to speech, swallowing, and breathing.","ALS = All motor neurons."],
+[3,"Multiple sclerosis","Immune-mediated CNS demyelination; slowed or failed conduction; symptoms vary by lesion.","Weakness, sensory changes, vision problems, coordination problems.","MS = Main (central) wiring."],
+[3,"MS vs. GBS","MS = CNS myelin. GBS = peripheral nerves.","Same word (demyelination), different location.","Inside the house vs. outside wires."],
+[3,"Paraplegia vs. tetraplegia","Paraplegia: lower body (thoracic, lumbar, sacral). Tetraplegia: all four limbs (cervical).","The level of injury determines what is lost.","Tetra = 4."],
+[3,"Central cord syndrome","Arms more impaired than legs.","An incomplete spinal cord injury pattern.","Central = closest to arms' fibers."],
+[3,"Anterior cord syndrome","Motor and pain/temperature lost more than posterior-column functions.","Proprioception and vibration are relatively spared.","Front of cord = motor + pain."],
+[3,"Brown-Séquard syndrome","Hemisection: same-side motor and proprioception loss; opposite-side pain and temperature loss.","Half the cord is cut.","Same side: move/position. Other side: pain/temp."],
+[3,"Why high SCI threatens breathing","Interrupts descending motor pathways → weak respiratory muscles → can't ventilate, cough, or clear secretions.","Higher injury = greater risk.","Higher = harder to breathe."],
+
+[4,"Four mechanisms of brain injury","Energy failure, swelling & pressure, focal injury, electrical/infectious.","Most brain disorders fit one or more of these.","Fuel, pressure, spot, spark/bug."],
+[4,"Earliest sign of declining brain function","Change in level of consciousness: inattention, mild confusion, disorientation.","Often appears before dramatic motor findings.","Confusion = check-engine light."],
+[4,"LOC progression","Lethargy → obtundation → stupor → coma.","Each step = less responsive.","Let Our Students Cram."],
+[4,"Hypoxia vs. ischemia","Hypoxia = low O₂ with blood flow maintained. Ischemia = reduced or stopped blood flow (O₂ and glucose lost).","Both drop ATP → pumps fail → cells swell.","Empty truck vs. blocked road."],
+[4,"Excitotoxicity","Excess excitatory neurotransmitter → excess intracellular calcium → destructive processes → secondary damage.","Follows stroke, hypoglycemia, trauma, some degenerative diseases.","Too much 'go' burns the neuron."],
+[4,"Contents of the skull","Brain tissue + blood + CSF = fixed volume.","If one increases, the others must decrease; when that fails, ICP rises.","Full suitcase."],
+[4,"Why increased ICP is dangerous","Reduces cerebral blood flow, compresses tissue, can cause herniation.","Pressure pushes back against incoming arterial blood.","Pressure in = blood out."],
+[4,"Central herniation","Affects the reticular activating system and corticospinal tracts → altered LOC, motor changes.","Brain pushed straight down.","Central = consciousness drops."],
+[4,"Uncal herniation","Compresses CN III → pupil dilation, weakness, progressive decline.","A new blown pupil is an emergency.","Uncal = unequal pupils."],
+[4,"Vasogenic edema","BBB dysfunction lets water and protein into the interstitial space.","Leaky vessels.","Vaso = vessel."],
+[4,"Cytotoxic edema","Energy failure causes fluid to build up inside cells.","Cells themselves swell.","Cyto = cell."],
+[4,"Interstitial edema","Fluid moves into central white matter; classic with hydrocephalus.","CSF pushed into brain tissue.","Hydrocephalus partner."],
+[4,"Communicating vs. noncommunicating hydrocephalus","Communicating = impaired CSF absorption. Noncommunicating = obstructed CSF flow.","Both increase CSF in the ventricles and can raise ICP.","Non = no flow."],
+[4,"Primary vs. secondary brain injury","Primary = at impact. Secondary = develops after (swelling, hypoxia, ischemia, infection).","Nurses prevent and catch secondary injury.","The hit vs. the aftermath."],
+[4,"Coup–contrecoup","Coup = injury at impact site. Contrecoup = injury on the opposite side.","The brain bounces inside the skull.","Hit front, bruise back too."],
+[4,"Epidural hematoma","Bleeding between skull and dura; associated with head injury and skull fracture.","Space-occupying bleed → ↑ ICP.","Epi = on top of the dura."],
+[4,"Subdural hematoma","Bleeding between dura and arachnoid, often from torn bridging veins.","Space-occupying bleed → ↑ ICP.","Sub = under the dura."],
+[4,"Cerebral blood supply","Internal carotid + vertebral arteries, linked by the circle of Willis.","Autoregulation keeps flow steady; CO₂, H⁺, O₂ change vessel tone.","Four pipes and a roundabout."],
+[4,"Ischemic vs. hemorrhagic stroke","Ischemic = vessel blocked (more common). Hemorrhagic = vessel ruptures.","Both injure brain by disrupting perfusion.","Clogged pipe vs. burst pipe."],
+[4,"TIA","Sudden focal neuro symptoms that resolve; a warning of ischemia.","'It went away' does not mean harmless.","Warning shot."],
+[4,"Ischemic penumbra","Tissue around the ischemic core: impaired but maybe not yet permanently injured.","The salvageable zone.","Wilted, not dead."],
+[4,"Major stroke risk factors","Hypertension, smoking, diabetes, hyperlipidemia, atrial fibrillation, carotid disease, age, family history.","Mostly vascular risks.","Pressure, smoke, sugar, fat, A-fib."],
+[4,"Dysarthria vs. aphasia","Dysarthria = can't physically form words. Aphasia = language itself impaired.","Ask: problem with the mouth or with language?","Arthr = articulation; A-phasia = absent speech/language."],
+[4,"Subarachnoid hemorrhage","Ruptured aneurysm bleeds into the subarachnoid space: sudden severe headache, meningeal irritation, deficits, ↑ ICP, seizures.","Hypertension and smoking are risk factors.","Worst headache of life."],
+[4,"Meningitis vs. encephalitis","Meningitis = meninges (headache, fever, stiff neck). Encephalitis = brain tissue (altered mental status, seizures, focal deficits).","Location explains the presentation.","Wrapping vs. contents."],
+[4,"Why benign brain tumors are dangerous","The skull can't expand: mass effect, edema, ↑ ICP.","Effects: headache, vomiting, decline, plus focal deficits.","No room in the box."],
+[4,"Seizure vs. convulsion","Seizure = abnormal cortical electrical discharge (sensory, motor, autonomic, psychic). Convulsion = whole-body motor seizure.","Not every seizure is a convulsion.","All convulsions are seizures, not vice versa."],
+[4,"Why seizures occur","↑ excitability (ion movement, permeability), ↓ inhibition, neurotransmitter imbalance; triggers: injury, genetics, metabolic, infection, tumor, trauma, stroke.","The cortex tips toward too much excitation.","Gas pedal stuck, brakes weak."],
+[4,"Focal vs. generalized seizures","Focal = starts in one region (may spread). Generalized = both hemispheres from the start (absence, atonic, myoclonic, tonic, tonic–clonic).","What it looks like tells you where it starts.","Spot fire vs. whole forest."],
+[4,"Status epilepticus","Continual or recurrent seizures without recovery; can cause death, including respiratory failure.","A neurologic emergency.","Seizure that won't stop."]
+];
+
+/* ---------------- QUIZ ---------------- */
+// {d, q, o:[options], a:index of correct, w:[explanation per option]}
+const QUIZ = [
+{d:1,q:"A sensory neuron carries information from a painful stimulus in the hand toward the spinal cord. This neuron is best described as:",o:["Efferent","Afferent","Postganglionic","Motor"],a:1,w:["Efferent fibers carry signals AWAY from the CNS (to muscles). This signal is going toward the CNS.","Correct. Afferent = arriving at the CNS. Sensory information from the hand travels toward the spinal cord.","Postganglionic describes autonomic fibers after a ganglion, heading to organs. It is not a sensory pathway.","Motor neurons are efferent; they send commands out to muscle, not sensation in."]},
+{d:1,q:"A patient can feel a painful stimulus in the foot but cannot voluntarily move the foot. Which broad pathway is most likely impaired?",o:["Sensory afferent pathway","Motor efferent pathway","Pain receptor only","Blood–brain barrier"],a:1,w:["The sensory pathway works, because the patient feels the pain.","Correct. Input is intact (they feel it), but output fails (they can't move). Output = motor efferent.","Pain receptors are working; the patient feels pain. And receptors don't control movement.","The BBB protects the brain's chemistry; it doesn't explain losing movement of one foot."]},
+{d:1,q:"The primary purpose of the blood–brain barrier is to:",o:["Increase glucose storage in neurons","Maintain a stable chemical environment for neural function","Speed all substances into brain tissue","Generate cerebrospinal fluid"],a:1,w:["Neurons don't store glucose well; that is part of why they're vulnerable.","Correct. The BBB controls what reaches neurons so their environment stays stable.","It does the opposite: it slows most substances, letting only water, O₂, and CO₂ pass easily.","CSF is made by the choroid plexus, not by the BBB."]},
+{d:1,q:"During depolarization of a neuron, which ion moves and in which direction?",o:["K⁺ moves inward","Na⁺ moves inward","Na⁺ moves outward","K⁺ moves outward"],a:1,w:["Potassium moves OUT, and that happens during repolarization.","Correct. Sodium rushes in, making the inside less negative so the signal travels.","Sodium moves in during depolarization, not out.","Potassium moving out is repolarization, the return toward rest."]},
+{d:1,q:"How does a neuron signal that a stimulus is stronger?",o:["It makes each action potential larger","It fires action potentials more frequently","It switches from Na⁺ to K⁺ channels","It stops releasing neurotransmitter"],a:1,w:["Action potentials are all the same size (all-or-none). Size doesn't encode strength.","Correct. Frequency conveys information: stronger stimulus = more action potentials per second.","Both ions are used in every action potential; switching doesn't encode strength.","Stopping neurotransmitter release would stop the message, not strengthen it."]},
+{d:1,q:"An inhibitory postsynaptic potential (IPSP) causes:",o:["Partial depolarization","Hyperpolarization, making the cell less excitable","An immediate action potential","Opening of gap junctions"],a:1,w:["Partial depolarization is an EPSP (excitatory).","Correct. IPSP = hyperpolarization; the inside gets more negative and the cell is less likely to fire.","IPSPs move the cell AWAY from firing.","Gap junctions are electrical synapses, unrelated to IPSPs."]},
+{d:1,q:"Why can interruption of cerebral oxygen delivery affect function so quickly?",o:["The brain stores oxygen for only an hour","The brain uses ~20% of the body's oxygen and cannot store it","The brain uses fat as its main fuel","The BBB blocks oxygen"],a:1,w:["The brain can't store oxygen at all, not even for an hour.","Correct. High demand + no reserve = function fails within minutes.","The brain depends on a continuous supply of glucose, not fat.","Oxygen passes the BBB easily."]},
+{d:1,q:"Which side of the spinal cord carries motor output?",o:["Dorsal","Ventral","Both equally","Neither; motor output leaves from the brain only"],a:1,w:["Dorsal = sensory input entering the cord.","Correct. Ventral (anterior) roots carry lower motor neurons out to muscle.","They have different jobs: dorsal sensory, ventral motor.","Lower motor neurons leave the spinal cord through ventral roots."]},
+{d:1,q:"Which cerebral lobe is most associated with visual processing?",o:["Frontal","Parietal","Temporal","Occipital"],a:3,w:["Frontal = voluntary movement, planning, speech production.","Parietal = body sensation and spatial awareness.","Temporal = hearing, memory, language comprehension.","Correct. Occipital (back of the head) = vision."]},
+{d:1,q:"Which lobe handles speech production and planning/judgment?",o:["Frontal","Parietal","Temporal","Occipital"],a:0,w:["Correct. Frontal = voluntary motor, planning and judgment, speech production.","Parietal processes body sensation and spatial awareness.","Temporal handles language comprehension (understanding), not production.","Occipital is vision."]},
+{d:1,q:"Which brain region coordinates smooth movement and posture?",o:["Brainstem","Cerebellum","Hypothalamus","Occipital lobe"],a:1,w:["The brainstem runs vital functions and connects pathways.","Correct. The cerebellum coordinates movement, smoothness, and posture.","The hypothalamus controls homeostasis (temperature, hunger, hormones).","The occipital lobe processes vision."]},
+{d:1,q:"Which cranial nerve is purely sensory?",o:["III Oculomotor","VII Facial","II Optic","XII Hypoglossal"],a:2,w:["CN III is motor (eye movement, pupil).","CN VII is mixed (sensory and motor).","Correct. CN II (optic) carries vision only, so it is sensory.","CN XII is motor (tongue movement)."]},
+{d:1,q:"Which autonomic division supports the fight-or-flight response?",o:["Parasympathetic","Sympathetic","Somatic","Enteric"],a:1,w:["Parasympathetic = rest and restore.","Correct. Sympathetic supports vital functions during threat.","Somatic controls voluntary skeletal muscle, not the autonomic response.","The enteric system runs the gut; it isn't the fight-or-flight division."]},
+{d:1,q:"Sympathetic postganglionic fibers primarily release:",o:["Acetylcholine","Dopamine","Norepinephrine","Serotonin"],a:2,w:["ACh is released by all preganglionic fibers and parasympathetic postganglionic fibers.","Dopamine is not the main autonomic transmitter in this pattern.","Correct. Sympathetic postganglionic = mainly norepinephrine.","Serotonin is not part of this autonomic pattern."]},
+{d:1,q:"In the CNS, which glial cell is NOT found?",o:["Astrocyte","Oligodendrocyte","Schwann cell","Microglia"],a:2,w:["Astrocytes are CNS glia.","Oligodendrocytes are CNS glia (make CNS myelin).","Correct. Schwann cells are PNS glia.","Microglia are CNS glia (immune cleanup)."]},
+
+{d:2,q:"A patient steps on a sharp object with the right foot. Which direction does the initial sensory information travel?",o:["Away from the CNS through an efferent pathway","Toward the CNS through an afferent pathway","Only within the muscle","Directly from the foot to the motor cortex without the spinal cord"],a:1,w:["Efferent = away from the CNS = motor. Sensation goes the other way.","Correct. Sensory information travels toward the CNS (afferent).","Sensation must reach the CNS to be felt.","Sensory signals pass through the spinal cord and thalamus, and they go to the sensory cortex, not the motor cortex."]},
+{d:2,q:"A patient describes burning, shooting pain with tingling in both feet despite no new tissue injury. Which type of pain fits?",o:["Cutaneous nociceptive pain","Deep somatic pain","Neuropathic pain","Referred visceral pain"],a:2,w:["Cutaneous pain comes from skin injury and is sharp and localized. There's no new injury here.","Deep somatic pain is aching or throbbing from muscles and joints.","Correct. Burning, shooting, tingling with no tissue injury = nerve dysfunction = neuropathic.","Referred pain comes from an organ and is felt elsewhere; burning tingling feet don't fit."]},
+{d:2,q:"A patient reports repeated episodes of severe stabbing pain behind one eye with tearing and nasal congestion on the same side. Which pattern fits?",o:["Migraine","Tension-type","Cluster","Temporomandibular joint pain"],a:2,w:["Migraine is one-sided and throbbing with nausea and light sensitivity, not tearing and congestion.","Tension-type is bilateral, band-like pressure.","Correct. Cluster = excruciating, behind one eye, with same-side autonomic signs (tearing, nasal).","TMJ pain is jaw pain, not eye pain with tearing."]},
+{d:2,q:"Which patient most clearly demonstrates hyperthermia rather than fever?",o:["Pneumonia with chills as temperature rises","Influenza with an increased hypothalamic set point","A runner who collapses in extreme heat with a very high core temperature","Infection with temperature falling as the set point returns to normal"],a:2,w:["Chills as temperature rises = fever (set point raised).","A raised set point is the definition of fever.","Correct. Heat gain outran heat loss while the set point stayed normal = hyperthermia.","This is fever resolving: the set point moving back down."]},
+{d:2,q:"Which fibers carry fast, sharp, well-localized pain?",o:["C fibers","A-delta fibers","Schwann fibers","Autonomic fibers"],a:1,w:["C fibers are slow and carry dull, aching, burning pain.","Correct. A-delta fibers are faster and carry sharp, localized pain.","Schwann cells are glia, not pain fibers.","Autonomic fibers control organs; they don't carry this sharp pain."]},
+{d:2,q:"Light touch from clothing causes pain. This is called:",o:["Hyperalgesia","Analgesia","Allodynia","Referred pain"],a:2,w:["Hyperalgesia = a painful stimulus hurts MORE than normal. Clothing isn't normally painful.","Analgesia = no pain from something that should hurt.","Correct. Allodynia = a normally nonpainful stimulus becomes painful.","Referred pain = organ pain felt elsewhere."]},
+{d:2,q:"A painful stimulus produces an exaggerated pain response. This is:",o:["Hyperalgesia","Allodynia","Analgesia","Tolerance"],a:0,w:["Correct. Hyper = too much: painful things hurt more than they should.","Allodynia is about NON-painful stimuli becoming painful.","Analgesia is the absence of pain.","Tolerance is how much pain a person can endure."]},
+{d:2,q:"The point at which a stimulus is FIRST perceived as painful is the:",o:["Pain tolerance","Pain threshold","Referred point","Set point"],a:1,w:["Tolerance is the MOST pain a person can endure.","Correct. Threshold = the first point it's felt as painful.","There's no 'referred point'; referred pain is felt away from its source.","Set point refers to body temperature."]},
+{d:2,q:"Which are the body's endogenous opioids?",o:["Dopamine, serotonin, GABA","Endorphins, enkephalins, dynorphins","Prostaglandin E₂ and histamine","Acetylcholine and norepinephrine"],a:1,w:["These are neurotransmitters, but not the endogenous opioids named on the slides.","Correct. Endorphins, enkephalins, and dynorphins are the body's own painkillers.","PGE₂ drives fever and inflammation; it doesn't relieve pain.","These are autonomic neurotransmitters."]},
+{d:2,q:"Pain from internal organs that is diffuse, poorly localized, and related to distention is:",o:["Cutaneous","Deep somatic","Visceral","Neuropathic"],a:2,w:["Cutaneous pain is sharp and well localized.","Deep somatic pain is from muscles and joints, aching or throbbing.","Correct. Visceral = organs, diffuse, from stretching, distention, or ischemia.","Neuropathic pain is from nerve damage, not organ distention."]},
+{d:2,q:"Why does a patient with a fever get chills while the temperature is rising?",o:["The hypothalamus is broken","The current temperature is below the new, higher set point","The patient has hypothermia","Heat production has stopped"],a:1,w:["The hypothalamus is working; it has deliberately reset the set point.","Correct. The body feels cold because it hasn't yet reached the new target, so it shivers to make heat.","Temperature is rising, so it isn't hypothermia.","Heat production increases (shivering) during the chill phase."]},
+{d:2,q:"Fever begins when inflammatory signals trigger which substance to raise the hypothalamic set point?",o:["Acetylcholine","Prostaglandin E₂","Dopamine","Endorphin"],a:1,w:["ACh is a neurotransmitter at the NMJ and in the ANS.","Correct. Prostaglandin E₂ resets the hypothalamic set point upward.","Dopamine is involved in movement (Parkinson), not fever.","Endorphins reduce pain."]},
+{d:2,q:"A patient after cold exposure has slurred speech, poor coordination, and a weak, irregular pulse. Core temperature is likely:",o:["Above 40 °C","Normal with a raised set point","Below 35 °C (95 °F)","Exactly 37 °C"],a:2,w:["Above 40 °C would be hyperthermia or high fever.","A raised set point means fever.","Correct. Hypothermia is core temperature below 35 °C (95 °F), with everything slowing down.","37 °C is normal and wouldn't cause these signs."]},
+{d:2,q:"Which is a headache red flag?",o:["A familiar tension headache after a long day","A sudden, severe headache with new weakness","Mild headache relieved by rest","Usual migraine with typical aura"],a:1,w:["A familiar pattern with an obvious trigger isn't a red flag.","Correct. Sudden, severe headache plus a new neuro deficit could mean a bleed or stroke.","Mild and relieved by rest is reassuring.","A patient's usual, unchanged pattern isn't a red flag; a CHANGE would be."]},
+{d:2,q:"Phantom limb pain demonstrates that:",o:["The patient is imagining the pain","Pain is generated and interpreted by the nervous system","The limb is still attached","Only nociceptors create pain"],a:1,w:["It is real pain and should never be dismissed.","Correct. The brain still has a map of the limb and can generate pain there.","The limb is amputated.","Phantom pain shows pain can occur without nociceptors in the area."]},
+
+{d:3,q:"A patient has weakness, increased muscle tone, and exaggerated deep tendon reflexes. Which pattern fits?",o:["Upper motor neuron lesion","Lower motor neuron lesion","Neuromuscular junction failure","Primary muscle atrophy"],a:0,w:["Correct. UMN = increased tone (spasticity) and hyperreflexia.","LMN lesions cause DECREASED tone and reflexes.","NMJ failure causes fatigable weakness, not spasticity and brisk reflexes.","Atrophy causes weakness and shrinkage, not increased tone."]},
+{d:3,q:"A patient with myasthenia gravis develops rapidly increasing generalized weakness. Which new finding is the priority?",o:["Ptosis at the end of the day","Difficulty maintaining ventilation","Weakness when chewing solid food","Fatigue after walking"],a:1,w:["Ptosis is a typical MG finding, but not life-threatening.","Correct. Breathing comes first (ABCs). Respiratory weakness can kill.","Chewing weakness matters, but ventilation is more urgent.","Fatigue after walking is expected in MG and not an emergency."]},
+{d:3,q:"Symmetric numbness and weakness began in both feet and gradually moved upward. This pattern is:",o:["Mononeuropathy","Polyneuropathy","Isolated UMN lesion","Primary NMJ disorder"],a:1,w:["Mononeuropathy affects ONE nerve, not both feet symmetrically.","Correct. Polyneuropathy: many nerves, symmetric, starts distally because the longest axons fail first.","A UMN lesion wouldn't cause numbness starting in both feet.","NMJ disorders cause weakness without numbness."]},
+{d:3,q:"A patient with Guillain–Barré syndrome has weakness progressing from the legs to the trunk. Which change is most concerning?",o:["New difficulty taking a deep breath","Persistent tingling in the toes","Needing help to walk","Reduced ankle reflexes"],a:0,w:["Correct. Ascending weakness reaching respiratory muscles can cause respiratory failure.","Tingling is expected and not dangerous.","Walking assistance is a safety issue, but breathing comes first.","Reduced reflexes are an expected GBS finding."]},
+{d:3,q:"Which finding is most consistent with Parkinson disease?",o:["Flaccid paralysis with absent reflexes","Resting tremor, rigidity, and bradykinesia","Ascending symmetric paralysis after infection","Fatigable weakness that improves with rest"],a:1,w:["That's an LMN pattern, like GBS.","Correct. These are core Parkinson signs from low dopamine in the basal ganglia.","That describes Guillain–Barré.","That describes myasthenia gravis."]},
+{d:3,q:"Progressive weakness, spasticity, hyperreflexia, muscle atrophy, and fasciculations. Which disorder fits?",o:["Parkinson disease","Myasthenia gravis","Amyotrophic lateral sclerosis","Peripheral mononeuropathy"],a:2,w:["Parkinson causes tremor, rigidity, and bradykinesia, not atrophy and fasciculations.","MG causes fatigable weakness without spasticity or fasciculations.","Correct. ALS has both UMN signs (spasticity, hyperreflexia) and LMN signs (atrophy, fasciculations).","A mononeuropathy affects one nerve and causes no UMN signs."]},
+{d:3,q:"Which statement correctly distinguishes MS from Guillain–Barré syndrome?",o:["MS affects peripheral myelin; GBS affects CNS myelin","Both are limited to the neuromuscular junction","MS affects CNS myelin; GBS affects peripheral nerves","Both primarily destroy skeletal muscle fibers"],a:2,w:["This is backwards.","Neither is an NMJ disorder (that's myasthenia gravis).","Correct. MS = central (brain and spinal cord); GBS = peripheral nerves.","Both are nerve (myelin) disorders, not muscle disorders."]},
+{d:3,q:"Which patient has the greatest immediate risk for respiratory deterioration?",o:["Parkinson disease with a resting tremor","Carpal tunnel syndrome with hand numbness","Guillain–Barré syndrome with weakness ascending toward the chest","Chronic disuse atrophy after a leg cast"],a:2,w:["A resting tremor doesn't threaten breathing right now.","Carpal tunnel is one nerve in the wrist.","Correct. Ascending GBS is approaching the respiratory muscles.","Leg atrophy doesn't affect breathing."]},
+{d:3,q:"In myasthenia gravis, the basic problem is:",o:["Loss of dopamine in the basal ganglia","Autoantibodies reduce functional ACh receptors at the NMJ","Demyelination of CNS pathways","Degeneration of upper and lower motor neurons"],a:1,w:["That's Parkinson disease.","Correct. Fewer working ACh receptors means the signal can't get through to the muscle.","That's multiple sclerosis.","That's ALS."]},
+{d:3,q:"Which lesion causes flaccidity, hyporeflexia, fasciculations, and atrophy?",o:["Upper motor neuron","Lower motor neuron","Cerebellar","Basal ganglia"],a:1,w:["UMN lesions cause spasticity and hyperreflexia.","Correct. LMN = everything low: tone, reflexes, muscle bulk; plus fasciculations.","Cerebellar lesions cause ataxia (coordination problems).","Basal ganglia lesions cause abnormal movements like tremor and chorea."]},
+{d:3,q:"A patient has clumsy, uncoordinated movements with tremor during purposeful movement, but normal strength. Where is the problem?",o:["Cerebellum","Neuromuscular junction","Lower motor neuron","Peripheral sensory nerve"],a:0,w:["Correct. The cerebellum handles coordination; strength is normal.","NMJ problems cause weakness.","LMN problems cause weakness and atrophy.","Sensory nerve damage causes numbness and tingling."]},
+{d:3,q:"'Irregular, rapid, writhing or dance-like movements' defines:",o:["Tremor","Chorea","Dystonia","Bradykinesia"],a:1,w:["Tremor is rhythmic oscillation.","Correct. Chorea, like 'choreography.'","Dystonia is sustained contractions that cause abnormal postures.","Bradykinesia is slow, small movement."]},
+{d:3,q:"A cervical spinal cord injury most likely causes:",o:["Paraplegia","Tetraplegia","Hemiplegia from a brain lesion","Only bladder dysfunction"],a:1,w:["Paraplegia (lower body) comes from thoracic, lumbar, or sacral injury.","Correct. Cervical injury affects all four extremities.","Hemiplegia comes from a one-sided brain lesion, not cord injury.","Cervical injury affects much more than the bladder."]},
+{d:3,q:"Brown-Séquard syndrome produces:",o:["Arms weaker than legs","Loss of motor and pain/temperature, with posterior columns spared","Same-side motor/proprioception loss and opposite-side pain/temperature loss","Complete loss below the level"],a:2,w:["That's central cord syndrome.","That's anterior cord syndrome.","Correct. Hemisection of the cord gives this split pattern.","That's a complete injury, not an incomplete pattern."]},
+{d:3,q:"Peripheral nerve recovery is MORE likely when:",o:["The nerve is completely severed far from the target","The nerve is crushed and the injury is close to the target","Schwann cells are absent","The injury is in the CNS"],a:1,w:["Both severing and a long distance make recovery less likely.","Correct. A crush leaves the nerve tube intact, and a short distance means less regrowth is needed.","Schwann cells SUPPORT regeneration.","CNS neurons regenerate poorly compared with PNS nerves."]},
+{d:3,q:"A patient's leg muscles shrank after 6 weeks in a cast. The nerve is intact. This is:",o:["Muscular dystrophy","Disuse atrophy","Denervation atrophy from an LMN lesion","Myasthenia gravis"],a:1,w:["Dystrophy is inherited, progressive degeneration.","Correct. Reduced use shrinks normally innervated muscle.","The nerve is intact, so this isn't denervation.","MG is an autoimmune NMJ disease, not cast-related."]},
+
+{d:4,q:"A previously alert patient becomes inattentive, mildly confused, and slower to respond. The best interpretation is:",o:["Possible early signs of declining brain function","The patient is in a coma","These findings only occur with peripheral nerve injury","This proves the patient is having a seizure"],a:0,w:["Correct. LOC changes are often the earliest clue of brain deterioration.","A coma means no response at all; this patient still responds.","Confusion comes from the brain, not peripheral nerves.","Confusion has many causes; it doesn't prove a seizure."]},
+{d:4,q:"Why does a sustained increase in intracranial pressure worsen brain injury?",o:["It increases cerebral perfusion indefinitely","It can reduce cerebral blood flow and compress brain tissue","It strengthens the blood–brain barrier","It improves CSF absorption"],a:1,w:["High ICP DECREASES perfusion by opposing arterial inflow.","Correct. Less blood flow + compression + possible herniation.","High ICP doesn't strengthen the BBB.","It doesn't improve absorption; impaired absorption can CAUSE high ICP."]},
+{d:4,q:"A patient becomes progressively harder to arouse after a head injury. The most important concern is:",o:["Improved cerebral autoregulation","Expanding intracranial bleeding or swelling","Increased peripheral nerve conduction","Reduced skeletal muscle acetylcholine"],a:1,w:["Improvement wouldn't cause worsening arousal.","Correct. A growing bleed or swelling raises ICP, and LOC drops.","Peripheral nerves don't control arousal.","ACh at muscle relates to MG, not head injury."]},
+{d:4,q:"Which description is most consistent with an ischemic stroke?",o:["A cerebral vessel is occluded and blood flow to a region stops","A cerebral vessel ruptures and blood accumulates","CSF absorption is impaired throughout the ventricles","A peripheral nerve loses myelin after infection"],a:0,w:["Correct. Ischemic = blockage, so no flow reaches that region.","Rupture = hemorrhagic stroke.","That's communicating hydrocephalus.","That's Guillain–Barré."]},
+{d:4,q:"Which neurologic change requires the most immediate concern?",o:["A stable chronic resting tremor","A brief tension-type headache after studying","A head-injury patient with declining LOC and a newly dilated pupil","Long-standing mild peripheral numbness"],a:2,w:["Stable and chronic isn't an emergency.","A brief tension headache after studying is benign.","Correct. Declining LOC + blown pupil suggests uncal herniation compressing CN III.","Long-standing, mild, and unchanged isn't urgent."]},
+{d:4,q:"Hypoxia differs from ischemia because in hypoxia:",o:["Blood flow stops completely","Oxygen is low but blood flow is maintained","Glucose delivery is increased","No ATP is affected"],a:1,w:["Stopped blood flow is ischemia.","Correct. Hypoxia = low oxygen with flow still present.","Hypoxia doesn't increase glucose delivery.","Both lower ATP production."]},
+{d:4,q:"Excitotoxicity injures neurons mainly through:",o:["Excess intracellular calcium activating destructive processes","Too little neurotransmitter","Increased myelin production","Low CSF volume"],a:0,w:["Correct. Overstimulation → calcium floods in → destructive enzymes → secondary damage.","It's caused by TOO MUCH excitatory neurotransmitter.","Myelin isn't involved.","CSF volume isn't the mechanism."]},
+{d:4,q:"Uncal herniation classically compresses which cranial nerve, causing pupil dilation?",o:["CN II Optic","CN III Oculomotor","CN VII Facial","CN X Vagus"],a:1,w:["CN II carries vision; it doesn't control pupil size here.","Correct. CN III controls pupil constriction; compressing it makes the pupil dilate.","CN VII is the facial nerve.","CN X controls heart, lungs, and gut."]},
+{d:4,q:"Edema caused by blood–brain barrier dysfunction that lets water and protein into the interstitial space is:",o:["Cytotoxic","Vasogenic","Interstitial","Communicating"],a:1,w:["Cytotoxic = fluid inside cells from energy failure.","Correct. Vasogenic = leaky vessels/BBB.","Interstitial = fluid into central white matter with hydrocephalus.","'Communicating' describes a type of hydrocephalus, not edema."]},
+{d:4,q:"Noncommunicating hydrocephalus is caused by:",o:["Impaired CSF absorption","Obstruction of CSF flow","Too little CSF","Leaky blood–brain barrier"],a:1,w:["Impaired absorption = communicating hydrocephalus.","Correct. Noncommunicating = blocked flow.","Hydrocephalus means TOO MUCH CSF.","A leaky BBB causes vasogenic edema."]},
+{d:4,q:"Secondary brain injury after trauma is important to nurses because:",o:["It happens only at the moment of impact","It develops afterward and can be prevented or caught early","It never affects outcome","It only affects peripheral nerves"],a:1,w:["Injury at impact is PRIMARY injury.","Correct. Swelling, hypoxia, ischemia, and infection develop later, and nursing care can catch them.","Secondary injury can greatly worsen outcomes.","It affects the brain."]},
+{d:4,q:"Bleeding between the dura and arachnoid, often from torn bridging veins, is a(n):",o:["Epidural hematoma","Subdural hematoma","Subarachnoid hemorrhage","Ischemic stroke"],a:1,w:["Epidural is between the skull and dura, often with skull fracture.","Correct. Subdural = under the dura, from bridging veins.","Subarachnoid is below the arachnoid, often from a ruptured aneurysm.","Ischemic stroke is a blockage, not a bleed."]},
+{d:4,q:"A patient was hit on the front of the head, but CT shows injury at the back of the brain too. This is explained by:",o:["Coup–contrecoup","Hydrocephalus","TIA","Status epilepticus"],a:0,w:["Correct. The brain bounces and strikes the opposite side of the skull (contrecoup).","Hydrocephalus is excess CSF.","TIA is a temporary ischemic event.","Status epilepticus is ongoing seizure activity."]},
+{d:4,q:"A patient's facial droop and arm weakness resolved after 20 minutes. What's true?",o:["It was harmless since it went away","It may be a TIA, a warning of the ischemic mechanism","It was definitely a hemorrhagic stroke","It was a migraine"],a:1,w:["'It went away' does not mean harmless.","Correct. A TIA's symptoms resolve, but it warns of future stroke.","A hemorrhagic stroke doesn't fully resolve in minutes.","Sudden focal weakness should be treated as vascular until proven otherwise."]},
+{d:4,q:"A stroke patient understands everything and knows what to say but slurs words because the mouth won't cooperate. This is:",o:["Aphasia","Dysarthria","Ataxia","Agnosia"],a:1,w:["Aphasia is a LANGUAGE problem (understanding or forming language).","Correct. Dysarthria = language intact, articulation impaired.","Ataxia is uncoordinated movement.","Agnosia (not on the slides) is inability to recognize objects."]},
+{d:4,q:"Fever, severe headache, and neck stiffness suggest inflammation of the:",o:["Brain parenchyma (encephalitis)","Meninges (meningitis)","Peripheral nerves","Cerebellum"],a:1,w:["Encephalitis shows altered mental status, seizures, and focal deficits.","Correct. Headache + fever + stiff neck = classic meningitis.","Peripheral nerves don't cause a stiff neck and fever.","The cerebellum causes coordination problems."]},
+{d:4,q:"Why can a histologically benign brain tumor be dangerous?",o:["It always spreads to other organs","The skull has limited room, so mass effect raises ICP","Benign tumors cause fever","It blocks peripheral nerves"],a:1,w:["Benign tumors don't metastasize.","Correct. Any growing mass in a closed box causes compression, edema, and high ICP.","Fever isn't the mechanism.","Brain tumors affect the brain, not peripheral nerves."]},
+{d:4,q:"Which statement about seizures is true?",o:["Every seizure is a convulsion","A seizure is abnormal electrical discharge from cortical neurons","Seizures only cause motor symptoms","Generalized seizures start in one small region"],a:1,w:["A convulsion is only the whole-body motor type.","Correct. That's the definition.","Seizures can be sensory, motor, autonomic, or psychic.","That describes focal seizures; generalized involve both hemispheres from the start."]},
+{d:4,q:"Status epilepticus is dangerous because:",o:["It always stops on its own","Continuous seizures without recovery can cause death, including respiratory failure","It only causes a mild headache","It is a peripheral nerve disorder"],a:1,w:["It does NOT stop on its own; that's the definition.","Correct. It's a neurologic emergency.","It's life-threatening.","It's a brain (cortical) disorder."]},
+{d:4,q:"A patient has sudden unilateral weakness and aphasia. Which broad process should you suspect?",o:["Stroke","Peripheral polyneuropathy","Hypothermia","Tension headache"],a:0,w:["Correct. Sudden focal deficits (one-sided weakness, language loss) = stroke until proven otherwise.","Polyneuropathy is symmetric and gradual.","Hypothermia causes global slowing, not one-sided weakness.","Tension headache causes no neuro deficits."]},
+{d:4,q:"Which is primarily a GLOBAL (diffuse) brain problem?",o:["Occlusion of one middle cerebral artery","Small tumor compressing one motor area","Global cerebral ischemia after cardiac arrest","Localized epidural hematoma"],a:2,w:["One artery = one region = focal.","One area = focal.","Correct. Cardiac arrest cuts blood flow to the whole brain.","Localized = focal."]}
+];
+
+/* ---------------- SORT GAME ---------------- */
+// Each set: deck, prompt, buckets, items [clue, bucket index, why]
+const SORTS = [
+{d:1,p:"Afferent or efferent?",b:["Afferent","Efferent"],i:[
+["Signal from a touch receptor in the fingertip to the spinal cord",0,"Moving toward the CNS = afferent."],
+["Signal from the spinal cord telling the quadriceps to contract",1,"Moving away from the CNS to a muscle = efferent."],
+["Fibers entering through the dorsal root",0,"Dorsal roots carry sensory (afferent) input in."],
+["Lower motor neuron leaving through the ventral root",1,"Ventral roots carry motor (efferent) output out."],
+["Optic nerve carrying an image to the brain",0,"Vision information travels toward the brain = afferent."]]},
+{d:1,p:"Which lobe is affected?",b:["Frontal","Parietal","Temporal","Occipital"],i:[
+["Can't recognize objects visually after a stroke at the back of the brain",3,"Occipital = visual processing."],
+["New poor judgment and trouble producing speech",0,"Frontal = planning, judgment, speech production."],
+["Can't tell where a limb is in space; reduced body sensation",1,"Parietal = somatic sensation and spatial awareness."],
+["Trouble understanding spoken language and new memory problems",2,"Temporal = hearing, memory, language comprehension."],
+["Weakness of voluntary movement on one side",0,"Frontal = voluntary motor function."]]},
+{d:1,p:"Sympathetic or parasympathetic?",b:["Sympathetic","Parasympathetic"],i:[
+["Heart rate and blood pressure rise during a scary procedure",0,"Fight or flight = sympathetic."],
+["Digestion picks up after a quiet meal",1,"Rest and restore = parasympathetic."],
+["Postganglionic fibers mainly release norepinephrine",0,"Sympathetic postganglionic = norepinephrine."],
+["Postganglionic fibers release acetylcholine",1,"Parasympathetic postganglionic = ACh."],
+["Conserves energy during relative inactivity",1,"Parasympathetic conserves energy."]]},
+{d:2,p:"Fever, hyperthermia, or hypothermia?",b:["Fever","Hyperthermia","Hypothermia"],i:[
+["Pneumonia patient shivering and asking for blankets as temp climbs",0,"Chills while temperature rises = set point was raised = fever."],
+["Construction worker collapses on a 100 °F day, very high core temp, set point normal",1,"Environmental heat beat heat loss; set point unchanged = hyperthermia."],
+["Core temp 34 °C, slurred speech, poor coordination",2,"Below 35 °C with slowed function = hypothermia."],
+["Prostaglandin E₂ resets the hypothalamus upward",0,"PGE₂ raising the set point is the fever mechanism."],
+["Neuroleptic malignant syndrome",1,"Listed on the slides as a hyperthermia example."],
+["Weak, slow, irregular pulse after cold exposure",2,"Worsening hypothermia slows the heart."],
+["Malignant hyperthermia during anesthesia",1,"Heat production exceeds heat loss; set point normal."]]},
+{d:2,p:"Nociceptive or neuropathic pain?",b:["Nociceptive","Neuropathic"],i:[
+["Sharp pain at a fresh surgical incision",0,"Tissue injury activating receptors = nociceptive."],
+["Burning, electric pain in both feet with no new injury",1,"Nerve dysfunction = neuropathic."],
+["Throbbing pain from a sprained ankle",0,"Deep somatic tissue injury = nociceptive."],
+["Burning pain that lingers months after a shingles rash healed",1,"Postherpetic neuralgia = neuropathic."],
+["Shock-like facial pain triggered by a light breeze",1,"Trigeminal neuralgia = neuropathic."],
+["Pain in an amputated leg",1,"Phantom limb pain is generated by the nervous system = neuropathic."],
+["Pain after a burn to the hand",0,"Burn = tissue injury = nociceptive."]]},
+{d:2,p:"Which headache?",b:["Migraine","Tension-type","Cluster"],i:[
+["Bilateral tight band around the head with jaw tension",1,"Bilateral pressure/band = tension-type."],
+["One-sided throbbing with nausea and light sensitivity, aura beforehand",0,"Unilateral throbbing + photophobia + aura = migraine."],
+["Excruciating pain behind one eye with tearing on that side",2,"Behind one eye + autonomic signs = cluster."],
+["Stabbing unilateral pain with a runny nostril on the same side",2,"Same-side nasal symptoms = cluster."],
+["Pressure across the forehead and neck after hours at a desk",1,"Muscle tension pattern = tension-type."]]},
+{d:2,p:"Allodynia, hyperalgesia, or analgesia?",b:["Allodynia","Hyperalgesia","Analgesia"],i:[
+["Bedsheets touching the feet cause pain",0,"Normally harmless stimulus hurts = allodynia."],
+["A needle stick feels far more painful than expected",1,"Painful stimulus, exaggerated response = hyperalgesia."],
+["A patient steps on a tack and feels nothing",2,"A normally painful stimulus isn't felt = analgesia."],
+["Light touch from clothing on a shingles area hurts",0,"Normally nonpainful touch hurts = allodynia."]]},
+{d:3,p:"Upper or lower motor neuron lesion?",b:["UMN","LMN"],i:[
+["Spastic leg with brisk knee reflex",0,"Increased tone + hyperreflexia = UMN."],
+["Flaccid arm with absent reflexes",1,"Decreased tone + areflexia = LMN."],
+["Visible muscle twitching (fasciculations) and wasting",1,"Fasciculations + denervation atrophy = LMN."],
+["Clonus at the ankle",0,"Clonus is an exaggerated reflex = UMN."],
+["Weakness after a stroke in the motor cortex, tone increased",0,"Brain lesion above the spinal cord = UMN."],
+["Weakness in one hand from a cut peripheral nerve",1,"Peripheral nerve = part of the LMN pathway."]]},
+{d:3,p:"Which disorder?",b:["MG","GBS","MS","Parkinson","ALS"],i:[
+["Eyelids droop more by evening; better after rest",0,"Fatigable weakness = myasthenia gravis."],
+["Ascending symmetric weakness two weeks after a stomach bug, no reflexes",1,"Acute ascending + areflexia = Guillain–Barré."],
+["Episodes of blurred vision, then numbness, symptoms in different places over time",2,"CNS demyelination varying by lesion = MS."],
+["Pill-rolling tremor at rest, shuffling slow gait",3,"Resting tremor + bradykinesia = Parkinson."],
+["Spasticity and hyperreflexia plus atrophy and fasciculations",4,"UMN + LMN signs together = ALS."],
+["Autoantibodies against ACh receptors",0,"That's the MG mechanism."],
+["Loss of nigrostriatal dopamine",3,"That's the Parkinson mechanism."],
+["Immune-mediated peripheral demyelination",1,"Peripheral = GBS (MS is central)."]]},
+{d:3,p:"Which incomplete spinal cord injury?",b:["Central cord","Anterior cord","Brown-Séquard"],i:[
+["Arms much weaker than legs after a neck hyperextension",0,"Upper > lower extremity weakness = central cord."],
+["Lost motor and pain/temp, but position and vibration sense intact",1,"Posterior columns spared = anterior cord."],
+["Stab wound: right leg weak with lost position sense; left leg can't feel pain/temp",2,"Same-side motor/proprioception + opposite pain/temp = Brown-Séquard."]]},
+{d:4,p:"Which bleed?",b:["Epidural","Subdural","Subarachnoid"],i:[
+["Bleeding between skull and dura after a skull fracture",0,"Above the dura = epidural."],
+["Torn bridging veins after a fall",1,"Bridging veins = subdural."],
+["Ruptured aneurysm; sudden worst headache with stiff neck",2,"Aneurysm rupture into the subarachnoid space."],
+["Blood between the dura and arachnoid",1,"Under the dura = subdural."]]},
+{d:4,p:"Ischemic stroke, hemorrhagic stroke, or TIA?",b:["Ischemic","Hemorrhagic","TIA"],i:[
+["A clot blocks the middle cerebral artery",0,"Obstruction = ischemic."],
+["Facial droop and arm weakness that fully resolved in 20 minutes",2,"Sudden focal symptoms that resolve = TIA."],
+["A cerebral vessel ruptures with bleeding into brain tissue",1,"Rupture = hemorrhagic."],
+["Atrial fibrillation sends an embolus to the brain",0,"A traveling clot blocks flow = ischemic."],
+["The more common stroke type per Norris",0,"Ischemic is more common."]]},
+{d:4,p:"Focal or global brain dysfunction?",b:["Focal","Global"],i:[
+["Occlusion of one middle cerebral artery",0,"One vessel territory = focal."],
+["Brain injury after cardiac arrest",1,"Whole-brain blood flow loss = global."],
+["Small tumor pressing one motor area",0,"One region = focal."],
+["Prolonged severe hypoxia",1,"Whole brain lacks oxygen = global."],
+["Severe diffuse cerebral edema",1,"Diffuse = global."],
+["Localized epidural hematoma",0,"Localized = focal."]]},
+{d:4,p:"Which type of cerebral edema?",b:["Vasogenic","Cytotoxic","Interstitial"],i:[
+["Leaky blood–brain barrier around a tumor lets protein and water out",0,"BBB dysfunction = vasogenic."],
+["Neurons swell after ATP runs out during ischemia",1,"Energy failure, fluid inside cells = cytotoxic."],
+["CSF pushed into central white matter with hydrocephalus",2,"Interstitial is classic with hydrocephalus."]]},
+{d:4,p:"Central or uncal herniation?",b:["Central","Uncal"],i:[
+["New dilated pupil on one side with weakness",1,"Uncal compresses CN III → pupil dilates."],
+["Declining consciousness from pressure on the reticular activating system",0,"Central affects the RAS and corticospinal tracts."],
+["Compression of the oculomotor nerve",1,"CN III compression = uncal."]]},
+{d:4,p:"Meningitis or encephalitis?",b:["Meningitis","Encephalitis"],i:[
+["Fever, severe headache, stiff neck",0,"Classic meningitis triad."],
+["Fever with confusion, new seizures, and focal weakness",1,"Brain tissue involvement = encephalitis."],
+["Inflammation of the CSF-filled subarachnoid space",0,"Meninges + subarachnoid space = meningitis."],
+["Infection of brain parenchyma with edema",1,"Parenchyma = encephalitis."]]}
+];
+
+/* ---------------- EXAM SIMULATION (new application questions) ---------------- */
+const EXAM = [
+{d:1,q:"A patient has damage to the dorsal roots at one level of the spinal cord. Which finding should the nurse expect?",o:["Loss of sensation in the area served by those roots","Loss of movement with normal sensation","Loss of vision","Uncontrolled sympathetic surge"],a:0,w:["Correct. Dorsal roots carry sensory (afferent) information in, so sensation is lost.","Movement leaves through VENTRAL roots; dorsal damage affects sensation.","Vision travels through CN II and the occipital lobe, not spinal roots.","This doesn't follow from losing a sensory root."]},
+{d:1,q:"A drug blocks sodium channels in neurons. What happens to nerve signaling?",o:["Depolarization can't occur, so action potentials are blocked","Repolarization speeds up and signals get stronger","Neurons release more neurotransmitter","Nothing; potassium does the depolarizing"],a:0,w:["Correct. Depolarization depends on Na⁺ rushing in. Block it and no action potential fires.","Blocking sodium doesn't strengthen signals; it stops them.","With no action potential reaching the terminal, release falls.","Potassium moving OUT is repolarization, not depolarization."]},
+{d:1,q:"After a frontal lobe injury, which change would the nurse most expect?",o:["Impulsive behavior and poor judgment","Loss of vision","Inability to hear","Loss of smell only"],a:0,w:["Correct. The frontal lobe handles planning, judgment, voluntary movement, and speech production.","Vision is occipital.","Hearing is temporal.","Smell is CN I; it's not the main frontal lobe function on the slides."]},
+{d:1,q:"During a painful dressing change, a patient's heart rate rises from 78 to 110 and BP increases. Which system is responsible?",o:["Sympathetic nervous system","Parasympathetic nervous system","Cerebellum","Somatic motor system"],a:0,w:["Correct. Stress and threat trigger the sympathetic (fight or flight) response.","Parasympathetic would slow the heart.","The cerebellum coordinates movement; it doesn't raise heart rate.","Somatic motor controls skeletal muscle, not heart rate."]},
+{d:1,q:"Why does a patient become confused within minutes of severe hypoglycemia?",o:["The brain depends on a continuous glucose supply and has no storage","Neurons switch to burning protein","The blood–brain barrier blocks oxygen","Hypoglycemia raises the hypothalamic set point"],a:0,w:["Correct. The brain needs continuous glucose and can't store fuel, so function drops fast.","Neurons don't switch to protein for quick energy.","Oxygen crosses the BBB easily.","That describes fever, not hypoglycemia."]},
+{d:2,q:"Post-op day 1: a patient reports sharp incision pain, HR 112, and is sweating. Which pain component explains the HR and sweating?",o:["Autonomic","Emotional","Neuropathic","Referred"],a:0,w:["Correct. Brainstem autonomic responses cause tachycardia, sweating, and increased BP.","The emotional component (limbic) is fear and distress, not HR changes.","Incision pain is nociceptive, not neuropathic.","Referred pain is organ pain felt elsewhere."]},
+{d:2,q:"A patient with diabetic neuropathy says, 'Even the bedsheet on my feet hurts.' This is best described as:",o:["Allodynia","Hyperalgesia","Analgesia","Referred pain"],a:0,w:["Correct. A normally harmless stimulus (sheet) causes pain.","Hyperalgesia needs a stimulus that's already painful.","Analgesia is absence of pain.","Referred pain comes from an organ."]},
+{d:2,q:"A patient's temperature is 39.4 °C (103 °F), and they are shivering and asking for blankets. The best explanation is:",o:["The set point is raised and the body is still below it","The hypothalamus has failed","The patient is hypothermic","Heat loss is greater than heat production"],a:0,w:["Correct. In fever the body feels cold until it reaches the new, higher set point.","The hypothalamus is working; it reset deliberately.","A temp of 39.4 °C isn't hypothermia.","The body is producing and conserving heat to rise."]},
+{d:2,q:"Two patients have identical incisions. One requests medication at a pain level of 3; the other waits until 7. This difference reflects:",o:["Pain tolerance","Pain threshold","Nociceptor damage","Referred pain"],a:0,w:["Correct. Tolerance = how much pain a person can or will endure before wanting relief.","Threshold is when pain is first felt; both feel it.","Same incisions; there's no reason to assume receptor damage.","Not organ pain felt elsewhere."]},
+{d:2,q:"A patient says, 'This is the worst headache of my life. It came on suddenly,' and has a stiff neck. The nurse's priority interpretation:",o:["Red-flag headache that needs urgent evaluation","Typical tension-type headache","Expected migraine","Cluster headache; reassure"],a:0,w:["Correct. Sudden, severe, different + neck stiffness are red flags (consider subarachnoid hemorrhage or meningitis).","Tension headaches are bilateral band pressure, not sudden and worst-ever.","A sudden worst-ever headache shouldn't be assumed to be a migraine.","Cluster is behind one eye with tearing; reassurance is unsafe with red flags."]},
+{d:2,q:"An older adult is found in a cold apartment: temp 34 °C, slurred speech, confused. Which finding shows the condition is worsening?",o:["Slow, weak, irregular pulse","Shivering","Feeling cold","Pale skin"],a:0,w:["Correct. As hypothermia worsens, pulse and respirations become slow, weak, and irregular.","Shivering is an early heat-producing response.","Feeling cold is expected, not a sign of worsening.","Pale skin isn't the key worsening sign on the slides."]},
+{d:2,q:"A patient with appendicitis describes early pain as dull and 'somewhere around my belly button.' This fits:",o:["Visceral pain","Cutaneous pain","Neuropathic pain","Analgesia"],a:0,w:["Correct. Organ pain is diffuse and poorly localized.","Cutaneous pain is sharp and easy to point to.","No nerve injury is described.","The patient feels pain, so it isn't analgesia."]},
+{d:3,q:"A patient with myasthenia gravis says her eyelids droop by evening and her voice weakens after talking. Why?",o:["Fewer functional ACh receptors fail with repeated stimulation","Dopamine is low in the basal ganglia","CNS myelin is damaged","Upper motor neurons are degenerating"],a:0,w:["Correct. With fewer receptors, repeated use exhausts transmission; rest helps.","That's Parkinson disease.","That's MS.","That's ALS (which also has LMN loss)."]},
+{d:3,q:"A patient arrives with a C4 spinal cord injury. What is the nurse's priority assessment?",o:["Respiratory status","Bowel sounds","Lower-extremity skin","Pain level"],a:0,w:["Correct. High cervical injury cuts descending pathways to the breathing muscles.","Bowel function matters later; airway and breathing come first.","Skin integrity matters but isn't the immediate threat.","Pain matters, but breathing is the priority."]},
+{d:3,q:"Which nursing priority best fits a patient with Parkinson disease?",o:["Fall prevention","Monitoring for ascending paralysis","Rest periods for fatigable ptosis","Watching for fasciculations"],a:0,w:["Correct. Bradykinesia, rigidity, and impaired postural reflexes increase fall risk.","Ascending paralysis is GBS.","Fatigable ptosis is MG.","Fasciculations are an LMN sign (e.g., ALS)."]},
+{d:3,q:"A stab wound cut the right half of the spinal cord. Which side loses pain and temperature?",o:["Left side (opposite)","Right side (same)","Both sides","Neither side"],a:0,w:["Correct. Brown-Séquard: pain/temp is lost on the OPPOSITE side.","The same side loses motor and proprioception.","A hemisection doesn't produce full bilateral loss.","Pain/temp pathways are interrupted."]},
+{d:3,q:"Two weeks after a GI illness, a patient has tingling feet, then weakness climbing to the thighs, with absent knee reflexes. Most likely:",o:["Guillain–Barré syndrome","Multiple sclerosis","Parkinson disease","Myasthenia gravis"],a:0,w:["Correct. Post-infection, acute, ascending, areflexic = GBS.","MS is CNS demyelination with symptoms varying by lesion, often with brisk reflexes.","Parkinson is a gradual movement disorder.","MG is fatigable weakness with normal reflexes and no tingling."]},
+{d:3,q:"A 28-year-old has had blurred vision in one eye, then months later leg numbness and brisk reflexes. Most likely:",o:["Multiple sclerosis","Guillain–Barré syndrome","Peripheral mononeuropathy","Muscular dystrophy"],a:0,w:["Correct. Symptoms in different CNS areas over time + UMN signs = MS.","GBS is acute ascending with LOW reflexes.","A mononeuropathy affects one nerve, not vision plus a leg.","Dystrophy is inherited muscle degeneration, not vision changes."]},
+{d:3,q:"After a cerebellar stroke, which finding is expected?",o:["Unsteady, wide gait with tremor on reaching; strength normal","Flaccid paralysis with absent reflexes","Resting tremor that disappears with movement","Fatigable weakness"],a:0,w:["Correct. Cerebellar damage = ataxia and intention tremor; strength is preserved.","That's an LMN pattern.","Resting tremor is Parkinson (basal ganglia).","That's MG."]},
+{d:3,q:"Which peripheral nerve injury has the best chance of recovery?",o:["A crushed nerve close to its target muscle","A completely severed nerve far from the muscle","A severed nerve with no Schwann cells","A CNS tract injury"],a:0,w:["Correct. Crush beats severing, and a shorter regrowth distance helps.","Severed and far = worst chance.","Schwann cells support regrowth; losing them hurts recovery.","CNS regeneration is poor compared with PNS."]},
+{d:3,q:"Which finding would the nurse expect with a lower motor neuron lesion of the leg?",o:["Flaccid muscle with atrophy and fasciculations","Spasticity and clonus","Hyperreflexia","Rigidity and resting tremor"],a:0,w:["Correct. LMN = low tone, low reflexes, atrophy, fasciculations.","Spasticity and clonus are UMN.","Hyperreflexia is UMN.","Rigidity and resting tremor are Parkinson."]},
+{d:4,q:"A patient with a brain injury is being monitored. Which change should the nurse report first?",o:["New restlessness and confusion","Requests for water","Mild headache unchanged from admission","Patient asking about discharge"],a:0,w:["Correct. A change in LOC is often the earliest sign of rising ICP or deterioration.","Thirst isn't a sign of neurologic decline.","Unchanged from baseline isn't a new change.","Normal behavior."]},
+{d:4,q:"An older adult fell 3 days ago and has slowly worsening confusion. Which injury is most consistent?",o:["Subdural hematoma from torn bridging veins","Ischemic stroke from atrial fibrillation","Peripheral neuropathy","Migraine"],a:0,w:["Correct. Venous bleeding under the dura after a fall can expand slowly and raise ICP.","Stroke is sudden, not a slow decline after a fall.","Peripheral neuropathy doesn't cause confusion.","Migraine doesn't cause progressive confusion."]},
+{d:4,q:"A patient was resuscitated after 15 minutes of cardiac arrest. Which brain injury mechanism is most likely?",o:["Global ischemia with energy failure","Focal uncal herniation","Communicating hydrocephalus","Meningitis"],a:0,w:["Correct. No blood flow to the whole brain → no O₂ and glucose → ATP falls → widespread injury.","Herniation is caused by pressure, not the primary issue here.","Hydrocephalus is a CSF problem.","No infection is described."]},
+{d:4,q:"A stroke patient speaks fluently but uses wrong words and can't follow simple commands. This is:",o:["Aphasia","Dysarthria","Ataxia","Bradykinesia"],a:0,w:["Correct. Language comprehension and formulation are impaired = aphasia.","In dysarthria, language is intact and only articulation is impaired.","Ataxia is uncoordinated movement.","Bradykinesia is slow movement."]},
+{d:4,q:"A patient's arm weakness fully resolved after 15 minutes. He wants to go home. Best response:",o:["Explain that a TIA is a warning sign that needs evaluation","Agree, since symptoms are gone","Tell him it was a seizure","Tell him it was a migraine and to rest"],a:0,w:["Correct. 'It went away' doesn't mean harmless; TIA warns of stroke.","Going home without evaluation ignores the warning.","Nothing suggests seizure activity.","Assuming migraine is unsafe with sudden focal weakness."]},
+{d:4,q:"A patient has a tonic–clonic seizure that continues for 10 minutes without regaining consciousness. The greatest danger is:",o:["Respiratory failure from status epilepticus","Mild headache afterward","Temporary confusion","Bitten tongue"],a:0,w:["Correct. Status epilepticus can kill, including through respiratory failure.","A headache afterward isn't life-threatening.","Postictal confusion is expected.","A bitten tongue is minor compared with airway and breathing."]},
+{d:4,q:"A patient has fever, confusion, new seizures, and a focal deficit. Which CNS infection fits best?",o:["Encephalitis","Meningitis","Guillain–Barré","Tension-type headache"],a:0,w:["Correct. Brain parenchyma involvement = altered mental status, seizures, focal deficits.","Meningitis is mainly headache, fever, stiff neck.","GBS is a peripheral neuropathy.","Not an infection."]},
+{d:4,q:"A tumor blocks CSF flow out of the ventricles. This causes:",o:["Noncommunicating hydrocephalus","Communicating hydrocephalus","Vasogenic edema only","Hypothermia"],a:0,w:["Correct. Obstructed flow = noncommunicating.","Communicating = impaired ABSORPTION, not blockage.","The CSF blockage itself is hydrocephalus.","Unrelated."]},
+{d:4,q:"Why does fast treatment matter so much in ischemic stroke?",o:["The penumbra is impaired but may still be saved","Dead core tissue can always regrow","The skull expands to fit swelling","Ischemia only affects peripheral nerves"],a:0,w:["Correct. Penumbral tissue has reduced flow but isn't yet irreversibly injured.","The ischemic core doesn't regrow.","The skull is a fixed space.","Stroke is a brain injury."]},
+{d:4,q:"Even after blood flow is restored, brain injury can worsen for hours after a stroke. One mechanism is:",o:["Excitotoxicity with calcium-triggered cell damage","Increased glucose storage in neurons","Strengthened blood–brain barrier","Faster peripheral nerve conduction"],a:0,w:["Correct. Excess excitatory neurotransmitter → calcium influx → secondary damage.","Neurons don't store much glucose.","Injury tends to WEAKEN the BBB (vasogenic edema).","Unrelated to brain injury."]},
+{d:4,q:"A patient with a brain tumor reports morning headaches and vomiting. The most likely mechanism:",o:["Increased ICP from mass effect and edema","Low CSF pressure","Peripheral nerve compression","Hypothermia"],a:0,w:["Correct. A growing mass in the fixed skull raises ICP: headache, vomiting, decline.","A tumor raises pressure, not lowers it.","Brain tumors affect the brain.","Unrelated."]},
+{d:4,q:"After a head injury, a patient's right pupil is newly dilated and LOC is falling. The nurse suspects:",o:["Uncal herniation compressing CN III","Cerebellar ataxia","Peripheral polyneuropathy","Normal postconcussion finding"],a:0,w:["Correct. CN III compression dilates the pupil; this is an emergency.","Ataxia doesn't cause a dilated pupil.","Not a brain finding.","A newly dilated pupil is never a normal finding."]}
+];
+
+/* ---------------- APP ---------------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("neuro-"+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("neuro-"+k,JSON.stringify(v)); }catch(e){} }
+};
+let mode = "cards";
+let deck = store.get("deck","all");
+const known = new Set(store.get("known",[]));
+
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const tag = d => `<span class="tag t${d}">Deck ${d}</span>`;
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const inDeck = d => deck==="all" || String(d)===String(deck);
+
+function renderDeckRow(){
+  const opts = [["all","All 4 decks"],...Object.keys(DECKS).map(k=>[k,`${k}. ${DECKS[k].name}`])];
+  $("#deckrow").innerHTML = opts.map(([v,l])=>`<button class="seg chip" data-deck="${v}" aria-pressed="${String(deck)===v}">${l}</button>`).join("");
+}
+function setModeButtons(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.mode===mode));
+}
+document.addEventListener("click",e=>{
+  const m=e.target.closest("[data-mode]"); if(m){ location.hash=m.dataset.mode; return; }
+  const d=e.target.closest("[data-deck]"); if(d){ deck=d.dataset.deck; store.set("deck",deck); renderDeckRow(); render(); }
+});
+
+function render(){
+  setModeButtons();
+  if(mode!=="exam"){clearInterval(eTimer);}
+  if(mode==="sort") { startSort(); }
+  else if(mode==="exam") { examIntro(); }
+  else if(mode==="cards") startCards();
+  else startQuiz();
+  window.scrollTo(0,0);
+}
+
+/* Flashcards */
+let cq=[], ci=0, onlyLearning=false;
+const cardId = c => c[1];
+function startCards(){
+  let pool = CARDS.filter(c=>inDeck(c[0]));
+  if(onlyLearning) pool = pool.filter(c=>!known.has(cardId(c)));
+  cq = shuffle(pool); ci = 0; drawCard();
+}
+function drawCard(){
+  const total = CARDS.filter(c=>inDeck(c[0])).length;
+  const knownN = CARDS.filter(c=>inDeck(c[0]) && known.has(cardId(c))).length;
+  let h = `<section class="card"><div class="stats"><span>Card <b>${Math.min(ci+1,cq.length)}</b> of <b>${cq.length}</b></span><span>Mastered <b>${knownN}</b> / ${total}</span></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${total?knownN/total*100:0}%"></i></div></section>`;
+  if(!cq.length){
+    h += `<section class="card"><h2>Nothing left here</h2><p>You've marked every card in this set as mastered.</p><div class="btns"><button class="btn primary" id="allc">Study all cards again</button><button class="btn" id="resetc">Reset mastered cards</button></div></section>`;
+    app.innerHTML=h;
+    $("#allc").onclick=()=>{onlyLearning=false;startCards();};
+    $("#resetc").onclick=()=>{CARDS.filter(c=>inDeck(c[0])).forEach(c=>known.delete(cardId(c)));store.set("known",[...known]);onlyLearning=false;startCards();};
+    return;
+  }
+  if(ci>=cq.length){
+    h += `<section class="card"><h2>Round complete</h2><p>You went through ${cq.length} cards. Go again with only the ones you're still learning, or reshuffle everything.</p>
+    <div class="btns"><button class="btn primary" id="again">Study "still learning" cards</button><button class="btn" id="allc">Reshuffle all</button><button class="btn" data-mode="quiz">Take the quiz</button></div></section>`;
+    app.innerHTML=h;
+    $("#again").onclick=()=>{onlyLearning=true;startCards();};
+    $("#allc").onclick=()=>{onlyLearning=false;startCards();};
+    return;
+  }
+  const c = cq[ci];
+  h += `<div class="flip" id="flip" tabindex="0" role="button" aria-label="Flashcard. Press to flip.">
+    <div class="flip-in">
+      <div class="face front">${tag(c[0])}<div class="q">${esc(c[1])}</div><div class="hint">Say the answer out loud, then tap the card (or press Space) to flip.</div></div>
+      <div class="face back">${tag(c[0])}<div class="back-term">${esc(c[1])}</div>
+        <div class="box def"><b class="lbl">Definition</b>${esc(c[2])}</div>
+        <div class="box pic"><b class="lbl">In plain English</b>${esc(c[3])}</div>
+        <div class="tipline"><b>Memory tip:</b> ${esc(c[4])}</div></div>
+    </div></div>
+  <div class="btns"><button class="btn" id="prev" ${ci===0?"disabled":""}>Back</button><button class="btn bad" id="learning">Still learning</button><button class="btn good" id="gotit">Got it</button></div>
+  <div class="btns"><label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="onlyl" ${onlyLearning?"checked":""}> Only show cards I'm still learning</label></div>`;
+  app.innerHTML = h;
+  const f=$("#flip");
+  const flip=()=>f.classList.toggle("on");
+  f.onclick=flip;
+  f.onkeydown=e=>{ if(e.key===" "||e.key==="Enter"){ e.preventDefault(); flip(); } };
+  // size the card to fit its longer face
+  requestAnimationFrame(()=>{ const fr=f.querySelector(".front"), bk=f.querySelector(".back"); const hgt=Math.max(300, bk.scrollHeight+4, fr.scrollHeight+4); f.style.minHeight=hgt+"px"; f.querySelector(".flip-in").style.minHeight=hgt+"px"; });
+  $("#prev").onclick=()=>{ci=Math.max(0,ci-1);drawCard();};
+  $("#learning").onclick=()=>{known.delete(cardId(c));store.set("known",[...known]);ci++;drawCard();};
+  $("#gotit").onclick=()=>{known.add(cardId(c));store.set("known",[...known]);ci++;drawCard();};
+  $("#onlyl").onchange=e=>{onlyLearning=e.target.checked;startCards();};
+}
+
+/* Quiz */
+let qq=[], qi=0, score=0, missed=[], answered=false;
+function startQuiz(list){
+  const pool = list || QUIZ.filter(q=>inDeck(q.d));
+  qq = shuffle(pool).map(q=>({...q, opts: shuffle(q.o.map((t,i)=>({t, why:q.w[i], ok:i===q.a})))}));
+  qi=0; score=0; missed=[]; drawQ();
+}
+function drawQ(){
+  if(qi>=qq.length) return quizEnd();
+  answered=false;
+  const q=qq[qi];
+  let h = `<section class="card"><div class="stats"><span>Question <b>${qi+1}</b> of <b>${qq.length}</b></span><span>Score <b>${score}</b></span></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${qi/qq.length*100}%"></i></div></section>
+  <section class="card">${tag(q.d)}<div class="qtext">${esc(q.q)}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <div class="fb" id="fb"></div></section>`;
+  app.innerHTML=h;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  if(answered) return; answered=true;
+  const q=qq[qi], pick=q.opts[i], right=q.opts.find(o=>o.ok), rightI=q.opts.indexOf(right);
+  app.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true; if(q.opts[j].ok) b.classList.add("right"); else if(j===i) b.classList.add("wrong"); });
+  if(pick.ok) score++; else missed.push({q, pick});
+  const others = q.opts.map((o,j)=>({o,j})).filter(x=>x.j!==i && x.j!==rightI);
+  let h = pick.ok
+    ? `<div class="verdict ok">Correct</div><div class="why ok"><b>Why it's right</b>${esc(pick.why)}</div>`
+    : `<div class="verdict no">Not quite</div><div class="why no"><b>Why ${"ABCD"[i]} is wrong</b>${esc(pick.why)}</div><div class="why ok"><b>The answer is ${"ABCD"[rightI]}</b>${esc(right.why)}</div>`;
+  if(others.length) h += `<details><summary>Why the other choices are wrong</summary><ul>${others.map(x=>`<li><b>${"ABCD"[x.j]}. ${esc(x.o.t)}</b>: ${esc(x.o.why)}</li>`).join("")}</ul></details>`;
+  h += `<div class="btns"><button class="btn primary" id="next">${qi+1<qq.length?"Next question":"See my results"}</button></div>`;
+  $("#fb").innerHTML=h;
+  $("#next").focus();
+  $("#next").onclick=()=>{qi++;drawQ();};
+}
+function quizEnd(){
+  const pct = qq.length?Math.round(score/qq.length*100):0;
+  const key="best-"+deck, best=Math.max(store.get(key,0),pct); store.set(key,best);
+  const msg = pct>=90?"Excellent. You're exam-ready on this set.":pct>=75?"Solid. Review the misses below, then retake.":pct>=50?"Getting there. Review the flashcards for the topics you missed.":"Work through the flashcards, then come back.";
+  let h = `<section class="card"><div class="score">${score} / ${qq.length} · ${pct}%</div><p>${msg}</p><p class="muted">Best score on this set: ${best}%</p>
+  <div class="btns">${missed.length?`<button class="btn primary" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn" id="newq">New shuffled quiz</button><button class="btn" data-mode="cards">Back to flashcards</button></div></section>`;
+  if(missed.length){
+    h += `<section class="card"><h2 style="font-size:20px;margin-bottom:10px">Review what you missed</h2><div class="missed">${missed.map(m=>{const r=m.q.opts.find(o=>o.ok);return `<div class="m">${tag(m.q.d)}<p><b>${esc(m.q.q)}</b></p><p>You picked: ${esc(m.pick.t)}. ${esc(m.pick.why)}</p><p><b>Answer: ${esc(r.t)}.</b> ${esc(r.why)}</p></div>`;}).join("")}</div></section>`;
+  }
+  app.innerHTML=h;
+  const r=$("#retry"); if(r) r.onclick=()=>startQuiz(missed.map(m=>QUIZ.find(x=>x.q===m.q.q)));
+  $("#newq").onclick=()=>startQuiz();
+}
+
+/* Sort game: "Which one is it?" */
+let sq=[], si=0, sScore=0, streak=0, bestStreak=0, sMissed=[];
+function startSort(){
+  const items=[];
+  SORTS.filter(s=>inDeck(s.d)).forEach(s=>s.i.forEach(it=>items.push({d:s.d,p:s.p,b:s.b,clue:it[0],a:it[1],why:it[2]})));
+  sq=shuffle(items).slice(0,25); si=0; sScore=0; streak=0; bestStreak=0; sMissed=[]; drawSort();
+}
+function drawSort(){
+  if(si>=sq.length) return sortEnd();
+  const it=sq[si];
+  app.innerHTML=`<section class="card"><div class="stats"><span>Clue <b>${si+1}</b> of <b>${sq.length}</b></span><span>Correct <b>${sScore}</b></span><span>Streak <b>${streak}</b></span></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${si/sq.length*100}%"></i></div></section>
+  <section class="card">${tag(it.d)}<p class="muted" style="margin:10px 0 4px;font-weight:600">${esc(it.p)}</p><div class="qtext" style="margin-top:0">${esc(it.clue)}</div>
+  <div class="buckets">${it.b.map((b,i)=>`<button class="bucket" data-i="${i}">${esc(b)}</button>`).join("")}</div><div class="fb" id="fb"></div></section>
+  <p class="muted" style="margin:0">Go fast. This drill trains you to tell look-alike conditions apart, the way exam questions do.</p>`;
+  app.querySelectorAll(".bucket").forEach(b=>b.onclick=()=>sortAnswer(+b.dataset.i));
+}
+function sortAnswer(i){
+  const it=sq[si], ok=i===it.a;
+  app.querySelectorAll(".bucket").forEach((b,j)=>{b.disabled=true; if(j===it.a)b.classList.add("right"); else if(j===i)b.classList.add("wrong");});
+  if(ok){sScore++;streak++;bestStreak=Math.max(bestStreak,streak);} else {streak=0;sMissed.push({it,pick:i});}
+  $("#fb").innerHTML=`<div class="verdict ${ok?"ok":"no"}">${ok?"Correct":"It's "+esc(it.b[it.a])}</div>
+  <div class="why ${ok?"ok":"no"}"><b>Why</b>${esc(it.why)}</div>
+  <div class="btns"><button class="btn primary" id="next">${si+1<sq.length?"Next clue":"See results"}</button></div>`;
+  $("#next").focus(); $("#next").onclick=()=>{si++;drawSort();};
+}
+function sortEnd(){
+  const pct=Math.round(sScore/sq.length*100);
+  let h=`<section class="card"><div class="score">${sScore} / ${sq.length} · ${pct}%</div><p>Best streak: ${bestStreak}</p>
+  <div class="btns"><button class="btn primary" id="again">New round</button><button class="btn" data-mode="exam">Try the exam simulation</button></div></section>`;
+  if(sMissed.length) h+=`<section class="card"><h2 style="font-size:20px;margin-bottom:10px">Mix-ups to fix</h2><div class="missed">${sMissed.map(m=>`<div class="m">${tag(m.it.d)}<p><b>${esc(m.it.clue)}</b></p><p>You said ${esc(m.it.b[m.pick])}. It's <b>${esc(m.it.b[m.it.a])}</b>: ${esc(m.it.why)}</p></div>`).join("")}</div></section>`;
+  app.innerHTML=h; $("#again").onclick=startSort;
+}
+
+/* Exam simulation */
+let eq=[], ei=0, eAns=[], eStart=0, eTimer=null, eStarted=false;
+const SECS_PER_Q=90;
+function examIntro(){
+  clearInterval(eTimer); eStarted=false;
+  const n=Math.min(25, EXAM.filter(q=>inDeck(q.d)).length);
+  app.innerHTML=`<section class="card intro"><h2>Exam simulation</h2>
+  <p>${n} new application questions you haven't seen in the quiz, in random order. You get 90 seconds per question (${Math.round(n*1.5)} minutes total), about the pace of a real nursing exam.</p>
+  <p>No feedback until the end, just like the real test. Before you lock each answer, type one line on <b>why</b>. At the end you'll compare your reasoning with the correct explanation.</p>
+  <p>Treat it like the real thing: no notes, phone down. Aim for 88% or higher here; that's your real target.</p>
+  <div class="btns"><button class="btn primary" id="go">Start exam</button></div></section>`;
+  $("#go").onclick=startExam;
+}
+function startExam(){
+  const pool=EXAM.filter(q=>inDeck(q.d));
+  eq=shuffle(pool).slice(0,25).map(q=>({...q,opts:shuffle(q.o.map((t,i)=>({t,why:q.w[i],ok:i===q.a})))}));
+  ei=0; eAns=[]; eStart=Date.now(); eStarted=true;
+  clearInterval(eTimer); eTimer=setInterval(tick,1000); drawExam();
+}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
+function tick(){
+  const el=$("#clock"); if(!el){clearInterval(eTimer);return;}
+  const left=eq.length*SECS_PER_Q-(Date.now()-eStart)/1000;
+  el.textContent = left>=0 ? fmt(left)+" left" : "Over time by "+fmt(-left);
+  el.className = left<0?"over":left<120?"low":"";
+}
+function drawExam(){
+  if(ei>=eq.length) return examEnd();
+  const q=eq[ei];
+  app.innerHTML=`<section class="card"><div class="stats"><span>Question <b>${ei+1}</b> of <b>${eq.length}</b></span><span id="clock"></span></div>
+  <div class="bar" style="margin-top:8px"><i style="width:${ei/eq.length*100}%"></i></div></section>
+  <section class="card">${tag(q.d)}<div class="qtext">${esc(q.q)}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" aria-pressed="false"><span class="k">${"ABCD"[i]}</span><span>${esc(o.t)}</span></button>`).join("")}</div>
+  <label for="why" class="muted" style="display:block;margin:14px 0 6px;font-weight:600">Why? One line, in your own words</label>
+  <textarea id="why" rows="2" placeholder="e.g. Ascending weakness is reaching the breathing muscles"></textarea>
+  <div class="btns" style="margin-top:12px"><button class="btn primary" id="lock" disabled>Lock answer</button></div></section>`;
+  tick();
+  let pick=-1;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{pick=+b.dataset.i;app.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("chosen",x===b);x.setAttribute("aria-pressed",x===b);});$("#lock").disabled=false;});
+  $("#lock").onclick=()=>{eAns.push({q,pick,why:$("#why").value.trim()});ei++;drawExam();};
+}
+function examEnd(){
+  clearInterval(eTimer); eStarted=false;
+  const used=(Date.now()-eStart)/1000, right=eAns.filter(a=>a.q.opts[a.pick].ok).length, pct=Math.round(right/eAns.length*100);
+  const key="exam-best-"+deck, best=Math.max(store.get(key,0),pct); store.set(key,best);
+  const verdict = pct>=88 ? `You hit the 88% target. Keep it there on a second run before Tuesday.` : `You need ${Math.ceil(eAns.length*0.88)-right} more correct to reach 88%. Study the misses below, drill those topics in the sort game, then retake.`;
+  let h=`<section class="card"><div class="score">${right} / ${eAns.length} · ${pct}%</div><p><b>${verdict}</b></p>
+  <p class="muted">Time used ${fmt(used)} of ${fmt(eAns.length*SECS_PER_Q)} · Best exam score on this set: ${best}%</p>
+  <div class="btns"><button class="btn primary" id="retake">Retake (new order)</button><button class="btn" data-mode="sort">Drill with the sort game</button></div></section>
+  <section class="card"><h2 style="font-size:20px;margin-bottom:10px">Answer review: compare your "why"</h2><div class="missed">`;
+  eAns.forEach((a,n)=>{const r=a.q.opts.find(o=>o.ok), p=a.q.opts[a.pick], ok=p.ok;
+    h+=`<div class="m" style="border-color:var(${ok?"--right":"--wrong"})">${tag(a.q.d)} <b style="color:var(${ok?"--right":"--wrong"})">${ok?"Correct":"Missed"}</b><p><b>${n+1}. ${esc(a.q.q)}</b></p>
+    ${ok?"":`<p>You picked: ${esc(p.t)}. ${esc(p.why)}</p>`}
+    <p><b>Answer: ${esc(r.t)}.</b> ${esc(r.why)}</p>
+    <p class="muted">Your why: ${a.why?esc(a.why):"<i>(left blank)</i>"}</p></div>`;});
+  h+=`</div></section>`;
+  app.innerHTML=h; $("#retake").onclick=startExam;
+}
+
+function fromHash(){
+  const h=location.hash.replace("#","");
+  mode = ["cards","quiz","sort","exam"].includes(h)?h:"cards";
+  render();
+}
+window.addEventListener("hashchange",fromHash);
+renderDeckRow();
+fromHash();
+</script>
+</body>
+</html>
