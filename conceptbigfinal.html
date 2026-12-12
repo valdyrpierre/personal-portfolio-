@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NSG 2013 Study Guide</title>
+<meta name="claude:search" content="An interactive nursing fundamentals study guide with a home dashboard, a plain-English review and multiple-choice quiz for each chapter, This or That two-choice sorting drills, a mixed practice quiz and a timed 75-minute exam covering every question. Every answer explains why it is right or wrong, and progress is tracked by chapter. Like flashcards or an NCLEX-style practice quiz.">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6f6,#101a1c);--card:light-dark(#fff,#18262a);--ink:light-dark(#1b2326,#e8eeee);--muted:light-dark(#56636a,#9fb0b4);
+--line:light-dark(#dde3e3,#2b3d42);--accent:light-dark(#1d5c63,#6cc3c9);--onacc:light-dark(#fff,#0c1b1d);--accent2:light-dark(#e6f1f1,#1d3438);
+--good:light-dark(#1e7a46,#6fd39a);--goodbg:light-dark(#e7f5ec,#173426);--bad:light-dark(#b3261e,#ff8f86);--badbg:light-dark(#fbeaea,#3a1e1c);
+--warn:light-dark(#fff6dd,#3a3118);--warnline:light-dark(#efd98f,#6a5a25);--head:light-dark(#1d5c63,#0f2e32)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:17px}html.big{font-size:20px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button,select{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--head);color:#fff;padding:18px 16px 14px}
+header .in{max-width:820px;margin:0 auto}
+header h1{margin:0;font-size:1.35rem;line-height:1.15}
+header p{margin:4px 0 0;opacity:.88;font-size:.9rem}
+.topnav{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.topnav .in{max-width:820px;margin:0 auto;display:flex;gap:2px;padding:5px 4px}
+.topnav button{flex:1 1 0;min-height:48px;padding:5px 2px;white-space:nowrap;border:0;border-radius:10px;background:none;cursor:pointer;font-size:clamp(.66rem,2.6vw,.88rem);font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px}
+.topnav button .ic{font-size:1.1rem;line-height:1}
+.topnav button.on{background:var(--accent2);color:var(--accent)}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 30px}
+#pick{display:none}
+.btn{min-height:46px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent);color:var(--onacc);cursor:pointer;font-weight:600}
+.btn.ghost{background:var(--card);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+h2{margin:0 0 6px;font-size:1.25rem;color:var(--accent);line-height:1.2}
+h3{margin:18px 0 8px;font-size:1.05rem}
+.review li{margin:8px 0}
+.crumb{background:none;border:0;color:var(--accent);cursor:pointer;padding:6px 0;font-weight:600;font-size:.92rem;min-height:40px}
+.tabs{display:flex;gap:6px;margin:10px 0 4px}
+.tab{flex:1;min-height:46px;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;color:var(--muted)}
+.tab.on{background:var(--accent2);border-color:var(--accent);color:var(--accent)}
+.progress{font-size:.88rem;color:var(--muted);margin-bottom:8px}
+.pbar{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:-2px 0 12px}
+.pbar i{display:block;height:100%;background:var(--accent);border-radius:6px;transition:width .25s}
+.q{font-weight:600;font-size:1.08rem;margin:4px 0 12px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin:9px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;color:var(--ink);min-height:50px}
+.opt .key{display:inline-flex;align-items:center;justify-content:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--accent2);color:var(--accent);font-size:.8rem;font-weight:700;margin-right:8px;vertical-align:1px}
+.opt:hover:not(.done){border-color:var(--accent)}
+.opt.done{cursor:default}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.why{display:none;font-size:.92rem;color:var(--muted);margin-top:6px;font-weight:400}
+.opt.done .why{display:block}
+.opt.right .why{color:var(--good)}
+.opt.wrong .why{color:var(--bad)}
+.feedback{border-radius:12px;padding:14px;margin-top:12px;font-size:.98rem;scroll-margin:80px}
+.feedback.good{background:var(--goodbg);border:1.5px solid var(--good)}
+.feedback.bad{background:var(--badbg);border:1.5px solid var(--bad)}
+.feedback b{display:block;margin-bottom:4px}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.nav .btn{flex:1}
+.score{font-size:2.1rem;font-weight:700;color:var(--accent)}
+.tag{display:inline-block;font-size:.75rem;background:var(--accent2);color:var(--accent);padding:2px 9px;border-radius:20px;margin-bottom:6px}
+.tip{background:var(--warn);border:1px solid var(--warnline);border-radius:12px;padding:10px 12px;font-size:.92rem;margin-top:12px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.mode{text-align:left;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:flex;gap:12px;align-items:flex-start}
+.mode:hover{border-color:var(--accent)}
+.mode .ic{font-size:1.7rem;line-height:1}
+.mode b{display:block;font-size:1.02rem;color:var(--accent)}
+.mode span{font-size:.88rem;color:var(--muted)}
+.mode.main{background:var(--accent);border-color:var(--accent)}.mode.main b,.mode.main span{color:var(--onacc)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;min-height:56px}
+.row:hover{border-color:var(--accent)}
+.row .t{flex:1}.row .t small{display:block;color:var(--muted);font-size:.82rem}
+.row .pct{font-weight:700;font-size:.9rem;min-width:3em;text-align:right}
+.mini{height:5px;background:var(--line);border-radius:5px;margin-top:5px;overflow:hidden}.mini i{display:block;height:100%}
+.tt2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ttb{padding:16px 10px;border-radius:14px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;font-size:1rem;cursor:pointer;min-height:70px}
+.ttb.right{border-color:var(--good);background:var(--goodbg);color:var(--good)}
+.ttb.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.ttb:disabled{cursor:default}
+.stmt{font-size:1.25rem;font-weight:600;text-align:center;padding:24px 12px;background:var(--accent2);border-radius:14px;margin-top:8px}
+.timer{position:sticky;top:62px;z-index:5;background:var(--accent);color:var(--onacc);border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:12px}
+.timer.low{background:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:10px}
+.grid button{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:.85rem}
+.grid .ans{background:var(--accent2);border-color:var(--accent)}.grid .cur{outline:2px solid var(--accent)}.grid .flag{background:var(--warn);border-color:var(--warnline)}
+.opt.sel{border-color:var(--accent);background:var(--accent2)}
+.hint{font-size:.8rem;color:var(--muted);text-align:center;margin-top:10px}
+@media (hover:none){.hint{display:none}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal .card{max-width:420px;width:100%;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}.stats .score{font-size:1.6rem}
+.ans-line{display:block;margin-top:2px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 20px 30px}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>NSG 2013 Study Guide</h1>
+  <p>Learn it in plain English, then test yourself. Every answer explains <em>why</em>.</p>
+</div></header>
+<nav class="topnav"><div class="in">
+  <button data-go="home"><span class="ic">🏠</span>Home</button>
+  <button data-go="chapters"><span class="ic">📚</span>Chapters</button>
+  <button data-go="tt"><span class="ic">⚖️</span>This or That</button>
+  <button data-go="mix"><span class="ic">🔀</span>Practice</button>
+  <button data-go="exam"><span class="ic">⏱</span>Exam</button>
+  <button data-go="size" aria-label="Change text size"><span class="ic">Aa</span>Text</button>
+</div></nav>
+<div class="wrap">
+  <select id="pick" aria-hidden="true"></select>
+  <div id="app"></div>
+</div>
+<footer>Built from the NSG 2013 Fall 2026 lecture slides. Check anything unclear against your textbook (Taylor's Fundamentals) and your instructor.</footer>
+<script>
+const CH = [];
+function C(title, review, qs){ CH.push({title, review, qs}); }
+function Q(q, a, ...o){ return {q, a, o}; }
+
+/* ---------------- CH 1 ---------------- */
+C("Ch 1 – Introduction to Nursing", [
+"<b>Nursing is both a science and an art.</b> The science is the knowledge (anatomy, research). The art is how you apply it kindly to each person. It is patient-centered and holistic, meaning you care for the whole person: body, mind, social life and spirit.",
+"<b>The word \"nurse\" comes from the Latin <i>nutrix</i></b>, which means \"to nourish.\"",
+"<b>Florence Nightingale</b> (Crimean War, 1850s) made nursing its own profession separate from medicine. She pushed for nursing education, set standards for hospitals, started record keeping (used as research data), and saw how important nutrition and the patient's environment are.",
+"<b>The 4 aims of nursing:</b> (1) promote health, (2) prevent illness, (3) restore health, (4) help people cope with disability or death. Preventing illness is done mostly through <i>teaching</i>, such as smoking-cessation classes and prenatal care.",
+"<b>The caregiver role is the main nursing role.</b> It pulls all the other roles together: communicator, teacher, counselor, leader, researcher, advocate, collaborator.",
+"<b>Three education paths lead to the NCLEX-RN exam:</b> Diploma (2–3 yrs, hospital-based), ADN (2 yrs), BSN (4 yrs). Research suggests BSN nurses are better prepared for complex patients. Every RN must be licensed by a state.",
+"<b>Nurse Practice Acts</b> are state laws that set the legal scope of nursing, create the state Board of Nursing, and set education and licensing rules. <b>ANA Standards</b> describe what competent nursing looks like, and the nurse is accountable for following them.",
+"<b>QSEN</b> (Quality and Safety Education for Nurses) has 6 competencies: Patient-centered care, Teamwork and collaboration, Evidence-based practice, Quality improvement, Safety, Informatics."
+],[
+Q("A friend asks where the word \"nurse\" comes from. What do you tell them?",1,
+ ["From the Greek word for \"healer.\"","No. The slides trace the word to Latin, not Greek."],
+ ["From the Latin word nutrix, meaning \"to nourish.\"","Correct. Nursing's roots are in feeding and caring for people. That's why the word means \"to nourish.\""],
+ ["From the Old English word for \"mother.\"","No. Early nurses were often compared to caring mothers, but the word itself comes from Latin nutrix."],
+ ["From the name of Florence Nightingale's first hospital.","No. The word is centuries older than Nightingale."]),
+Q("Which of these is one of Florence Nightingale's contributions?",2,
+ ["She said nurses should always work under a physician's direct control.","No, the opposite. She declared nursing a separate field from medicine."],
+ ["She created the NCLEX licensing exam.","No. The NCLEX came much later and is run by the NCSBN."],
+ ["She started record keeping and used those records as research data.","Correct. She kept careful records and used the numbers to prove that cleaner conditions saved lives, an early form of nursing research."],
+ ["She wrote the first Nurse Practice Act.","No. Nurse Practice Acts are state laws passed by legislatures, not something Nightingale wrote."]),
+Q("A nurse runs a free smoking-cessation class at a community center. Which aim of nursing is this?",1,
+ ["Restoring health","No. Restoring health is for someone who is already sick, helping them recover."],
+ ["Preventing illness","Correct. The goal is to stop disease (like lung cancer) before it starts. Prevention is done mostly by teaching, exactly like this class."],
+ ["Facilitating coping with disability or death","No. That aim is about helping people adjust to a lasting disability or the end of life."],
+ ["Restoring self-actualization","No. That isn't one of the 4 aims. Self-actualization is a level of Maslow's hierarchy."]),
+Q("Which nursing role is considered the primary role that ties all the others together?",0,
+ ["Caregiver","Correct. Hands-on caregiving is the core role, and teaching, advocating and communicating all feed into it."],
+ ["Researcher","No. Nurses do research, but it isn't the role that pulls the others together."],
+ ["Leader","No. Leadership is important, but the slides name caregiver as the primary role."],
+ ["Advocate","No. Advocating (speaking up for the patient) is one role inside the bigger caregiver role."]),
+Q("What do Nurse Practice Acts do?",3,
+ ["They are hospital policies about uniforms and breaks.","No. These are state laws, not hospital rules."],
+ ["They are the ANA's code of ethics.","No. The Code of Ethics is a separate document from a professional group, not a law."],
+ ["They decide which nurses get promoted.","No. Promotions are decided by employers."],
+ ["They are state laws that define the legal scope of nursing and set up a Board of Nursing.","Correct. Each state passes its own Nurse Practice Act. It says what nurses may legally do, creates the Board of Nursing to enforce rules, and sets education and licensing requirements."]),
+Q("Which program takes about 4 years and focuses on both the art and science of nursing?",2,
+ ["Diploma program","No. Diploma programs are 2–3 years and hospital-based, focused on clinical skills."],
+ ["Associate Degree in Nursing (ADN)","No. ADN programs are about 2 years."],
+ ["Bachelor of Science in Nursing (BSN)","Correct. The BSN is a 4-year degree, and research suggests BSN nurses are better prepared for today's complex patients."],
+ ["LPN certificate","No. LPN/LVN programs are shorter and lead to a different license, not the RN."]),
+Q("Which of these is NOT one of the six QSEN competencies?",3,
+ ["Safety","Safety IS a QSEN competency, so it isn't the answer."],
+ ["Informatics","Informatics (using technology and data well) IS a QSEN competency."],
+ ["Teamwork and collaboration","Teamwork IS a QSEN competency."],
+ ["Speed of task completion","Correct, this one is NOT on the list. QSEN is about quality and safety, not doing tasks fast. The six are patient-centered care, teamwork, evidence-based practice, quality improvement, safety, and informatics."])
+]);
+
+/* ---------------- CH 2 ---------------- */
+C("Ch 2 – Theory, Research & Evidence-Based Practice", [
+"<b>Three ways we \"know\" things in nursing:</b> <i>Traditional</i> (\"we've always done it this way\"), <i>Authoritative</i> (an expert or boss said so), <i>Scientific</i> (research proved it). Scientific knowledge is the most trustworthy.",
+"<b>The four core concepts of nursing theory:</b> Person, Environment, Health, Nursing. The person (patient) is the most important.",
+"<b>Quantitative research = measuring.</b> It uses numbers, such as \"Did pain scores go down?\" <b>Qualitative research = understanding.</b> It uses words and experiences, such as \"What is living with chronic pain like?\"",
+"<b>Evidence-based practice (EBP)</b> is a problem-solving approach that combines the best research with nursing skill and the patient's wishes to get the best outcome.",
+"<b>PICO(T)</b> is how you build a good research question. <b>P</b> = patient/population/problem, <b>I</b> = intervention, <b>C</b> = comparison, <b>O</b> = outcome, <b>T</b> = time. Example: \"In hospital staff (P), does hand washing (I) compared with no hand washing (C) reduce hospital infections (O)?\"",
+"<b>NINR research goals:</b> build the science for practice, prevent disease and disability, manage symptoms, improve end-of-life and palliative care.",
+"<b>Obstacles to nursing research:</b> limited access to resources, not enough time, not enough training."
+],[
+Q("A nurse places a bar of soap in the patient's bed to relieve leg cramps because \"that's what my grandmother did.\" What kind of knowledge is this?",0,
+ ["Traditional knowledge","Correct. It's passed down by habit, not proven by research. Traditional knowledge is \"we've always done it this way.\""],
+ ["Scientific knowledge","No. Scientific knowledge comes from research studies. No good study shows that soap stops cramps."],
+ ["Authoritative knowledge","No. Authoritative means an expert or person in charge told you. Grandma's habit is tradition."],
+ ["Evidence-based practice","No. EBP is built on research evidence, which this lacks."]),
+Q("Turning immobile patients every 2 hours to prevent pressure injuries is backed by research. What kind of knowledge is this?",2,
+ ["Traditional","No. It's a long-standing habit, but what matters is that studies support it."],
+ ["Authoritative","No. It isn't just because a boss said so."],
+ ["Scientific","Correct. Research shows that relieving pressure regularly prevents skin breakdown, so it's scientific (evidence-based) knowledge."],
+ ["Intuitive","No. Intuition is a \"gut feeling\" from experience, not research."]),
+Q("A study asks patients to describe in their own words what living with chronic pain feels like. What type of research is this?",1,
+ ["Quantitative","No. Quantitative research uses numbers and measurements, like pain scores."],
+ ["Qualitative","Correct. It collects words, feelings and experiences to understand what something is like. Remember: qualitative = understanding."],
+ ["Experimental","No. An experiment tests an intervention and measures results. This study just listens to experiences."],
+ ["Traditional","No. That's a type of knowledge, not a type of research."]),
+Q("In the question \"Does hand washing among healthcare workers reduce hospital-acquired infections compared with no hand washing?\", what is the \"C\" in PICO?",2,
+ ["Healthcare workers","No. That's the P (population)."],
+ ["Hand washing","No. That's the I (intervention), the thing being tested."],
+ ["No hand washing","Correct. C is the comparison, what you compare the intervention against."],
+ ["Reduced infections","No. That's the O (outcome), the result you care about."]),
+Q("What does evidence-based practice (EBP) combine?",3,
+ ["Only what the most senior nurse prefers","No. That's authoritative knowledge, not EBP."],
+ ["Only what the hospital has always done","No. That's tradition, and EBP often challenges tradition."],
+ ["Only research results, ignoring the patient","No. EBP includes the patient's values and preferences."],
+ ["The best research evidence with nursing skill and patient preferences","Correct. EBP blends the art and science of nursing, using research plus clinical expertise plus what the patient wants."]),
+Q("Which is a common obstacle to nurses doing research?",0,
+ ["Limited time to take part in research","Correct. Busy workloads are a major barrier. The others are limited resources and not enough training in research."],
+ ["Too many research journals","No. Having journals isn't an obstacle. Not having access to them is."],
+ ["Patients refusing all care","No. That isn't one of the listed obstacles."],
+ ["Having too much research training","No. Too little training is the obstacle."])
+]);
+
+/* ---------------- CH 4 ---------------- */
+C("Ch 4 – Health of the Individual, Family & Community", [
+"<b>Maslow's hierarchy</b>, from the bottom (most basic) up. Memory trick: <b>\"P.S. I Love You\"</b>: <b>P</b>hysiologic, <b>S</b>afety, <b>Love</b> and belonging, <b>You</b> = self-esteem. Self-actualization is at the very top.",
+"<b>Physiologic needs:</b> oxygen, food, water, elimination, temperature, sexuality, activity, rest. <b>Safety:</b> physical (no hazards) and emotional (trust, freedom from fear).",
+"<b>Lower needs usually come first.</b> A person who is hungry and homeless won't focus on a support group (love and belonging) until food and shelter are handled. Knowing the levels helps you prioritize care.",
+"<b>Family</b> = any group who depend on one another for physical, emotional and financial support. Types: nuclear, extended, blended, single-parent.",
+"<b>Family functions:</b> physical, economic, reproductive, affective (emotional) and coping, socialization.",
+"<b>Risk factors for family health:</b> lifestyle, psychosocial, environmental, developmental, biologic.",
+"<b>Community factors:</b> support systems, health care available (rural vs. urban), money and insurance, environment (clean air and water). Nurses also help reduce environmental hazards and waste."
+],[
+Q("Using Maslow, which need should the nurse address FIRST?",0,
+ ["A patient who is short of breath","Correct. Oxygen is a physiologic need, the bottom of the pyramid. Without it nothing else matters."],
+ ["A patient who feels lonely","No. Loneliness is love and belonging, a higher level. Important, but it comes after physical survival."],
+ ["A patient worried about looking bad after surgery","No. That's self-esteem, even higher up."],
+ ["A patient who wants to finish writing a book","No. That's self-actualization, the very top level."]),
+Q("A newly diagnosed diabetic patient is homeless and often doesn't have food. Why might a diabetes support group not be the right first step?",2,
+ ["Support groups never help diabetics.","No. Support groups can help a lot, just not before basic needs are met."],
+ ["The patient is too old for a support group.","No. Age has nothing to do with it here."],
+ ["Food and shelter (physiologic and safety needs) have to be met before belonging needs.","Correct. Maslow says lower needs come first. A support group meets belonging needs, but this patient is still struggling with food and housing."],
+ ["Support groups are only for self-actualization.","No. Support groups meet love and belonging needs, not self-actualization."]),
+Q("What does the memory trick \"P.S. I Love You\" stand for?",1,
+ ["Pain, Sleep, Infection, Love, You","No. Those aren't Maslow's levels."],
+ ["Physiologic, Safety, Love and belonging, Self-esteem (You)","Correct. It lists Maslow's levels from the bottom up. Self-actualization sits above them at the top."],
+ ["Psychology, Sociology, Love, Yoga","No. It's a trick for Maslow's levels."],
+ ["Prevention, Safety, Illness, Learning, Youth","No. Those aren't Maslow's levels."]),
+Q("A mother, her new husband, and children from both of their earlier marriages live together. What type of family is this?",3,
+ ["Nuclear family","No. A traditional nuclear family is two parents and their shared children."],
+ ["Extended family","No. Extended families include relatives like grandparents, aunts and uncles."],
+ ["Single-parent family","No. There are two adults here."],
+ ["Blended family","Correct. A blended family joins parents and children from earlier relationships."]),
+Q("Which is an example of a community factor that affects health?",1,
+ ["The patient's favorite color","No. That has no real effect on health."],
+ ["Whether the town has clean drinking water","Correct. Environmental factors like clean water and air pollution are community factors that affect everyone's health."],
+ ["The patient's blood type","No. That's a biologic trait of one person, not a community factor."],
+ ["The nurse's shift schedule","No. That isn't a community health factor."]),
+Q("Which need belongs to the SAFETY level of Maslow's hierarchy?",2,
+ ["Getting enough sleep","No. Sleep and rest are physiologic needs."],
+ ["Feeling respected for your accomplishments","No. That's self-esteem."],
+ ["Feeling free from fear and protected from harm","Correct. Safety includes physical protection (no hazards) and emotional safety (trust, no fear or anxiety)."],
+ ["Being creative","No. Creativity is part of self-actualization."])
+]);
+
+/* ---------------- CH 8 ---------------- */
+C("Ch 8 – Communication", [
+"<b>Parts of communication:</b> a <i>stimulus</i> starts it, the <i>sender</i> (encoder) sends a <i>message</i> through a <i>channel</i> (visual, auditory, or kinesthetic = touch) to the <i>receiver</i> (decoder), who gives <i>feedback</i>. <i>\"Noise\"</i> is anything that distorts the message.",
+"<b>Verbal</b> = words, spoken or written. <b>Nonverbal</b> = body language: touch, eye contact, facial expression, posture, gait, gestures, appearance, silence.",
+"<b>Levels:</b> intrapersonal (self-talk), interpersonal (between people), small-group, organizational.",
+"<b>Personal space zones:</b> intimate (very close: parent and child), personal (close friends), social (acquaintances, work), public (speaking to an audience). Ask before touching private areas.",
+"<b>The helping relationship</b> has 3 phases: <b>Orientation</b> (introduce yourself, clarify roles, set goals), <b>Working</b> (the longest phase, where you meet the patient's needs), <b>Termination</b> (review goals, let the patient express feelings about ending). It is built on the <i>patient's</i> needs, not the nurse's.",
+"<b>Good interviewing techniques:</b> open-ended (\"Tell me about your pain\"), closed (yes/no), validating (\"I see you're grimacing, are you in pain?\"), clarifying, reflecting (\"You feel upset\"), sequencing, directing.",
+"<b>Blocks to communication:</b> clichés and false reassurance (\"Don't worry, it'll be fine\"), \"why\" questions (they feel accusing), probing, leading questions, giving advice, judging, changing the subject, using pet names (\"sweetie\").",
+"<b>Assertive vs. aggressive:</b> assertive nurses are honest, calm, use \"I\" statements and admit mistakes. Aggressive people violate others' rights to \"win.\" <b>Lateral (horizontal) violence</b> = nurse-to-nurse bullying.",
+"<b>SBAR / ISBARR</b> is a structured hand-off: (Identify), Situation, Background, Assessment, Recommendation, (Read-back)."
+],[
+Q("A frightened patient says, \"Nobody is telling me what's going on. I'm scared something bad will happen.\" Which response is most therapeutic?",2,
+ ["\"Don't worry, everything will be fine.\"","No. That's false reassurance, a cliché. It brushes off the patient's fear and suggests you aren't really interested."],
+ ["\"Why are you so worried?\"","No. \"Why\" questions put people on the defensive and can feel like an accusation."],
+ ["\"It sounds like you're really frightened. What concerns you most?\"","Correct. This shows empathy (it names the feeling) and uses an open-ended question so the patient can share more."],
+ ["\"Everyone here is doing their best. You need to be patient.\"","No. That's defensive and lecturing, a block to communication."]),
+Q("Which question is OPEN-ended?",0,
+ ["\"Tell me about your chest pain.\"","Correct. It can't be answered with yes or no, so the patient can describe things in their own words."],
+ ["\"Are you feeling better today?\"","No. That's a closed question, answered with yes or no."],
+ ["\"Did you take your medication this morning?\"","No. That's closed, a yes/no question."],
+ ["\"Is your pain a 5 out of 10?\"","No. That's closed and also leading, because it suggests a number."]),
+Q("Which phase of the helping relationship is usually the LONGEST, where the nurse and patient work together to meet the patient's needs?",1,
+ ["Orientation phase","No. Orientation is the beginning: introductions, roles and setting goals."],
+ ["Working phase","Correct. This is the long middle stretch where teaching, counseling and care happen."],
+ ["Termination phase","No. Termination is the ending, reviewing goals and saying goodbye."],
+ ["Preparatory phase","No. That's a phase of the nursing interview, not of the helping relationship."]),
+Q("A nurse says, \"I can see you're grimacing. Are you still having pain?\" Which interviewing technique is this?",3,
+ ["Directing","No. Directing brings the conversation back to an earlier topic."],
+ ["Sequencing","No. Sequencing puts events in time order (\"Did the pain start before or after exercise?\")."],
+ ["Reflecting","No. Reflecting repeats the patient's feelings back (\"You feel upset...\")."],
+ ["Validating","Correct. The nurse checks whether what they observed (grimacing) means what they think it means (pain)."]),
+Q("Which behavior shows ASSERTIVE (not aggressive) communication?",0,
+ ["Using calm \"I\" statements and admitting mistakes","Correct. Assertive nurses are honest and direct but respectful. They stand up for themselves and others without attacking."],
+ ["Raising your voice to win the argument","No. That's aggressive, focused on winning at all costs."],
+ ["Saying nothing and going along with everything","No. That's passive, not assertive."],
+ ["Blaming a coworker in front of the team","No. Blaming and accusing are aggressive behaviors."]),
+Q("Nurse-to-nurse bullying on a unit is called:",2,
+ ["Therapeutic communication","No. That's the helpful, patient-centered communication nurses should use."],
+ ["Assertiveness","No. Assertiveness is healthy and respectful."],
+ ["Lateral (horizontal) violence","Correct. It's hostility between peers at the same level. It hurts teamwork, increases errors, and causes stress and burnout."],
+ ["Group dynamics","No. Group dynamics just describes how group members relate to each other."]),
+Q("In SBAR, what does the \"R\" stand for?",1,
+ ["Report","No. In SBAR, R means Recommendation."],
+ ["Recommendation","Correct. After Situation, Background and Assessment, you say what you think should be done."],
+ ["Reassess","No. Reassessing is important, but it isn't the R in SBAR."],
+ ["Rights","No. That's from medication administration, not SBAR."]),
+Q("Talking with close friends usually happens in which personal space zone?",1,
+ ["Intimate zone","No. The intimate zone is very close contact, like a parent holding a child."],
+ ["Personal zone","Correct. The personal zone is for interacting with close friends."],
+ ["Social zone","No. The social zone is for acquaintances and work settings."],
+ ["Public zone","No. The public zone is for speaking to a group or audience."])
+]);
+
+/* ---------------- CH 9 ---------------- */
+C("Ch 9 – Teaching & Counseling", [
+"<b>Patient education</b> = helping patients change their knowledge, attitudes and skills so they can stay healthy. It supports the same aims: promote health, prevent illness, restore health, help with coping.",
+"<b>TEACH acronym:</b> <b>T</b>une in to the patient, <b>E</b>dit the information, <b>A</b>ct on every teaching moment, <b>C</b>larify often, <b>H</b>onor the patient as a partner.",
+"<b>Three learning domains:</b> <b>Cognitive</b> = knowledge (\"describe,\" \"list\"), <b>Psychomotor</b> = physical skills (\"demonstrate\"), <b>Affective</b> = attitudes and feelings (\"expresses less anxiety\").",
+"<b>Teach by age:</b> infants and toddlers, teach the parent. Preschoolers, play and simple words. School-age, include the child. Teens, respect independence. Adults learn best when the information is useful <i>now</i>. Older adults need short sessions, extra time, help with hearing or vision, and fewer distractions.",
+"<b>Health literacy</b> = being able to read, understand and act on health information. Only about 12% of Americans are proficient, so write materials at about a <b>5th-grade level</b>. <b>\"Ask Me 3\":</b> What is my main problem? What do I need to do? Why is it important?",
+"<b>Use teach-back</b> (\"Tell me in your own words what you'll do at home\") instead of \"Do you understand?\" People often say yes when they don't.",
+"<b>\"Noncompliance\" always has a reason:</b> money, fear, confusion, not ready to learn. Find the reason and build the plan <i>with</i> the patient.",
+"<b>Common teaching mistakes:</b> jargon, overloading, bad timing, not evaluating learning, relying only on videos, not documenting.",
+"<b>Positive reinforcement works. Criticism and punishment don't.</b> Teaching must be documented: the need, the plan, what was done, and proof that learning happened."
+],[
+Q("A nurse finishes teaching a patient about a new medication. What is the BEST way to check that the patient learned it?",2,
+ ["Ask, \"Do you understand?\"","No. Many people say yes to be polite even when they're confused, so this doesn't prove learning."],
+ ["Give the patient a pamphlet to read later.","No. A pamphlet is a teaching tool, not a way to check learning."],
+ ["Use teach-back: ask the patient to explain in their own words what they'll do.","Correct. Teach-back shows exactly what the patient understood and lets you fix any misunderstanding right away."],
+ ["Ask the family if the patient seemed to listen.","No. The patient is the primary source, and listening isn't the same as learning."]),
+Q("A patient practices checking their own blood sugar with a glucometer. Which learning domain is this?",1,
+ ["Cognitive","No. Cognitive is knowledge, like explaining what blood sugar is."],
+ ["Psychomotor","Correct. Psychomotor means learning a physical skill with your hands and body, like using a glucometer."],
+ ["Affective","No. Affective is about feelings, attitudes and values."],
+ ["Social","No. That isn't one of the three learning domains."]),
+Q("When teaching an older adult, which approach is best?",3,
+ ["One long session with all the information at once","No. Long sessions cause overload. Older adults do better with short sessions."],
+ ["Talking quickly to save time","No. Older adults should be given extra time."],
+ ["Teaching in a busy hallway","No. Reduce distractions so the patient can focus."],
+ ["Short sessions with extra time, and adjustments for hearing or vision problems","Correct. The slides list short sessions, extra time, accommodating sensory deficits, fewer distractions, and linking new information to familiar things."]),
+Q("At about what reading level should patient handouts be written?",0,
+ ["5th-grade level","Correct. Health literacy is low for most people (only about 12% are proficient), so simple language makes sure most patients can understand."],
+ ["High-school level","No. That's too hard for many patients."],
+ ["College level","No. Far too hard for most patients."],
+ ["The same level as the nursing textbook","No. Textbook language is full of jargon patients won't know."]),
+Q("A patient isn't following their discharge diet. What should the nurse do FIRST?",1,
+ ["Label the patient \"noncompliant\" in the chart and move on.","No. Labeling without finding the cause doesn't help, and noncompliance always has a reason."],
+ ["Find out WHY the patient isn't following the plan.","Correct. It could be cost, confusion, fear, or not seeing why it matters. Once you know the reason, you can build a plan together that the patient can actually follow."],
+ ["Tell the patient they'll get sicker if they don't listen.","No. That's a scare tactic, a form of negative reinforcement, which doesn't work."],
+ ["Repeat the same teaching louder.","No. If the teaching didn't work the first time, repeating it the same way won't fix it."]),
+Q("What does the \"H\" in the TEACH acronym stand for?",2,
+ ["Help the patient finish quickly","No. Rushing is the opposite of good teaching. The H is about respecting the patient as a partner."],
+ ["Have the family do the teaching","No. Family can help, but the nurse is responsible for teaching. The H is Honor the patient as a partner."],
+ ["Honor the patient as a partner in education","Correct. The patient is a partner in the process, not just someone who receives instructions."],
+ ["Hand out written materials","No. Handouts can help, but that isn't the H."]),
+Q("A patient's statement \"I feel less anxious about going home now\" shows learning in which domain?",2,
+ ["Cognitive","No. That would be knowledge, like naming warning signs."],
+ ["Psychomotor","No. That would be a physical skill."],
+ ["Affective","Correct. Affective learning is about changes in feelings, attitudes and values, such as less anxiety."],
+ ["Spiritual","No. That isn't one of the three domains."]),
+Q("Which is a common teaching MISTAKE?",0,
+ ["Using medical jargon","Correct. Jargon (\"you're hypoglycemic\") confuses patients. Use plain words (\"your blood sugar is low\")."],
+ ["Asking the patient what they already know","No. That's good practice, because you should assess before teaching."],
+ ["Documenting the teaching","No. Documenting is required, and forgetting to do it is the mistake."],
+ ["Giving positive feedback","No. Positive reinforcement helps learning."])
+]);
+
+/* ---------------- CH 10 ---------------- */
+C("Ch 10 – Leading, Managing & Delegating", [
+"<b>Leadership</b> = guiding and motivating people toward goals. <b>Explicit power</b> comes from your position or title (like being made charge nurse). <b>Implicit power</b> comes from things like personality.",
+"<b>Leadership styles:</b> <b>Autocratic</b>: the leader decides alone (often leads to high staff turnover). <b>Democratic</b>: the group shares decisions. <b>Laissez-faire</b>: hands-off, little direction. <b>Transformational</b>: charismatic, inspiring, open, willing to take risks.",
+"<b>The manager's jobs:</b> Planning (set goals), Organizing (get resources), Staffing (hire and train), Directing (lead day to day, like covering a call-out), Controlling (check quality and budget).",
+"<b>Mentor</b> = an experienced person who advises a newer one, usually unpaid. <b>Preceptor</b> = orients a new employee to the job, usually paid.",
+"<b>Conflict strategies:</b> avoiding, accommodating (one side gives in), competing (one side wins), compromising (both give something up), collaborating (both win), smoothing (complimenting or calming people to reduce emotion).",
+"<b>Lewin's change theory:</b> Unfreezing (see that change is needed), Moving (make the change), Refreezing (the change becomes the new normal).",
+"<b>SWOT</b> = Strengths, Weaknesses, Opportunities, Threats. <b>SOAR</b> = Strengths, Opportunities, Aspirations, Results.",
+"<b>Delegation</b> = handing off a task while the RN <b>keeps accountability</b>. The RN cannot delegate any part of the nursing process: initial assessment, diagnosis, planning, evaluation, teaching. The RN <i>can</i> delegate basic care, vital signs, I&amp;O, simple dressing changes, transfers and postmortem care.",
+"<b>The 5 Rights of Delegation:</b> right task, right circumstance (the patient is stable), right person, right directions and communication, right supervision and evaluation."
+],[
+Q("A staff nurse is promoted to charge nurse. What type of power do they now have?",0,
+ ["Explicit power","Correct. Explicit power comes from your official position or title. The promotion gave it to them."],
+ ["Implied power","No. Implicit or implied power comes from personality or influence, not from a title."],
+ ["Reward power","No. The question is about where the power comes from, and here it's the position."],
+ ["Coercive power","No. Coercive power is based on threats or punishment."]),
+Q("A committee chair sets no agenda and lets members bring up and lead whatever topics they want. What leadership style is this?",0,
+ ["Laissez-faire","Correct. Laissez-faire (French for \"let it be\") is hands-off, with very little direction from the leader."],
+ ["Autocratic","No. An autocratic leader controls everything and decides alone."],
+ ["Democratic","No. A democratic leader still guides the group while sharing decisions. This chair gives almost no direction."],
+ ["Decentralization","No. That's an organizational structure, not a leadership style."]),
+Q("A nurse leader is charismatic, motivating and passionate, communicates openly, and is willing to take risks. What type of leadership is this?",3,
+ ["Autocratic","No. Autocratic leaders control and dictate. They aren't described as inspiring."],
+ ["Democratic","No. Democratic leadership is about shared decisions, not charisma."],
+ ["Transactional","No. Transactional leaders work through rewards and penalties for tasks done."],
+ ["Transformational","Correct. Transformational leaders inspire and motivate people toward a shared vision."]),
+Q("Which task can the RN safely delegate to assistive personnel (AP)?",3,
+ ["The initial assessment of a new patient","No. The initial assessment is part of the nursing process and must be done by the RN."],
+ ["Deciding on the nursing diagnosis","No. Diagnosing takes RN judgment and can't be delegated."],
+ ["Evaluating the patient's progress","No. Evaluation is part of the nursing process. RN only."],
+ ["Recording the patient's intake and output on a flow sheet","Correct. Measuring and recording I&O is a routine, predictable task within AP training. The RN still reviews the numbers."]),
+Q("After delegating a task to a UAP, who is accountable for the outcome?",1,
+ ["The UAP only","No. The UAP is responsible for doing the task correctly and reporting back, but accountability stays with the RN."],
+ ["The RN","Correct. Delegation transfers the doing, never the accountability. The RN still supervises and evaluates."],
+ ["The charge nurse only","No. The RN who delegated is accountable."],
+ ["The patient","No. The patient isn't accountable for care the RN delegated. The RN is."]),
+Q("A nurse manager helps with patient care to keep the unit running when a nurse calls out sick. Which management function is this?",2,
+ ["Planning","No. Planning is setting goals, like deciding on a nurse-to-patient ratio."],
+ ["Staffing","No. Staffing is hiring and orienting enough nurses."],
+ ["Directing","Correct. Directing is leading the daily work to reach goals, like stepping in to manage the flow of care."],
+ ["Controlling","No. Controlling is checking quality and budget, like a weekly budget review."]),
+Q("A manager compliments two nurses who are in conflict to calm things down. Which strategy is this?",1,
+ ["Competing","No. Competing means one side wins no matter what."],
+ ["Smoothing","Correct. Smoothing uses compliments and calming words to lower emotions. It eases tension, but the real issue may stay unsolved."],
+ ["Collaborating","No. Collaborating means working out a solution where both sides win."],
+ ["Avoiding","No. Avoiding means ignoring the conflict."]),
+Q("In Lewin's theory, what happens during the \"refreezing\" stage?",2,
+ ["People first realize a change is needed.","No. That's unfreezing."],
+ ["The change is planned and started.","No. That's moving."],
+ ["The change becomes the normal, stable way of doing things.","Correct. Refreezing locks the change in place as the new routine."],
+ ["The change is cancelled.","No. Refreezing means the change sticks. It isn't cancelled."]),
+Q("Which is one of the 5 Rights of Delegation?",0,
+ ["Right circumstance: the patient's condition is stable","Correct. Tasks should only be delegated when the patient is stable and the outcome is predictable."],
+ ["Right salary","No. Pay isn't one of the 5 Rights. They're task, circumstance, person, directions and communication, and supervision and evaluation."],
+ ["Right shift","No. The time of day isn't one of the 5 Rights. What matters is whether the task, patient, person and supervision are right."],
+ ["Right diagnosis","No. Diagnosing isn't delegated at all."])
+]);
+/* ---------------- CH 13 ---------------- */
+C("Ch 13 – Blended Competencies & Person-Centered Care", [
+"<b>Person-centered care</b> keeps the patient at the center. Care fits the patient's needs, values and choices, family is part of the team, information is shared openly, and the patient is the source of control.",
+"<b>A therapeutic relationship</b> is purposeful and goal-directed, aimed at the patient's best interest and health.",
+"<b>A professional nurse needs:</b> personal attributes (open-minded, self-aware, responsible, brave enough to question the system), a knowledge base, and blended competencies.",
+"<b>The 4 blended competencies:</b> <b>Cognitive</b> = thinking and knowledge (spotting side effects, teaching facts). <b>Technical</b> = hands-on skills (giving an injection). <b>Interpersonal</b> = relating to people (listening, comforting). <b>Ethical/legal</b> = doing what's right and lawful (questioning a dangerous order, protecting informed consent). Most nursing actions use several at once.",
+"<b>Problem-solving types:</b> trial and error (try options until one works), scientific (step by step), intuitive (gut feeling from experience). <b>Critical thinking</b> uses scientific problem solving plus intuition, logic and creativity.",
+"<b>Decision-making errors:</b> bias, not looking at the whole situation, impatience.",
+"<b>Nursing process (ADPIE)</b> characteristics: systematic (ordered, each step builds on the last), dynamic (steps overlap), interpersonal, outcome-oriented, universally applicable.",
+"<b>Clinical judgment (AACN):</b> recognize cues (assessment), generate and weigh hypotheses (diagnosis/planning), take action (implementation), evaluate outcomes (evaluation)."
+],[
+Q("A patient says, \"I signed the consent form, but I still don't understand the procedure.\" The nurse listens and tells the provider the patient needs more information before proceeding. Which two competencies did the nurse use?",1,
+ ["Cognitive and technical","No. No hands-on (technical) skill was used here."],
+ ["Interpersonal and ethical/legal","Correct. Listening to the patient's worries is interpersonal. Making sure consent is truly informed before going ahead is ethical/legal."],
+ ["Cognitive and ethical/legal","No. There's an ethical/legal piece, but the main other skill is listening (interpersonal), not knowledge."],
+ ["Interpersonal and technical","No. Nothing technical (hands-on) was done."]),
+Q("A nurse notices a prescribed dose is much higher than normal, decides it could harm the patient, and calls the provider to clarify. Which two competencies were used?",2,
+ ["Cognitive and technical","No. No hands-on skill was performed."],
+ ["Interpersonal and technical","No. Neither is the main skill here."],
+ ["Cognitive and ethical/legal","Correct. Knowing the usual dose and spotting the danger is cognitive. Refusing to give a harmful dose and questioning the order is ethical/legal."],
+ ["Technical and ethical/legal","No. The nurse didn't use a technical skill. They used knowledge."]),
+Q("Which action is an example of a COGNITIVE competency?",0,
+ ["Monitoring for side effects of a medication","Correct. This takes knowledge and thinking: you have to know what side effects to look for and what they mean."],
+ ["Giving an injection safely","No. That's technical, a hands-on skill."],
+ ["Comforting a patient who got bad news","No. That's interpersonal."],
+ ["Signing as a witness on a consent form","No. That's ethical/legal."]),
+Q("A new nurse calls the surgeon about severe incision pain. The surgeon asks about vital signs and the wound, and the nurse has to go back and check. Which characteristic of the nursing process should the nurse have remembered?",3,
+ ["Centric","No. That isn't one of the characteristics."],
+ ["Dynamic","No. Dynamic means the steps overlap, but the issue here is skipping assessment."],
+ ["Interpersonal","No. The issue isn't how they related to the patient."],
+ ["Systematic","Correct. The nursing process goes in order, with each step built on the one before. The nurse should have fully assessed (vital signs, wound) before calling."]),
+Q("A long-term care resident lost 12 lb in 2 months. To make a person-centered judgment, what should the nurse do FIRST?",2,
+ ["Make sure the patient gets favorite foods","No. That's an intervention. You need to assess before you act."],
+ ["Make sure dentures are clean and in at meals","No. It might help, but it's still an intervention before you know the cause."],
+ ["Assess the patient's food and fluid intake over the last 1–3 days","Correct. Assessment always comes first. You need data before deciding what's wrong and what to do."],
+ ["Ask the nursing assistant to feed the patient at bedtime","No. That's an intervention without assessment."]),
+Q("Which type of problem solving is described as a \"gut feeling\" that develops with experience?",1,
+ ["Trial and error","No. That means testing options until one works."],
+ ["Intuitive","Correct. Intuition grows with experience. Expert nurses often sense something is wrong before the numbers show it."],
+ ["Scientific","No. Scientific problem solving follows ordered steps."],
+ ["Random","No. \"Random\" isn't a recognized type of problem solving. The three types are trial and error, scientific, and intuitive."])
+]);
+
+/* ---------------- CH 14 ---------------- */
+C("Ch 14 – Clinical Judgment", [
+"<b>Key concepts:</b> critical thinking, clinical reasoning, clinical judgment, situational awareness.",
+"<b>Models of clinical judgment:</b> Tanner's Clinical Judgment Model (noticing, interpreting, responding, reflecting), Lasater Rubric, Developing Nurses' Thinking Model, the NCSBN model, and the nursing process.",
+"<b>The NCSBN Clinical Judgment Measurement Model (CJMM)</b> is used on the NCLEX. It has <b>6 steps</b>: recognize cues, analyze cues, prioritize hypotheses, generate solutions, take actions, evaluate outcomes.",
+"<b>The nursing process as a \"mental model\":</b> an organized way of thinking that guides what you assess and do.",
+"<b>Decision-making theories:</b> <b>Humanistic–intuitive</b>: moves from rules to intuition with experience. <b>Information-processing</b>: works like a computer processor. <b>Cognitive continuum</b>: mixes intuition and analysis. <b>Rest framework</b>: the four parts of <i>moral</i> reasoning that come before ethical action.",
+"<b>COPA model skills:</b> assessment and intervention, communication, critical thinking, caring and relationships, management, leadership, teaching, knowledge integration."
+],[
+Q("Recognize cues, analyze cues, prioritize hypotheses, generate solutions, take actions, evaluate outcomes. Which model is this?",0,
+ ["The Clinical Judgment Measurement Model (CJMM)","Correct. These are the 6 steps of the NCSBN's CJMM, the model behind NCLEX questions."],
+ ["Tanner's Model","No. Tanner's uses 4 phases: noticing, interpreting, responding, reflecting."],
+ ["The nursing process","No. The nursing process is ADPIE: assess, diagnose, plan, implement, evaluate."],
+ ["Developing Nurses' Thinking Model","No. That's a different model."]),
+Q("Which framework describes the four parts of MORAL reasoning that come before ethical action?",3,
+ ["Information-processing model","No. It describes thinking like a computer processes data."],
+ ["Cognitive continuum theory","No. It blends intuitive and analytical thinking."],
+ ["Humanistic–intuitive approach","No. It's about moving from rules to intuition with experience."],
+ ["Rest framework","Correct. The Rest framework is about moral and ethical reasoning."]),
+Q("Which decision-making model compares thinking to a computer processor?",1,
+ ["Rest framework","No. That's about moral reasoning."],
+ ["Information-processing model","Correct. It describes taking in information, processing it, and producing a decision, like a computer."],
+ ["Tanner's model","No. Tanner's model describes how nurses notice, interpret, respond and reflect. It isn't the computer-style model."],
+ ["Humanistic–intuitive approach","No. That's about intuition growing with experience."]),
+Q("How many steps does the NCSBN Clinical Judgment Measurement Model have?",2,
+ ["4","No. Four is Tanner's model (or the AACN description)."],
+ ["5","No. Five is the nursing process (ADPIE)."],
+ ["6","Correct. Recognize cues, analyze cues, prioritize hypotheses, generate solutions, take actions, evaluate outcomes."],
+ ["8","No. The CJMM has 6 steps, not 8."])
+]);
+
+/* ---------------- CH 15-16 ---------------- */
+C("Ch 15 & 16 – Assessing & Diagnosing", [
+"<b>Assessment</b> = the systematic, continuous collection, analysis, validation and communication of patient data. It builds the database that every later step depends on, so errors here ripple forward.",
+"<b>A good assessment is:</b> purposeful, prioritized, complete, systematic, accurate, relevant, and recorded properly.",
+"<b>Types of assessment:</b> <b>Initial comprehensive</b> (at admission, full baseline), <b>Focused</b> (one specific problem, like pain), <b>Quick priority</b> (fast check of one urgent issue), <b>Emergency</b> (life-threatening crisis), <b>Time-lapsed</b> (compare now with an earlier baseline), <b>Triage</b> (who goes first), <b>Patient-centered</b> (the patient's response, including social context).",
+"<b>Subjective data</b> = only the patient can feel or report it: pain, nausea, dizziness, \"I'm nervous.\" <b>Objective data</b> = someone else can see or measure it: BP, temperature, vomiting, crackles, crying, refusing a meal tray.",
+"<b>Record what you SEE, not what you THINK.</b> \"Pacing and wringing hands\" (objective) is correct. \"Appears anxious\" is an interpretation.",
+"<b>The patient is the primary source.</b> Family, the chart, labs and other professionals are secondary sources.",
+"<b>Cue → Inference → Validate:</b> a cue is the data (flushed, trembling). An inference is your guess (fever?). Validate by measuring (take the temperature). <b>Validate</b> whenever data are inconsistent, unclear, unexpected, questionable, or don't match what you observe.",
+"<b>Cluster the cues.</b> A pattern of related findings (fever + RR 28 + SpO₂ 89% + crackles + cough) is much stronger evidence than one finding.",
+"<b>The nursing interview has 4 phases:</b> preparatory, introduction, working, termination.",
+"<b>Medical diagnosis</b> = the disease (pneumonia). <b>Nursing diagnosis</b> = the patient's <i>response</i> that nurses can treat (impaired gas exchange, activity intolerance). One patient can have both.",
+"<b>Types of nursing diagnosis:</b> <b>Problem-focused/actual</b> (it's happening now, with signs), <b>Risk</b> (not yet, but vulnerable), <b>Health promotion</b> (\"readiness for enhanced...\").",
+"<b>PES format:</b> <b>P</b>roblem <i>related to</i> <b>E</b>tiology <i>as evidenced by</i> <b>S</b>igns and symptoms. Actual diagnosis = 3 parts. Risk diagnosis = 2 parts (Risk for ___ related to risk factors), with <b>no \"as evidenced by\"</b>, because the problem hasn't happened yet."
+],[
+Q("A patient arrives on the medical unit and the nurse collects a complete baseline history and physical. What type of assessment is this?",0,
+ ["Initial comprehensive","Correct. Done shortly after admission, it builds the full baseline database."],
+ ["Focused","No. A focused assessment looks at one specific problem."],
+ ["Time-lapsed","No. Time-lapsed compares current findings with an earlier baseline."],
+ ["Emergency","No. Emergency assessments are for life-threatening crises."]),
+Q("A home-care nurse compares today's leg-swelling measurements with last month's. What type of assessment is this?",2,
+ ["Initial comprehensive","No. This isn't the first full assessment."],
+ ["Triage","No. Triage decides who gets care first."],
+ ["Time-lapsed","Correct. It compares current data with a previously collected baseline to see what changed."],
+ ["Quick priority","No. A quick priority assessment is a fast check of ONE urgent issue. Comparing with an old baseline is time-lapsed."]),
+Q("Four patients arrive at urgent care at the same time with different complaints. What type of assessment does the nurse do?",3,
+ ["Focused","No. A focused assessment digs into one problem for one patient. Here the nurse has to sort several patients."],
+ ["Patient-centered","No. That explores one patient's response and social situation. It doesn't decide who goes first."],
+ ["Initial comprehensive","No. There's no time for full assessments on everyone first."],
+ ["Triage","Correct. Triage decides which patient or problem needs care first."]),
+Q("Which finding is SUBJECTIVE data?",1,
+ ["Blood pressure 146/84","No. A BP reading is measured by someone else, so it's objective."],
+ ["\"I feel nauseated.\"","Correct. Only the patient can feel nausea. It's something they report, so it's subjective."],
+ ["Crackles heard at the lung bases","No. The nurse hears these, so they're objective."],
+ ["The patient becomes tearful","No. Crying can be seen by others, so it's objective, even though it shows emotion."]),
+Q("Which note is written CORRECTLY as an observation and not an interpretation?",2,
+ ["\"Patient appears anxious.\"","No. \"Appears anxious\" is your interpretation, and others might read the situation differently."],
+ ["\"Patient seems uncomfortable.\"","No. Too vague and interpretive."],
+ ["\"Patient pacing and wringing hands, avoiding eye contact.\"","Correct. It describes exactly what was seen, so anyone reading it knows what happened."],
+ ["\"Patient is being difficult.\"","No. That's judgmental and not an observation."]),
+Q("A patient says \"I feel completely fine,\" but the nurse sees them breathing fast and stopping twice to rest while crossing the room. What should the nurse do next?",1,
+ ["Document \"patient denies distress\" and move on.","No. This ignores a clear warning sign."],
+ ["Ask more questions and measure respiratory rate and oxygen saturation.","Correct. When what the patient says and what you see don't match, validate by collecting more data before drawing conclusions."],
+ ["Call the provider right away without more data.","No. The provider will want data first. Gather it quickly."],
+ ["Accept the patient's report because the patient is the primary source.","No. The patient is the primary source, but objective signs that conflict must be checked."]),
+Q("Which is a NURSING diagnosis, not a medical diagnosis?",3,
+ ["Pneumonia","No. Pneumonia is a disease, a medical diagnosis treated by a provider."],
+ ["Heart failure","No. Medical diagnosis."],
+ ["Stroke","No. Medical diagnosis."],
+ ["Activity intolerance","Correct. It describes the patient's response (getting tired or short of breath with activity), which nurses can help manage."]),
+Q("What is WRONG with: \"Risk for skin breakdown related to immobility as evidenced by a 2 cm stage I pressure injury\"?",0,
+ ["The skin damage already exists, so it shouldn't be a \"risk\" diagnosis.","Correct. A risk diagnosis is for a problem that hasn't happened yet, so it never has \"as evidenced by.\" Since the injury is present, use an actual (problem-focused) diagnosis."],
+ ["Immobility can't cause skin breakdown.","No. Immobility is a major cause of skin breakdown."],
+ ["The statement is too short.","No. Length isn't the problem."],
+ ["Nothing. It's written correctly.","No. Using \"risk for\" with evidence that the problem exists is a structural error."]),
+Q("In \"Activity intolerance related to generalized weakness as evidenced by shortness of breath with walking,\" what is the ETIOLOGY?",1,
+ ["Activity intolerance","No. That's the Problem (P)."],
+ ["Generalized weakness","Correct. The etiology is the cause, and it comes right after \"related to.\""],
+ ["Shortness of breath with walking","No. That's the evidence, the Signs/Symptoms (S), after \"as evidenced by.\""],
+ ["Walking","No. Walking is just the activity mentioned in the evidence. The cause (etiology) is what comes after \"related to.\""]),
+Q("A patient says, \"I want to improve my sleep habits so I have more energy.\" What type of nursing diagnosis fits?",2,
+ ["Actual (problem-focused)","No. The patient isn't describing a current problem with signs."],
+ ["Risk","No. They aren't at risk for a problem. They want to improve."],
+ ["Health promotion","Correct. The patient shows motivation and readiness to improve their health: \"Readiness for enhanced sleep.\""],
+ ["Medical","No. Medical diagnoses name diseases, like pneumonia. Wanting to improve sleep is a nursing health-promotion diagnosis."]),
+Q("A patient has SpO₂ 86%, RR 30, and BP 92/58. Which nursing diagnosis is the priority?",0,
+ ["Ineffective breathing pattern","Correct. ABCs (airway, breathing, circulation) come first. Low oxygen and fast breathing are life-threatening."],
+ ["Risk for impaired skin integrity","No. It matters, but it isn't life-threatening right now."],
+ ["Impaired comfort","No. Comfort comes after breathing is stable."],
+ ["Imbalanced nutrition","No. Nutrition is important but less urgent than breathing."])
+]);
+
+/* ---------------- CH 17-19 ---------------- */
+C("Ch 17, 18 & 19 – Planning, Implementing & Evaluating", [
+"<b>Planning</b> = set priorities, write patient outcomes, choose evidence-based interventions, and communicate the plan.",
+"<b>Three stages of planning:</b> <b>Initial</b> (at admission, by the nurse who did the assessment), <b>Ongoing</b> (every nurse who cares for the patient keeps it updated), <b>Discharge</b> (starts at <i>admission</i>, not at the end).",
+"<b>Priorities:</b> immediate threats and safety first, then ABCs, then Maslow, then patient preference when appropriate.",
+"<b>Outcomes describe what the PATIENT will do,</b> not the nurse. Make them <b>SMART</b>: Specific, Measurable, Attainable, Realistic, Time-bound. Example: \"By tomorrow morning, patient will walk 40 feet with a walker and standby assistance.\"",
+"<b>Outcome types:</b> <b>Cognitive</b> (knowledge: lists, identifies), <b>Psychomotor</b> (skill: demonstrates), <b>Affective</b> (feelings and values: verbalizes less anxiety), <b>Physiologic</b> (body changes: RR 12–20). Also clinical, functional and quality-of-life outcomes.",
+"<b>Intervention types:</b> <b>Independent / nurse-initiated</b> (no order needed: repositioning, teaching, elevating heels), <b>Dependent / provider-initiated</b> (needs an order: giving medication), <b>Collaborative</b> (with another discipline: helping with PT's exercises, social work referral).",
+"<b>Implementation steps:</b> reassess BEFORE acting, do the intervention, watch the response, record and revise.",
+"<b>Delegation</b> moves the doing to someone else, but the RN keeps accountability.",
+"<b>Evaluation:</b> collect data, compare with the outcome, judge it (met, partially met, not met), then decide: <b>Terminate</b> (goal met), <b>Continue</b> (progressing), <b>Modify</b> (not working, or things changed).",
+"<b>Match the evaluation method to the outcome.</b> Cognitive: ask them to explain (teach-back). Psychomotor: watch them do it. Affective: talk with them and observe behavior. Physiologic: measure it.",
+"<b>The same action can be a different phase.</b> Taking a BP at admission is assessment. Taking it after a BP medication to see whether it worked is evaluation. The purpose decides the phase."
+],[
+Q("Which outcome statement is the STRONGEST?",3,
+ ["\"Patient will understand how to use the walker before discharge.\"","No. \"Understand\" can't be observed or measured."],
+ ["\"Patient will improve mobility during hospitalization.\"","No. \"Improve\" is vague, with no measurable target."],
+ ["\"The nurse will ambulate the patient three times per shift.\"","No. Outcomes describe what the PATIENT will do, not the nurse. This is an intervention."],
+ ["\"By tomorrow morning, patient will ambulate 40 feet using a walker with standby assistance.\"","Correct. It's SMART: who (the patient), what (walk), how much (40 feet with a walker), and when (by tomorrow morning)."]),
+Q("When should discharge planning begin?",0,
+ ["At admission","Correct. Starting early gives time to find barriers (transportation, money, home equipment) and teach skills."],
+ ["The day before discharge","No. Too late to solve problems like transportation or equipment."],
+ ["After the provider writes the discharge order","No. That leaves no time to arrange rides, equipment or teaching before the patient goes home."],
+ ["Only if the patient asks","No. It's part of every patient's care."]),
+Q("A nurse refers a patient to social work for help with transportation to follow-up appointments. What type of intervention is this?",2,
+ ["Independent","No. Independent interventions are things the nurse does alone."],
+ ["Dependent (provider-initiated)","No. It doesn't require a provider's order like a medication does."],
+ ["Collaborative","Correct. It involves another discipline (social work). This is a frequently tested point."],
+ ["Evaluation","No. It's an intervention, not evaluation."]),
+Q("Which is an INDEPENDENT (nurse-initiated) intervention?",1,
+ ["Giving a prescribed pain medication","No. Medications need a provider's order, so this is dependent."],
+ ["Elevating the patient's heels off the bed to prevent skin breakdown","Correct. Nurses can do this without an order. It's within nursing scope."],
+ ["Helping with exercises prescribed by physical therapy","No. That's collaborative, because it's PT's plan."],
+ ["Starting a new antibiotic","No. That needs an order."]),
+Q("Thirty minutes after giving a pain medication, the nurse asks the patient to rate their pain. Which phase is this?",3,
+ ["Assessment","No. The same question at first meeting would be assessment, but here the purpose is to check the medication."],
+ ["Diagnosis","No. Diagnosis is naming the problem. The nurse here is checking whether a treatment worked."],
+ ["Implementation","No. Giving the medication was implementation. Checking whether it worked is the next phase."],
+ ["Evaluation","Correct. The purpose is to judge whether the intervention worked. Purpose determines the phase."]),
+Q("The goal is \"Patient will walk safely with a walker by discharge.\" Which finding shows the goal is MET?",2,
+ ["The patient explains why the walker prevents falls.","No. That shows knowledge (cognitive), not that they can actually walk safely."],
+ ["The patient takes part in assisted walks twice a day.","No. That's participation in an intervention, not proof of the goal."],
+ ["The patient walks 50 feet with the walker without losing balance.","Correct. It's observable proof of the exact skill in the goal: walking safely with the walker."],
+ ["The patient reports less discomfort getting out of bed.","No. That's about comfort, not safe walking."]),
+Q("After two days, the patient's pain is still 8/10, they aren't sleeping, and the medication isn't helping. What should the nurse do with the plan?",1,
+ ["Terminate it","No. Terminate is for goals that were fully met."],
+ ["Modify it","Correct. The outcome isn't being met, so reassess and change the interventions, the diagnosis, or the time frame."],
+ ["Continue it unchanged","No. Continue is for when steady progress is happening. Here there's none."],
+ ["Ignore it until discharge","No. Ignoring a plan that isn't working leaves the patient in pain. The nurse must act."]),
+Q("A patient is learning to give their own insulin injection. What is the BEST way to evaluate whether they can do it?",0,
+ ["Watch the patient perform the injection.","Correct. It's a psychomotor skill, so you must see them do it. Knowing how isn't the same as being able to do it."],
+ ["Ask the patient to describe the steps.","No. That tests knowledge (cognitive), not the skill."],
+ ["Ask whether they feel comfortable.","No. Feeling comfortable doesn't prove safe technique."],
+ ["Give them a handout.","No. That's teaching, not evaluating."]),
+Q("Which is the highest-priority nursing diagnosis for a patient with pneumonia?",1,
+ ["Impaired comfort (pain)","No. Pain matters, but breathing comes first."],
+ ["Impaired respiratory function","Correct. ABCs: breathing problems threaten life and take priority."],
+ ["Knowledge deficit about the condition","No. Teaching comes after the patient is stable."],
+ ["Lack of family support","No. That's psychosocial, a lower priority than breathing."]),
+Q("Before giving a planned intervention, what should the nurse ALWAYS do first?",2,
+ ["Document that it was done","No. Never document before doing something."],
+ ["Delegate it","No. Delegating doesn't replace checking that the intervention is still safe, and the RN must reassess first."],
+ ["Reassess the patient to make sure it's still safe and appropriate","Correct. The patient's condition can change fast, so reassess before acting."],
+ ["Call the provider","No. That isn't needed for every intervention."]),
+Q("A parent was taught ways to prevent high and low blood sugar in their child. Which shows the teaching worked?",1,
+ ["The parent checks the child's blood sugar correctly.","No. That's a different skill from what was taught (ways to prevent)."],
+ ["The parent repeats ways to prevent high and low blood sugar.","Correct. The teaching was about knowledge, so the best evaluation is the parent explaining it back (teach-back)."],
+ ["The parent says the information was clear and has no questions.","No. Saying it's clear doesn't prove learning."],
+ ["The parent smiles and thanks the nurse.","No. Being grateful isn't evidence of learning."])
+]);
+
+/* ---------------- CH 20 ---------------- */
+C("Ch 20 – Documenting & Reporting", [
+"<b>The patient record is a permanent LEGAL document.</b> If it wasn't documented, it wasn't done.",
+"<b>Good documentation is:</b> complete, accurate, concise, factual, organized, timely, legally prudent, and confidential.",
+"<b>Rules:</b> sign every entry (first initial, last name, title). Never sign for something you can't verify. <b>Never document before you do it.</b> Use <b>military time</b> (0945, not 9:45 am). Record facts, not interpretations. Draw a line through blank space.",
+"<b>Fixing an error:</b> draw a <b>single line</b> through it, write \"error in charting,\" and sign. Never erase, scribble out or white-out.",
+"<b>HIPAA</b> protects identifiable health information. Patients have the right to see and copy their record, request changes, get a list of who received it, and request restrictions. Breaches include talking where others can overhear, leaving screens visible, and throwing patient papers in regular trash.",
+"<b>The Joint Commission \"Do Not Use\" list:</b> don't write <b>U</b> (write \"unit\"), <b>IU</b>, <b>QD/QOD</b> (write \"daily\" / \"every other day\"), <b>MS/MSO4/MgSO4</b> (write the full drug name). <b>No trailing zero</b> (write 5 mg, not 5.0 mg). <b>Always use a leading zero</b> (0.5 mg, not .5 mg).",
+"<b>Verbal orders in an emergency:</b> read the order back, record it with the time and the provider's name, and the provider signs it afterward.",
+"<b>Charting methods:</b> source-oriented (narrative), problem-oriented (SOAP: Subjective, Objective, Assessment, Plan), <b>PIE</b> (Problem, Intervention, Evaluation; the care plan is built into the progress notes), Focus charting (Data, Action, Response), charting by exception.",
+"<b>ISBARR hand-off:</b> Identify, Situation, Background, Assessment, Recommendation, Read-back.",
+"<b>Purposeful hourly rounding, the 4 P's:</b> Pain, Personal needs (toileting), Positioning, Prevention of falls. Ask \"Is there anything else I can do? I have time,\" and say when you'll be back."
+],[
+Q("A nurse made a mistake in a paper chart entry. What is the correct way to fix it?",2,
+ ["Use white-out and rewrite it.","No. Never hide an entry. It looks like tampering with a legal record."],
+ ["Scribble over it until it can't be read.","No. Same problem: the original must stay readable."],
+ ["Draw a single line through it, write \"error in charting,\" and sign.","Correct. One line keeps the original readable, which is honest and legally safe."],
+ ["Tear out the page.","No. Pages are never removed from a legal record."]),
+Q("What's wrong with: \"0945 Morphine 2 mg will be administered to patient every 3 hours\"?",1,
+ ["It uses military time.","No. Military time is correct."],
+ ["It documents something that hasn't been done yet.","Correct. Never document before carrying out care. Chart only what actually happened."],
+ ["The dose is written wrong.","No. \"2 mg\" is written correctly."],
+ ["It's signed.","No. Every entry should be signed."]),
+Q("What's wrong with: \"Patient's response to pain appears to be exaggerated\"?",0,
+ ["It's a judgment, not an objective finding.","Correct. Document facts, like the patient's pain rating and what you observe, not opinions about the patient."],
+ ["It's too short.","No. Short entries are fine (concise is good). The problem is that it's a judgment."],
+ ["It uses the word \"pain.\"","No. Writing about pain is fine. The problem is calling the patient's response \"exaggerated,\" which is an opinion."],
+ ["Nothing. It's fine.","No. It's subjective, judgmental charting."]),
+Q("Which is written correctly according to the Joint Commission \"Do Not Use\" list?",3,
+ ["Insulin 10 U","No. \"U\" can be misread as 0 or 4, so 10 U could look like 100. Write \"units.\""],
+ ["Give .5 mg","No. Without a leading zero, the decimal can be missed and read as 5 mg, a 10× overdose."],
+ ["Give 5.0 mg","No. A trailing zero can be misread as 50 mg."],
+ ["Give 0.5 mg","Correct. A leading zero makes the decimal point obvious and prevents a deadly misread."]),
+Q("Which charting method builds the care plan into the progress notes instead of keeping a separate plan?",2,
+ ["Source-oriented records","No. Each discipline keeps notes on its own separate forms."],
+ ["Problem-oriented records","No. These are organized around problems but keep a separate plan."],
+ ["PIE (Problem, Intervention, Evaluation)","Correct. PIE puts the care plan inside the progress notes, with problems numbered."],
+ ["Focus charting","No. Focus charting uses Data–Action–Response about a patient concern."]),
+Q("In a SOAP note, which part is \"Patient states 'I feel like I can't empty my bladder'\"?",0,
+ ["S (Subjective)","Correct. The patient's own words are subjective data."],
+ ["O (Objective)","No. Objective would be measured findings, like a temperature of 100.4."],
+ ["A (Assessment)","No. Assessment is the nurse's conclusion, like \"symptoms consistent with UTI.\""],
+ ["P (Plan)","No. The plan is what will be done next."]),
+Q("Which is a breach of patient confidentiality?",1,
+ ["Giving report to the oncoming nurse in a private area","No. That's appropriate. They need the information to give care."],
+ ["Discussing a patient's diagnosis in the elevator","Correct. Other people can overhear. Conversations that can be overheard are breaches."],
+ ["Logging off the computer when you walk away","No. That protects privacy."],
+ ["Shredding printed patient information","No. That's the correct way to dispose of it."]),
+Q("The 4 P's of purposeful rounding are pain, personal needs, positioning, and...",3,
+ ["Paperwork","No. Paperwork isn't one of the 4 P's. They're all about the patient's needs and safety."],
+ ["Pulse","No. Vital signs are checked separately. The 4 P's are pain, personal needs, positioning and preventing falls."],
+ ["Phone calls","No. Phone calls aren't one of the 4 P's."],
+ ["Prevention of falls","Correct. Checking these 4 P's every hour cuts down on call lights and falls."])
+]);
+/* ---------------- CH 25 ---------------- */
+C("Ch 25 – Asepsis & Infection Control", [
+"<b>Chain of infection (6 links):</b> infectious <b>agent</b> → <b>reservoir</b> (where it lives) → <b>portal of exit</b> → <b>means of transmission</b> (direct contact, indirect contact, airborne) → <b>portal of entry</b> → <b>susceptible host</b>. Break any link and you stop the infection. Hand hygiene breaks the transmission link.",
+"<b>Signs of infection:</b> local redness, heat, swelling, pain and loss of function. Systemic: fever and fatigue. Labs: <b>WBC above the normal 5,000–10,000/mm³</b>, higher ESR, positive cultures.",
+"<b>Medical asepsis</b> = clean technique (reduces germs). <b>Surgical asepsis</b> = sterile technique (no germs at all).",
+"<b>Handwashing:</b> warm water, hands <b>lower than elbows</b>, friction for <b>at least 20 seconds</b>, under the nails, turn off the faucet with a clean paper towel.",
+"<b>C. diff:</b> use <b>soap and water, not alcohol sanitizer</b> (alcohol doesn't kill its spores). Use gown and gloves (contact precautions), a private room, and dedicated equipment. It grows when antibiotics wipe out normal gut bacteria.",
+"<b>MRSA</b> (treated with vancomycin or linezolid) and <b>VRE</b> spread mainly by contaminated hands and equipment. Use contact precautions.",
+"<b>Standard precautions</b> are used for <b>EVERY patient, regardless of diagnosis</b>: hand hygiene, gloves for blood and body fluids, eye or face protection if splashing is possible, cough etiquette, never recap needles.",
+"<b>Transmission-based precautions</b> (always IN ADDITION to standard): <b>Contact</b> (MRSA, VRE, C. diff): gown and gloves, private room. <b>Droplet</b> (flu, bacterial meningitis, adenovirus): surgical mask, private room, the door can stay open. <b>Airborne</b> (TB, chickenpox/varicella, measles): <b>N95 respirator</b>, negative-pressure room, <b>door closed</b>. When transporting, the patient wears a surgical mask.",
+"<b>PPE is \"one and done\":</b> use it once and throw it away. Do hand hygiene before and after gloves."
+],[
+Q("A patient has C. difficile with frequent diarrhea. Which hand hygiene is correct after care?",2,
+ ["Alcohol-based hand sanitizer","No. Alcohol doesn't kill C. diff spores. This is the mistake in the class scenario."],
+ ["Just removing gloves is enough","No. Always do hand hygiene after removing gloves."],
+ ["Soap and water with friction","Correct. The scrubbing and rinsing physically remove the spores. Use soap and water for C. diff."],
+ ["Wiping hands on a towel","No. That doesn't remove germs."]),
+Q("A patient has tuberculosis (TB). Which precautions and PPE are needed?",3,
+ ["Contact precautions with gown and gloves","No. TB spreads through the air, not mainly by touch."],
+ ["Droplet precautions with a surgical mask","No. TB particles are tiny and float in the air, and a surgical mask isn't enough."],
+ ["Standard precautions only","No. TB needs extra precautions on top of standard ones."],
+ ["Airborne precautions: N95 respirator, negative-pressure room, door closed","Correct. TB, measles and chickenpox spread in tiny airborne particles, so you need an N95 and a negative-pressure room with the door closed."]),
+Q("A patient has influenza. Which precautions are needed?",1,
+ ["Airborne","No. Flu spreads by larger droplets, not tiny airborne particles."],
+ ["Droplet (surgical mask)","Correct. Flu spreads by large droplets from coughing and sneezing. A surgical mask and a private room are needed, and the door can stay open."],
+ ["Contact only","No. Flu spreads mainly by droplets from coughs and sneezes, so gown and gloves alone aren't enough."],
+ ["None needed","No. Flu is contagious, so droplet precautions are needed to protect others."]),
+Q("When should standard precautions be used?",0,
+ ["With every patient, regardless of diagnosis","Correct. You can't always know who carries an infection, so treat all blood and body fluids as possibly infectious."],
+ ["Only with patients known to have HIV","No. That would miss many infections."],
+ ["Only in the operating room","No. Standard precautions apply everywhere care is given, not just in surgery."],
+ ["Only when the patient has a fever","No. Many infected people have no fever. Use standard precautions with everyone."]),
+Q("Which link in the chain of infection does handwashing break?",2,
+ ["Infectious agent","No. Handwashing doesn't change what the germ is."],
+ ["Reservoir","No. The reservoir is where the germ lives (a person, a surface). Handwashing stops the germ traveling between places."],
+ ["Means of transmission","Correct. Hands are the main way germs travel from one patient to another. Clean hands stop that travel."],
+ ["Susceptible host","No. The host is the person who could get sick. Handwashing works by stopping transmission to that person."]),
+Q("What is a normal white blood cell (WBC) count?",1,
+ ["1,000–2,000/mm³","No. That's very low."],
+ ["5,000–10,000/mm³","Correct. A count higher than this can be a sign of infection."],
+ ["20,000–30,000/mm³","No. That's very high, which suggests infection or another problem."],
+ ["100,000/mm³","No. That's extremely high and would point to a serious problem, not a normal value."]),
+Q("Which is correct handwashing technique?",3,
+ ["Hold hands higher than elbows","No. Dirty water would run down onto your arms. Keep hands lower."],
+ ["Scrub for 5 seconds","No. Scrub for at least 20 seconds."],
+ ["Turn off the faucet with your clean hands","No. The faucet is dirty. Use a clean paper towel."],
+ ["Use friction for at least 20 seconds with hands lower than elbows","Correct. Friction removes germs, and keeping hands low lets the water carry germs off your fingertips."]),
+Q("Which organism is treated with vancomycin and spread mainly by health workers' contaminated hands?",0,
+ ["MRSA","Correct. Hospital-acquired MRSA spreads mainly through contaminated hands and equipment and is treated with vancomycin or linezolid."],
+ ["VRE","No. VRE is resistant to vancomycin, so vancomycin won't work."],
+ ["Influenza","No. Flu is a virus, and antibiotics don't treat it."],
+ ["TB","No. TB is treated with special TB drugs and spreads through the air, not mainly by hands."])
+]);
+
+/* ---------------- CH 26 ---------------- */
+C("Ch 26 – Vital Signs", [
+"<b>Vital signs:</b> temperature, pulse, respirations, oxygen saturation, blood pressure, and pain.",
+"<b>When to check:</b> on admission, per policy, any time the patient's condition changes, before and after procedures, before and after medications that affect the heart or breathing.",
+"<b>Vital signs CAN be delegated to a UAP,</b> but the nurse is responsible for interpreting the numbers and acting on them.",
+"<b>Temperature:</b> sites are oral, rectal, axillary, tympanic and temporal artery. <b>Always document the site.</b> If no site is written, it's assumed to be oral. A temperature of about 38°C (100.4°F) or higher is generally treated as a fever.",
+"<b>Pulse: normal 60–100/min.</b> Controlled by the autonomic nervous system through the SA node. Faster = <b>tachycardia</b> (fever, pain, exercise, low BP, poor oxygenation, strong emotions). Slower = <b>bradycardia</b> (hypothermia, some medications, sleep, well-trained athletes).",
+"<b>Respirations: normal 12–20/min.</b> They measure ventilation (air moving in and out). Fast = <b>tachypnea</b>, slow = <b>bradypnea</b>, no breathing = <b>apnea</b>, trouble breathing = <b>dyspnea</b>.",
+"<b>Oxygen saturation: normal 94–100%.</b>",
+"<b>Blood pressure: normal about 120/80.</b> Systolic (top number) = pressure when the heart squeezes. Diastolic (bottom number) = pressure when the heart rests. <b>Hypertension</b>: systolic 130 or higher. <b>Hypotension</b>: lower than 90/60.",
+"<b>Korotkoff sounds:</b> the first sound you hear = systolic. When the sound disappears = diastolic."
+],[
+Q("What is the normal adult pulse range?",1,
+ ["40–60 beats/min","No. Below 60 is bradycardia (except in some athletes)."],
+ ["60–100 beats/min","Correct. This is the normal adult resting heart rate."],
+ ["100–140 beats/min","No. Above 100 is tachycardia."],
+ ["12–20 beats/min","No. That's the normal respiratory rate, not the pulse."]),
+Q("What is the normal adult respiratory rate?",2,
+ ["4–8 breaths/min","No. Far too slow and dangerous."],
+ ["30–40 breaths/min","No. That's tachypnea."],
+ ["12–20 breaths/min","Correct. This is normal adult breathing at rest."],
+ ["60–100 breaths/min","No. That's the pulse range."]),
+Q("A patient's SpO₂ is 89%. How should the nurse interpret this?",3,
+ ["Normal","No. Normal is 94–100%."],
+ ["High","No. 89% is below normal, not high. Normal is 94–100%."],
+ ["Only abnormal if the patient complains","No. Low oxygen is a problem whether or not the patient complains."],
+ ["Low, below the normal range of 94–100%","Correct. This is low oxygen saturation and needs prompt action. Think ABCs."]),
+Q("When taking a BP, the nurse hears the first tapping sound at 128 and the sound disappears at 82. What is the BP?",0,
+ ["128/82","Correct. The first Korotkoff sound is the systolic (top) number. When the sound disappears, that's the diastolic (bottom) number."],
+ ["82/128","No. Systolic always goes on top."],
+ ["128/0","No. A diastolic of 0 isn't the reading here. The sound disappeared at 82, so the diastolic is 82."],
+ ["It can't be determined","No. You have both numbers: the first sound (systolic) and when it disappears (diastolic)."]),
+Q("Can vital signs be delegated to a UAP?",1,
+ ["No, only RNs can take vital signs.","No. It's a routine, predictable task UAPs are trained to do."],
+ ["Yes, but the nurse is responsible for interpreting the results and acting on them.","Correct. The UAP collects the numbers. The RN decides what they mean and what to do."],
+ ["Yes, and the UAP decides whether to call the provider.","No. Interpreting the data and deciding what to do belongs to the RN."],
+ ["Only in an emergency","No. UAPs routinely take vital signs on stable patients, not just in emergencies."]),
+Q("A nurse documents a temperature but forgets to write the site. What will others assume?",2,
+ ["Rectal","No. A rectal site is never assumed. It must be documented."],
+ ["Axillary","No. An axillary site isn't the default. It must be documented."],
+ ["Oral","Correct. Your instructor's notes say that with no site documented, it's assumed oral, so always document the site."],
+ ["Tympanic","No. A tympanic (ear) reading isn't the default. It must be documented."]),
+Q("Which condition is likely to INCREASE heart rate?",0,
+ ["Fever","Correct. Fever (and pain, fear, exercise, low BP or low oxygen) makes the heart beat faster: tachycardia."],
+ ["Hypothermia","No. Being too cold slows the heart."],
+ ["Deep sleep","No. Heart rate is usually lower during sleep."],
+ ["Being a well-trained athlete","No. Athletes often have a lower resting pulse."]),
+Q("A BP of 86/54 is best described as:",3,
+ ["Normal","No. Normal is about 120/80."],
+ ["Hypertension","No. Hypertension is high BP (systolic 130 or higher)."],
+ ["Orthostatic hypotension, for sure","No. Orthostatic means BP drops when the patient stands. You'd need readings while lying and standing to say that."],
+ ["Hypotension (low BP)","Correct. It's below 90/60, so it's low."])
+]);
+
+/* ---------------- CH 30 ---------------- */
+C("Ch 30 – Medications", [
+"<b>Routes:</b> <b>Enteral</b> (oral, sublingual, rectal, through a feeding tube), <b>Parenteral</b> (IV, subcutaneous, IM, intradermal), <b>Topical</b> (skin, eyes, ears, nose), <b>Transdermal</b> patch, <b>Inhalation</b>.",
+"<b>Things that affect how a drug works:</b> age (children need smaller doses, older adults are more sensitive), weight, genetics and culture, sex, the patient's expectations (placebo effect), liver or kidney disease (changes how the drug is broken down and removed), food in the stomach, timing. <b>Teratogenic</b> drugs can harm a fetus.",
+"<b>Order types:</b> <b>Standing/routine</b> (given until cancelled), <b>PRN</b> (as needed), <b>Single/one-time</b>, <b>Stat</b> (give right now).",
+"<b>A complete order has:</b> patient name, date and time, drug, dose, route, frequency, and the prescriber's signature.",
+"<b>The 3 checks:</b> read the label (1) when you take the medication out, (2) when you compare it with the MAR, (3) before you give it to the patient.",
+"<b>The rights:</b> right medication, patient, dose, route, time, reason, plus right assessment, documentation, response, education, and right to refuse.",
+"<b>Patient ID:</b> use 2 identifiers (name plus birth date or MRN). Check the armband and have the patient say their name.",
+"<b>Safe preparation:</b> good light, quiet, no interruptions, never leave medications unattended. <b>The nurse who prepares a medication is the nurse who gives it.</b>",
+"<b>Oral:</b> never crush or chew extended-release (ER, SR, XL, CR) pills, because it destroys the slow-release design and can cause a toxic dose. <b>Feeding tube:</b> flush with 15–30 mL water before, between and after medications, give each medication separately, and use liquids when you can.",
+"<b>Injections:</b> <b>Intradermal</b>: 5–15°, under 0.5 mL, inner forearm (TB and allergy tests), slowest absorption. <b>Subcutaneous</b>: 45–90°, about 1 mL or less, abdomen, upper arm, thigh. <b>IM</b>: 90°, 1–4 mL (<b>no more than 1 mL in the deltoid</b>). Use the ventrogluteal, vastus lateralis or deltoid (vaccines). <b>Avoid the dorsogluteal site</b> because of sciatic nerve injury. <b>IV</b>: works immediately and can't be taken back.",
+"<b>If a medication error happens:</b> FIRST check the patient (assess, take vital signs). THEN notify the nurse manager and provider, document the facts and what you did in the chart, and fill out an incident report.",
+"<b>Needlestick:</b> wash with soap and water right away, report it, get baseline blood tests, and get post-exposure treatment if recommended. Never recap needles."
+],[
+Q("Thirty minutes after an antibiotic, a patient says their throat feels \"weird\" and their tongue feels swollen. What should the nurse do?",2,
+ ["Tell the patient it's a common side effect.","No. Throat and tongue swelling can be an allergic reaction (possible anaphylaxis), which can block the airway. It isn't something to dismiss."],
+ ["Document it and check back in an hour.","No. An hour is far too long when the airway could close."],
+ ["Stay with the patient, check the airway and vital signs, and notify the provider immediately.","Correct. This may be a serious allergic reaction. Airway comes first, so assess quickly and get help right away. Document after the patient is safe."],
+ ["Give the next dose early.","No. That could make the reaction worse."]),
+Q("A nurse realizes they gave morphine to the wrong patient. What should they do FIRST?",0,
+ ["Check the patient's condition, including vital signs and breathing.","Correct. Patient safety comes first. Morphine can slow breathing, so assess the patient before anything else."],
+ ["Fill out an incident report.","No. It's required, but it comes after the patient is safe."],
+ ["Call the pharmacy.","No. The pharmacy isn't the first call. The patient's safety comes first, then the manager and provider."],
+ ["Wait and see whether the patient notices.","No. Errors must always be reported and handled."]),
+Q("A provider writes an order for a medication to be given immediately, one time only. What type of order is this?",3,
+ ["PRN","No. PRN means \"as needed.\""],
+ ["Standing order","No. A standing order continues until cancelled."],
+ ["Routine order","No. Same as standing."],
+ ["Stat order","Correct. Stat means give it right away."]),
+Q("Which oral medication should NEVER be crushed?",1,
+ ["A plain scored tablet","No. Scored tablets are designed to be broken."],
+ ["An extended-release (ER) tablet","Correct. Crushing destroys the slow-release design, so the whole dose is absorbed at once, which can cause a toxic overdose."],
+ ["A liquid suspension","No. Liquids don't need crushing."],
+ ["Any tablet the patient asks to crush","No. Some tablets can be crushed safely. ER, SR, CR and long-acting ones cannot."]),
+Q("At what angle is an intramuscular (IM) injection given?",3,
+ ["5–15 degrees","No. That's intradermal, just under the skin's surface."],
+ ["45 degrees only","No. 45° is used for subcutaneous injections in thin patients."],
+ ["30 degrees","No. 30° isn't a standard injection angle. IM is 90°."],
+ ["90 degrees","Correct. IM injections go straight in (perpendicular) to reach the muscle."]),
+Q("Which IM site is NO LONGER recommended because of possible sciatic nerve injury?",2,
+ ["Ventrogluteal","No. The ventrogluteal site is preferred and safe."],
+ ["Vastus lateralis","No. The outer thigh is a safe site."],
+ ["Dorsogluteal","Correct. The upper outer buttock is near the sciatic nerve and covered in fat, so it's no longer recommended."],
+ ["Deltoid","No. The deltoid is the recommended site for adult vaccines (1 mL or less)."]),
+Q("How is a TB skin test given?",0,
+ ["Intradermal injection at 5–15° on the inner forearm","Correct. Intradermal injections go just under the top layer of skin, so the body's reaction is easy to see."],
+ ["IM injection in the deltoid","No. An IM injection goes too deep, so you couldn't see the skin reaction a TB test needs."],
+ ["Subcutaneous injection in the abdomen","No. That's too deep for a TB test. It must be intradermal so the reaction shows on the skin."],
+ ["IV push","No. A TB test is never given IV. It's a skin test."]),
+Q("When giving medications through a feeding tube, what should the nurse do?",1,
+ ["Mix all the medications together and give them at once.","No. That can clog the tube and cause drug interactions."],
+ ["Flush with 15–30 mL of water before and after, and give each medication separately.","Correct. Flushing keeps the tube open and makes sure the whole dose reaches the patient."],
+ ["Crush extended-release tablets so they fit.","No. Never crush ER medications."],
+ ["Skip the water to avoid fluid overload.","No. Flushing is needed, and you document the water intake."]),
+Q("Which is the best way to identify a patient before giving a medication?",2,
+ ["Ask, \"Are you Mr. Smith?\"","No. A confused or hard-of-hearing patient might just say yes."],
+ ["Check the room number.","No. Patients change rooms. A room number is never an identifier."],
+ ["Check the armband for name and birth date or MRN, compare with the MAR, and have the patient say their name.","Correct. Two identifiers, checked against the MAR, prevent giving medication to the wrong person."],
+ ["Ask the patient's visitor.","No. A visitor isn't a reliable identifier and could be wrong. Use the armband and the patient."]),
+Q("A nurse gets a needlestick from a used needle. What should they do FIRST?",3,
+ ["Wait until the end of the shift to report it.","No. Report it right away. Treatment, if needed, works best when started early."],
+ ["Squeeze the site and apply alcohol only.","No. The guidance is to wash with soap and water."],
+ ["Recap the needle.","No. Never recap. That's how many needlesticks happen."],
+ ["Wash the area immediately with soap and warm water.","Correct. Then report it, get baseline testing, and get post-exposure treatment if recommended."])
+]);
+
+/* ---------------- CH 31 ---------------- */
+C("Ch 31 – Perioperative Nursing", [
+"<b>3 phases:</b> <b>Preoperative</b> (from the decision to have surgery until the patient is moved onto the OR bed), <b>Intraoperative</b> (from the OR bed until arrival in recovery), <b>Postoperative</b> (from the recovery area until full recovery).",
+"<b>Informed consent includes:</b> the procedure and alternatives, the risks and how often they happen, who's doing it, expected outcomes, and the right to refuse or withdraw. If the patient doesn't understand, notify the provider <i>before</i> surgery.",
+"<b>Advance directives</b> (legal documents): living will, durable power of attorney for health care.",
+"<b>Surgery by purpose:</b> <b>Diagnostic</b> (find or confirm a diagnosis), <b>Ablative</b> (remove a diseased part, like an appendectomy), <b>Palliative</b> (relieve symptoms), <b>Reconstructive</b> (restore function).",
+"<b>Anesthesia:</b> general, regional (nerve block, spinal, epidural), moderate sedation, local. <b>Regional is often best for older adults</b> having lower-abdomen surgery: less pain, fewer bowel problems, shorter stay.",
+"<b>Risk factors:</b> very young or old, chronic illness, certain medications and <b>herbals (can increase bleeding)</b>, poor nutrition or obesity, smoking (slow healing), alcohol and drugs.",
+"<b>Pre-op teaching</b> (including <b>pain management</b>, which is taught BEFORE surgery): deep breathing, coughing while <b>splinting the incision with a pillow</b>, incentive spirometer (5–10 times every 1–2 hours while awake), leg exercises, turning.",
+"<b>Error prevention:</b> verify patient ID, mark the surgical site, do a final <b>\"time-out\"</b> right before starting.",
+"<b>Post-op checks every 10–15 minutes</b> at first: airway and SpO₂, BP, temperature, alertness, fluids, wound, pain.",
+"<b>DVT (blood clot in the leg):</b> calf pain, redness, swelling, warmth. <b>Do NOT massage the leg</b>, because the clot could break loose and go to the lungs (pulmonary embolism). Notify the surgeon and use compression devices as ordered.",
+"<b>Lung complications:</b> atelectasis (collapsed alveoli), pneumonia, pulmonary embolism. Prevent them with <b>I COUGH</b>: Incentive spirometry, Coughing/deep breathing, Oral care, Understanding (education), Getting out of bed at least 3 times a day, Head of bed elevated.",
+"<b>Wound complications:</b> infection, dehiscence (the wound opens), evisceration (organs come through). Prevent them with nutrition (protein, calories, vitamins), hand hygiene and sterile technique."
+],[
+Q("In which phase of surgery is the patient transferred onto the OR bed?",1,
+ ["Preoperative","No. The preoperative phase ENDS when the patient is moved onto the OR bed."],
+ ["Intraoperative","Correct. The intraoperative phase begins when the patient is transferred to the OR bed and lasts until arrival in recovery."],
+ ["Postoperative","No. That starts in the recovery area."],
+ ["Discharge","No. Discharge isn't one of the 3 perioperative phases (pre-, intra-, post-operative)."]),
+Q("An appendectomy (removing the appendix) is which type of surgery by purpose?",1,
+ ["Diagnostic","No. Diagnostic surgery is done to find or confirm a diagnosis."],
+ ["Ablative","Correct. Ablative surgery removes a diseased body part. Think \"ablate = take away.\""],
+ ["Palliative","No. Palliative surgery relieves symptoms but doesn't cure."],
+ ["Reconstructive","No. Reconstructive surgery restores function or appearance."]),
+Q("Which anesthesia is often the best choice for an older adult having lower-abdomen surgery?",3,
+ ["General anesthesia","No. It carries more risk for older adults."],
+ ["Topical/local","No. Not enough for abdominal surgery."],
+ ["Moderate sedation","No. Not enough for this surgery."],
+ ["Regional anesthesia","Correct. Research shows it reduces post-surgery pain, bowel problems and hospital stay in older adults."]),
+Q("True or false: Teaching about pain management is done in the POSTOPERATIVE phase.",1,
+ ["True","No. Waiting until after surgery is too late. The patient is groggy and in pain."],
+ ["False","Correct. Pain management is taught in the PREOPERATIVE phase, so the patient knows what to expect and how to ask for help."]),
+Q("A post-op patient has a red, swollen, painful calf. What should the nurse NOT do?",0,
+ ["Massage the leg","Correct, this is what you must NOT do. Massaging could knock a clot loose so it travels to the lungs (pulmonary embolism)."],
+ ["Notify the surgeon","Not the answer. Notifying the surgeon is something you SHOULD do for a possible clot, and the question asks what NOT to do."],
+ ["Keep the patient on bed rest as ordered","Not the answer. Bed rest is an appropriate step, because it keeps the clot from moving."],
+ ["Assess for chest pain or shortness of breath","Not the answer. You SHOULD check for these, because they could signal a pulmonary embolism."]),
+Q("How should a patient protect an abdominal incision when coughing?",2,
+ ["Hold their breath and not cough at all.","No. Coughing is needed to clear mucus and prevent pneumonia."],
+ ["Lie flat on their back.","No. Semi-Fowler's (sitting up) and leaning forward is best."],
+ ["Splint the incision by pressing a pillow or folded blanket against it.","Correct. Splinting supports the wound, reduces pain, and lets the patient cough effectively."],
+ ["Cough only once a day.","No. Breathing and coughing exercises are done about every 2 hours while awake."]),
+Q("What is the \"time-out\" in surgery?",3,
+ ["A break for the surgical team","No. It isn't a rest break. It's a safety check."],
+ ["Recovery-room rest","No. Recovery happens after surgery. The time-out happens right before the first cut."],
+ ["The patient's waiting period before surgery","No. Waiting is just waiting. The time-out is an active team safety check."],
+ ["A final check of the patient, procedure and site right before starting","Correct. Everyone pauses to confirm the right patient, the right procedure and the right site, which prevents wrong-site surgery."]),
+Q("Why does an incentive spirometer help after surgery?",0,
+ ["It expands the lungs and inflates the alveoli, preventing atelectasis.","Correct. Slow, deep breaths open the tiny air sacs that tend to collapse after anesthesia and lying still."],
+ ["It measures blood pressure.","No. A spirometer works with breathing, not blood pressure."],
+ ["It reduces pain directly.","No. It doesn't treat pain. It helps the lungs expand."],
+ ["It replaces getting out of bed.","No. Getting out of bed is still needed, and it's part of I COUGH."]),
+Q("Why should the nurse ask a pre-op patient about herbal supplements?",1,
+ ["They always cause infection.","No. Herbals don't always cause infection. The concern is bleeding and anesthesia interactions."],
+ ["Some can increase bleeding or strengthen the effects of anesthesia.","Correct. Herbals can raise bleeding risk or interact with anesthetic drugs, so the surgical team needs to know."],
+ ["They're illegal before surgery.","No. They're not illegal. The team just needs to know about them for safety."],
+ ["They make the patient need less anesthesia.","No. The concern is that some herbals strengthen anesthesia effects or increase bleeding, which is dangerous, not a convenience."])
+]);
+/* ---------------- CH 34 ---------------- */
+C("Ch 34 – Activity", [
+"<b>Movement needs 3 systems:</b> the skeletal system (support, protection, minerals, makes blood cells), the muscular system (contracts to move), and the nervous system (sends the signal to move).",
+"<b>Bone types:</b> long (arms, legs), <b>short (wrist and ankle)</b>, flat (skull, ribs), irregular (vertebrae).",
+"<b>Joint movements:</b> <b>Abduction</b> = moving AWAY from the body's midline (to \"abduct\" is to take away). <b>Adduction</b> = moving toward the midline (\"add\" it back). <b>Flexion</b> = bending, <b>extension</b> = straightening, <b>hyperextension</b> = straightening past normal. <b>Circumduction</b> = moving in a circle. <b>Dorsiflexion</b> = toes up, <b>plantar flexion</b> = toes pointed down. <b>Supination</b> = palm up, <b>pronation</b> = palm down. <b>Inversion/eversion</b> = sole turned in/out.",
+"<b>Types of exercise:</b> <b>Isotonic</b> = the muscle shortens and the body moves (walking, jogging, ADLs). <b>Isometric</b> = the muscle tightens without moving (plank, holding a yoga pose). <b>Isokinetic</b> = contraction against resistance (weight machines).",
+"<b>Effects of immobility, body system by body system:</b> heart (orthostatic hypotension, blood clots from venous stasis), lungs (secretions pool, causing pneumonia), muscles and bones (atrophy, stiff joints), urinary (UTI, kidney stones), skin (pressure injuries), mind (loss of independence, poor sleep).",
+"<b>Body mechanics to protect your back:</b> wide stance, use your legs, keep the load close to your center of gravity, face the direction you're moving, push rather than pull, slide or roll instead of lifting, and use lift equipment.",
+"<b>Safe patient handling:</b> assess what the patient can do, use assistive devices (gait belt, lifts, friction-reducing sheets), raise the bed to your height, and get enough help.",
+"<b>Walking with one helper:</b> stand on the patient's <b>weaker side</b>. If you're unsure, always use 2 helpers.",
+"<b>Positioning:</b> Fowler's, supine, side-lying, Sims', prone. The <b>oblique position</b> (a partial side-lying position) puts less pressure on the hip bone (trochanter)."
+],[
+Q("Which type of bones are in the wrist?",1,
+ ["Long bones","No. Long bones are in the arms and legs (like the femur)."],
+ ["Short bones","Correct. The wrist (carpals) and ankle (tarsals) are short bones, about as wide as they are long."],
+ ["Flat bones","No. Flat bones include the skull, ribs and sternum."],
+ ["Irregular bones","No. Irregular bones include the vertebrae."]),
+Q("A nurse stretches out a patient's thumb and moves it in a circle. Which movement is this?",2,
+ ["Abduction","No. Abduction moves a body part away from the midline."],
+ ["Flexion","No. Flexion is bending."],
+ ["Circumduction","Correct. Circumduction means moving in a circle. Think \"circum\" as in circumference."],
+ ["Dorsiflexion","No. Dorsiflexion is bending the foot so the toes point up."]),
+Q("True or false: Jogging is an example of isometric exercise.",1,
+ ["True","No. Isometric means the muscle tightens without moving, like holding a plank."],
+ ["False","Correct. Jogging is ISOTONIC: the muscles shorten and the body actually moves."]),
+Q("Holding a plank is which type of exercise?",0,
+ ["Isometric","Correct. The muscles contract hard, but the body doesn't move."],
+ ["Isotonic","No. Isotonic involves movement, like walking."],
+ ["Isokinetic","No. Isokinetic is contraction against resistance, like a weight machine."],
+ ["Aerobic only","No. A plank is a strength hold, not mainly aerobic (cardio) exercise."]),
+Q("Raising an arm out to the side, away from the body, is called:",3,
+ ["Adduction","No. Adduction brings the limb back toward the body (you \"add\" it back)."],
+ ["Pronation","No. Pronation turns the palm down."],
+ ["Extension","No. Extension straightens a joint."],
+ ["Abduction","Correct. Abduction moves a part away from the midline, like being \"abducted\" (taken away)."]),
+Q("When helping a patient with one weak side walk, where should one nurse stand?",1,
+ ["On the patient's stronger side","No. The weaker side is the side most likely to give way."],
+ ["On the patient's weaker side","Correct. You can support and catch the patient on the side where they're most likely to fall."],
+ ["Directly in front of the patient","No. You'd block the patient's path and couldn't support them well."],
+ ["Behind the patient without touching","No. Standing behind without contact means you can't support the patient if they start to fall."]),
+Q("Which is correct body mechanics for the nurse?",2,
+ ["Feet close together, bending at the waist","No. That strains the back."],
+ ["Pull rather than push","No. Pushing is safer than pulling."],
+ ["Wide stance, using leg muscles, keeping the load close to the body","Correct. A wide base gives balance, and your legs are much stronger than your back."],
+ ["Twist your body while lifting","No. Face the direction of movement and don't twist."]),
+Q("Which is a complication of IMMOBILITY?",0,
+ ["Blood clots in the legs (thrombosis)","Correct. When a patient doesn't move, blood pools in the leg veins (venous stasis) and can clot."],
+ ["Stronger muscles","No. Immobility causes muscles to shrink and weaken (atrophy)."],
+ ["Better sleep","No. Immobility tends to disrupt sleep."],
+ ["Lower risk of UTI","No. Urine sits still (urinary stasis), which raises the risk of UTI."]),
+Q("True or false: The oblique position puts less pressure on the hip (trochanter) than regular side-lying.",0,
+ ["True","Correct. Tilting the patient partway (about 30°) instead of fully on their side takes pressure off the hip bone and helps prevent pressure injuries."],
+ ["False","No. The oblique position is recommended for exactly this reason."])
+]);
+
+/* ---------------- CH 35 ---------------- */
+C("Ch 35 – Rest & Sleep", [
+"<b>Rest</b> = less activity, leaving you refreshed. <b>Sleep</b> = rest with changed consciousness, part of the sleep–wake cycle, restoring body and mind.",
+"<b>Brain control:</b> the reticular activating system (RAS) controls alertness. The hypothalamus is the control center for sleeping and waking.",
+"<b>NREM sleep has 4 stages.</b> Stage I is very light, and you wake easily. <b>Stage II</b> is still light: you're asleep but can be woken fairly easily. Stages III and IV are deep (delta) sleep. <b>REM sleep</b> is 20–25% of the night: dreaming, with heart rate, breathing, BP and temperature rising while muscles relax.",
+"<b>Sleep cycle:</b> NREM I → II → III → IV → back up to III → II → REM → then II again (Stage I is skipped after the first cycle).",
+"<b>Too little sleep</b> can affect children's growth and raise obesity risk. It lowers leptin (the \"stop eating\" hormone) and raises ghrelin (the \"keep eating\" hormone).",
+"<b>Things that affect sleep:</b> age, motivation, culture, lifestyle, environment, stress, illness (GERD, heart disease, epilepsy, hypothyroidism, kidney disease) and medications. Barbiturates, amphetamines and antidepressants <b>decrease</b> REM. Diuretics, steroids, decongestants, caffeine and asthma medications also disturb sleep.",
+"<b>Sleep disorders:</b> <b>Insomnia</b> (trouble falling or staying asleep), <b>Obstructive sleep apnea</b> (breathing stops repeatedly, with snoring and gasping), <b>Narcolepsy</b> (uncontrollable urge to sleep during the day), <b>Circadian rhythm disorders</b> (body clock out of sync, like jet lag or shift work), <b>Parasomnias</b> (sleepwalking = somnambulism, night terrors, nightmares, bedwetting), <b>Restless legs syndrome</b> (crawling or tingling feeling in the legs, can't lie still).",
+"<b>Assessment tools:</b> a sleep diary, Epworth Sleepiness Scale, Pittsburgh Sleep Quality Index, STOP-Bang (for sleep apnea), Stanford Sleepiness Scale.",
+"<b>Helping patients sleep:</b> a restful environment, bedtime rituals, a light protein and carbohydrate snack (like cheese or milk), relaxation, respecting the patient's usual schedule, grouping care to avoid waking them, no vigorous exercise close to bedtime, and medication only if needed."
+],[
+Q("In which NREM stage is the person asleep but can still be woken with relative ease?",1,
+ ["Stage I","No. Stage I is the drifting-off stage, the very edge of sleep."],
+ ["Stage II","Correct. In Stage II you're truly asleep, but it's still light enough that you can be woken fairly easily."],
+ ["Stage III","No. Stage III is deep sleep and harder to wake from."],
+ ["Stage IV","No. Stage IV is the deepest sleep and hardest to wake from."]),
+Q("True or false: Barbiturates, amphetamines and antidepressants INCREASE REM sleep.",1,
+ ["True","No. These medications actually suppress REM sleep."],
+ ["False","Correct. They DECREASE REM sleep, which can leave people feeling poorly rested."]),
+Q("Which bedtime snack is best to promote sleep?",3,
+ ["Candy","No. Sugar can give a burst of energy and isn't a good sleep snack."],
+ ["Toast alone","No. Carbohydrate alone isn't the best choice. A protein plus carbohydrate snack is recommended."],
+ ["Lunchmeat","No. It's heavy and salty, not a typical sleep-promoting snack."],
+ ["Cheese","Correct. Dairy like cheese or milk contains L-tryptophan, which helps promote sleep. A light protein snack is recommended."]),
+Q("Which sleep disorder involves an UNCONTROLLABLE desire to sleep?",2,
+ ["Insomnia","No. Insomnia is the opposite: trouble falling or staying asleep."],
+ ["Sleep apnea","No. Sleep apnea is breathing that stops during sleep. It causes daytime tiredness, but the defining problem is breathing."],
+ ["Narcolepsy","Correct. People with narcolepsy can suddenly fall asleep during the day and can't control it."],
+ ["Restless legs syndrome","No. RLS is uncomfortable leg sensations that make it hard to lie still."]),
+Q("True or false: Somnambulism is a parasomnia in which the person walks in their sleep.",0,
+ ["True","Correct. Somnambulism means sleepwalking, one of the parasomnias (unusual behaviors during sleep)."],
+ ["False","No. Somnambulism is sleepwalking."]),
+Q("A patient snores loudly, gasps during sleep, and is very tired during the day. Which disorder do these signs suggest?",0,
+ ["Obstructive sleep apnea","Correct. The airway gets blocked over and over during sleep, causing snoring, gasping and poor sleep. The STOP-Bang tool screens for it."],
+ ["Narcolepsy","No. Narcolepsy doesn't cause snoring or gasping."],
+ ["Restless legs syndrome","No. RLS is leg sensations, not breathing problems."],
+ ["Sleep terrors","No. Sleep terrors are episodes of screaming or panic during sleep, not snoring and gasping."]),
+Q("Which nursing action BEST supports a hospitalized patient's sleep?",2,
+ ["Waking the patient every hour for vital signs whether or not it's needed","No. Unneeded wake-ups disrupt the sleep cycle."],
+ ["Encouraging vigorous exercise right before bed","No. Hard exercise close to bedtime makes sleep harder."],
+ ["Grouping nursing care so the patient isn't disturbed often","Correct. Fewer interruptions let the patient finish full sleep cycles."],
+ ["Offering coffee in the evening","No. Caffeine interferes with sleep."]),
+Q("Which hormone tells the brain to STOP eating, and goes down when you don't get enough sleep?",1,
+ ["Ghrelin","No. Ghrelin makes you want to keep eating, and it goes UP with poor sleep."],
+ ["Leptin","Correct. Leptin signals fullness. Too little sleep lowers leptin, which is one reason poor sleep is linked to weight gain."],
+ ["Insulin","No. Insulin controls blood sugar. It isn't the hunger hormone affected by sleep loss here."],
+ ["Melatonin","No. Melatonin is related to sleep timing, not to feeling full."])
+]);
+
+/* ---------------- CH 39 ---------------- */
+C("Ch 39 – Bowel Elimination", [
+"<b>Transit time controls stool.</b> Slow transit means more water is absorbed, giving hard, dry stool (constipation). Fast transit means less water is absorbed, giving liquid stool (diarrhea). Mass peristalsis happens 1–4 times a day, often after meals.",
+"<b>Babies:</b> breastfed stool is yellow-gold, loose and frequent (2–10 a day). Formula-fed stool is yellow-brown and paste-like (1–2 a day). Daytime bowel control usually comes by about 30 months. Older adults are at higher risk for constipation, impaction and incontinence.",
+"<b>Factors:</b> diet (fiber <b>20–35 g/day</b>, fluids <b>2–3 L/day</b> if safe), activity, privacy, stress (acute anxiety speeds the bowel, chronic worry slows it), medications (<b>opioids and iron cause constipation</b>, antibiotics and magnesium cause diarrhea), surgery (anesthesia can cause paralytic ileus for 3–5 days), barium tests.",
+"<b>Abdominal exam order: Inspect → Auscultate → Percuss → Palpate.</b> Listen BEFORE touching, because touching can change the bowel sounds. Have the patient void first, and palpate painful areas last. Listen <b>5 full minutes</b> before calling bowel sounds absent.",
+"<b>Stool warning signs:</b> <b>black, tarry (melena)</b> = possible UPPER GI bleed. <b>Bright red blood</b> = possible LOWER GI or rectal bleed. <b>Pale or clay-colored</b> = possible bile blockage. <b>Greasy, floating</b> = fat malabsorption. Iron makes stool dark, but you still need to rule out bleeding.",
+"<b>Stool specimens:</b> clean (medical) asepsis, not sterile. Keep urine, toilet water and toilet paper out. Collect cultures BEFORE antibiotics are started. For a pinworm test, use clear tape first thing in the morning.",
+"<b>Guaiac (occult blood) test:</b> blue = positive. False positives come from red meat, aspirin over 325 mg, and iron. Vitamin C can cause a false negative. <b>A positive result in a patient on blood thinners → notify the provider.</b>",
+"<b>Test order:</b> noninvasive tests come before invasive ones. Do the <b>barium enema BEFORE the upper GI series</b>, because leftover barium would blur the enema pictures.",
+"<b>Diarrhea</b> (more than 3 loose stools a day): watch for dehydration (poor skin turgor, dark urine), replace fluids, protect the skin, use infection precautions. Infants and older adults are most at risk.",
+"<b>Enemas:</b> place the patient <b>left side-lying (Sims')</b> with room-temperature solution, and an order is needed. Cleansing enemas are held 5–15 minutes. Oil-retention enemas are held at least 30 minutes.",
+"<b>Fecal impaction:</b> liquid stool can leak around a hard mass (\"overflow diarrhea\"). Digital removal needs an order. It can stimulate the <b>vagus nerve</b>, causing dizziness or a slow heart rate. If that happens, <b>STOP, check HR and BP, and notify the provider.</b>",
+"<b>Incontinence care:</b> look for a pattern and schedule toileting, protect the skin (clean, dry, barrier cream), preserve dignity. Avoid leaving rectal tubes in for long periods."
+],[
+Q("In what order should the nurse assess the abdomen?",2,
+ ["Palpate, percuss, auscultate, inspect","No. Touching first can change bowel sounds and cause discomfort."],
+ ["Inspect, palpate, percuss, auscultate","No. That's the order for most body systems, but the abdomen is different."],
+ ["Inspect, auscultate, percuss, palpate","Correct. Look first, then LISTEN before you touch, because pressing on the belly can change the bowel sounds."],
+ ["Auscultate, inspect, palpate, percuss","No. Always start with looking (inspection)."]),
+Q("A patient's stool is black and tarry. What might this mean?",0,
+ ["Possible upper GI bleeding","Correct. Blood from high up (stomach or upper intestine) gets digested on the way down and turns black and tarry. This is called melena. Assess and report promptly."],
+ ["Normal stool","No. Normal stool is brown and soft."],
+ ["Bile duct blockage","No. That causes pale or clay-colored stool."],
+ ["Fat malabsorption","No. That causes greasy, floating stool."]),
+Q("Bright red blood in the stool most likely suggests:",1,
+ ["Upper GI bleeding","No. Upper GI blood is usually digested and looks black."],
+ ["Lower GI or rectal bleeding (like hemorrhoids)","Correct. Blood from near the end of the GI tract hasn't been digested, so it stays bright red. Report it promptly."],
+ ["Too much iron","No. Iron makes stool dark or black, not red."],
+ ["Dehydration","No. Dehydration doesn't cause red blood in stool. Bright red blood points to bleeding low in the GI tract."]),
+Q("A patient on an anticoagulant (blood thinner) has a positive guaiac test. What is the nurse's priority?",3,
+ ["Repeat the test next week.","No. That delays care for possible bleeding."],
+ ["Tell the patient to eat more red meat.","No. Red meat can cause a FALSE positive. It doesn't help."],
+ ["Give the next dose of anticoagulant early.","No. That could make bleeding worse."],
+ ["Notify the healthcare provider.","Correct. Hidden blood in the stool plus a blood thinner means possible GI bleeding, which the provider needs to know about right away."]),
+Q("How should the patient be positioned for an enema?",1,
+ ["Right side-lying","No. Left side is preferred."],
+ ["Left side-lying (Sims' position)","Correct. The colon curves down on the left side, so lying on the left lets the solution flow in naturally with gravity."],
+ ["Sitting upright on the toilet","No. The solution would just run back out."],
+ ["Prone (on the stomach)","No. Lying on the stomach makes the enema hard to give and uncomfortable. Use the left side (Sims')."]),
+Q("During digital removal of an impaction, the patient becomes dizzy and the heart rate drops. What should the nurse do FIRST?",0,
+ ["Stop the procedure immediately.","Correct. The procedure is stimulating the vagus nerve, which slows the heart. Stop, check HR and BP, then notify the provider."],
+ ["Finish quickly so it's over.","No. Continuing could make the heart rate drop even further."],
+ ["Give the patient water.","No. Water doesn't fix a heart rate drop from vagus nerve stimulation. Stopping the procedure does."],
+ ["Document and continue.","No. Patient safety comes before documentation."]),
+Q("Which medication is MOST likely to cause constipation?",2,
+ ["Antibiotics","No. Antibiotics more often cause diarrhea, because they kill normal gut bacteria."],
+ ["Magnesium","No. Magnesium tends to cause diarrhea, which is why it's in some laxatives."],
+ ["Opioids (like morphine)","Correct. Opioids slow the bowel's movement, which causes hard, dry stool. That's why patients on opioids often need a bowel plan."],
+ ["Stool softeners","No. Those treat constipation."]),
+Q("An upper GI series and a barium enema are both ordered. Which should be done first?",1,
+ ["Upper GI series","No. The barium swallowed for the upper GI can take days to pass and would blur the pictures on a later barium enema."],
+ ["Barium enema","Correct. Do the barium enema first so leftover barium from the upper GI series doesn't get in the way."],
+ ["It doesn't matter","No. The order matters for clear images."],
+ ["Both on the same day, at the same time","No. Two barium tests can't be done at the same time, and the order matters."]),
+Q("What is the recommended daily fiber intake?",2,
+ ["5 grams","No. Far too low to keep stool soft and bulky."],
+ ["50–60 grams","No. That's more than recommended and could cause bloating."],
+ ["20–35 grams","Correct. Fiber adds bulk to stool, and it should be paired with 2–3 L of fluid a day when safe, so the stool stays soft."],
+ ["100 grams","No. That's far more than recommended and would cause bloating and discomfort."]),
+Q("A patient has had watery diarrhea for 2 days, dark urine and poor skin turgor. What is the main concern?",3,
+ ["Constipation","No. This is the opposite problem."],
+ ["Fecal impaction","No. Impaction can cause liquid seepage, but the signs here point to fluid loss."],
+ ["Bowel incontinence only","No. It may happen too, but the dangerous issue is fluid loss."],
+ ["Deficient fluid volume (dehydration)","Correct. Diarrhea pulls water and electrolytes out. Dark urine and poor turgor mean the patient is dehydrated. Replace fluids and monitor electrolytes."]),
+Q("An 82-year-old post-op patient on opioids, barely drinking water and not walking much, hasn't had a bowel movement in 4 days. Which intervention is MOST appropriate?",0,
+ ["Increase fluids (if allowed), encourage walking, and give prescribed laxatives","Correct. This treats the actual causes: low fluids, immobility and opioid use."],
+ ["Restrict fluids","No. Low fluid intake is part of the cause."],
+ ["Keep the patient in bed","No. Immobility slows the bowel even more."],
+ ["Stop all pain medication without telling the provider","No. Never stop prescribed medication on your own. Manage the side effect and talk with the provider."])
+]);
+/* ---------------- THIS OR THAT ---------------- */
+const TT = [];
+function T(title, ch, a, b, items){ TT.push({title, ch, a, b, items}); }
+/* item: [statement, 0 = first choice | 1 = second choice, why] */
+
+T("Subjective or Objective?","Ch 15 & 16 – Assessing", "Subjective", "Objective", [
+ ["\"My stomach feels bloated.\"",0,"Only the patient can feel bloating. They're telling you about it, so it's subjective."],
+ ["Blood pressure 146/84",1,"A BP is measured with a cuff by someone else, so it's objective."],
+ ["Patient refuses the lunch tray",1,"You can see the patient push the tray away. Behavior you observe is objective."],
+ ["\"I feel dizzy when I stand up.\"",0,"Dizziness is felt only by the patient, so it's subjective."],
+ ["Crackles heard at the lung bases",1,"The nurse hears these with a stethoscope, so they're objective."],
+ ["Patient is crying",1,"Crying can be seen by anyone. It's objective even though it shows an emotion."],
+ ["Pain rated 7/10",0,"Only the patient knows how much it hurts. The number is their report, so it's subjective."],
+ ["Vomited 200 mL",1,"Vomiting can be seen and measured, so it's objective."],
+ ["\"I'm nervous about surgery.\"",0,"The patient is reporting their own feelings, so it's subjective."],
+ ["2 cm cut on the right hand",1,"You can see and measure the cut, so it's objective."]
+]);
+
+T("Medical or Nursing diagnosis?","Ch 15 & 16 – Diagnosing", "Medical", "Nursing", [
+ ["Pneumonia",0,"Pneumonia is a disease. A provider diagnoses and treats it, so it's medical."],
+ ["Impaired gas exchange",1,"It describes the patient's response (trouble getting oxygen) that nurses help manage, so it's nursing."],
+ ["Heart failure",0,"A disease of the heart, so it's medical."],
+ ["Activity intolerance",1,"It's how the patient responds (tiring with activity), so it's nursing."],
+ ["Stroke",0,"A disease event in the brain, so it's medical."],
+ ["Impaired physical mobility",1,"It's the patient's response to the stroke (trouble moving), which nurses address, so it's nursing."],
+ ["Diabetes mellitus",0,"A disease, so it's medical."],
+ ["Deficient knowledge about home glucose monitoring",1,"A learning need nurses can teach to, so it's nursing."]
+]);
+
+T("Actual problem or Risk?","Ch 15 & 16 – Diagnosing", "Actual (it's happening)", "Risk (not yet)", [
+ ["Post-op patient rates pain 8/10 and guards the belly",0,"The pain is happening now, with signs, so it's an actual (problem-focused) diagnosis."],
+ ["Weak post-op patient with an unsteady gait who hasn't fallen",1,"No fall has happened yet, but the patient is vulnerable, so it's a risk diagnosis."],
+ ["Patient has a stage I pressure injury on the sacrum",0,"The skin damage already exists, so it's actual. Never \"risk for\" something that's already there."],
+ ["Bedbound patient with intact skin",1,"The skin is fine now, but immobility makes breakdown likely, so it's risk."],
+ ["SpO₂ 89% with crackles",0,"Low oxygen is present right now, so it's actual."],
+ ["Patient on chemotherapy with a very low WBC and no infection yet",1,"No infection yet, but a low WBC makes infection likely, so it's risk."]
+]);
+
+T("Can the RN delegate it to a UAP, or RN only?","Ch 10 & 17–19 – Delegation", "OK to delegate", "RN only", [
+ ["Taking vital signs on a stable patient",0,"Routine and predictable, so a UAP can do it. The RN still interprets the numbers."],
+ ["Initial admission assessment",1,"Assessment is part of the nursing process, so it's RN only."],
+ ["Recording intake and output",0,"A routine measurement task, OK to delegate."],
+ ["Teaching a patient how to use an inhaler",1,"Health education is an RN responsibility."],
+ ["Helping a stable patient walk to the bathroom",0,"Basic care for a stable patient is OK to delegate."],
+ ["Deciding the nursing diagnosis",1,"Diagnosing takes RN judgment and can't be delegated."],
+ ["Evaluating whether a pain medication worked",1,"Evaluation is part of the nursing process, so it's RN only."],
+ ["Postmortem care",0,"The slides list postmortem care as something the RN can delegate."],
+ ["Giving an IV medication",1,"Parenteral medications and invasive lines are RN responsibilities."]
+]);
+
+T("Independent or Needs another person's order or plan?","Ch 17–19 – Interventions", "Independent (nurse alone)", "Dependent / Collaborative", [
+ ["Repositioning the patient every 2 hours",0,"Nurses can do this without anyone's order."],
+ ["Giving a prescribed antibiotic",1,"Medications need a provider's order, so it's dependent."],
+ ["Elevating heels off the bed",0,"A nursing action to protect skin, no order needed."],
+ ["Referring the patient to social work",1,"It involves another discipline, so it's collaborative (a frequently tested point)."],
+ ["Teaching fall prevention",0,"Patient teaching is within nursing scope."],
+ ["Helping with exercises prescribed by physical therapy",1,"It's PT's plan, so it's collaborative."],
+ ["Offering emotional support",0,"Comfort and support are independent nursing actions."]
+]);
+
+T("Assessment or Evaluation?","Ch 17–19 – Purpose decides the phase", "Assessment", "Evaluation", [
+ ["Taking BP during the admission assessment",0,"Collecting baseline data to understand the patient is assessment."],
+ ["Taking BP after a BP medication to see if it worked",1,"Checking the response to an intervention is evaluation."],
+ ["Asking about pain when you first meet the patient",0,"Gathering information about the problem is assessment."],
+ ["Asking about pain 30 minutes after giving an analgesic",1,"Checking whether the medication worked is evaluation."],
+ ["Reviewing morning labs at the start of the shift",0,"Collecting data is assessment."],
+ ["Asking whether nausea went down after the anti-nausea medication",1,"Judging the intervention's effect is evaluation."]
+]);
+
+T("Droplet or Airborne precautions?","Ch 25 – Infection Control", "Droplet (surgical mask)", "Airborne (N95, negative pressure)", [
+ ["Influenza",0,"Flu spreads by large droplets from coughs and sneezes, so droplet."],
+ ["Tuberculosis (TB)",1,"TB floats in tiny particles, so airborne: N95 and a negative-pressure room."],
+ ["Measles",1,"Measles is airborne. Use an N95 and keep the door closed."],
+ ["Bacterial meningitis",0,"Spread by droplets, so droplet."],
+ ["Chickenpox (varicella)",1,"Varicella is airborne."],
+ ["Adenovirus",0,"Spread by droplets, so droplet."],
+ ["The door to the room may stay open",0,"For droplet precautions the door can stay open. For airborne, it must be closed."],
+ ["Needs a negative-pressure room",1,"Negative pressure keeps airborne germs from drifting into the hallway."]
+]);
+
+T("Soap & water or Alcohol rub OK?","Ch 25 – Hand Hygiene", "Soap & water required", "Alcohol rub is fine", [
+ ["After caring for a patient with C. diff",0,"Alcohol doesn't kill C. diff spores. Scrubbing with soap and water removes them."],
+ ["Hands look visibly dirty",0,"Alcohol can't cut through visible dirt. Wash with soap and water."],
+ ["Before entering a room to check on a patient with no special precautions",1,"Routine hand hygiene can be done with an alcohol rub when hands aren't visibly soiled."],
+ ["After taking a BP on a patient without C. diff",1,"An alcohol rub is acceptable for routine care when hands aren't soiled."]
+]);
+
+T("Therapeutic or Block to communication?","Ch 8 – Communication", "Therapeutic", "Block", [
+ ["\"Tell me what's worrying you most.\"",0,"An open-ended question invites the patient to share."],
+ ["\"Don't worry, everything will be fine.\"",1,"False reassurance (a cliché) brushes off the patient's feelings."],
+ ["\"It sounds like you're really frightened.\"",0,"Reflecting the feeling shows empathy."],
+ ["\"Why did you stop taking your pills?\"",1,"\"Why\" questions feel accusing and make patients defensive."],
+ ["\"There's no reason to be upset.\"",1,"It's judgmental. It tells the patient their feeling is wrong."],
+ ["Sitting at eye level and staying quiet while the patient talks",0,"Active listening and silence are therapeutic."],
+ ["\"Are you ready to wash up?\"",1,"A closed question like this sets the patient up to say no to care."],
+ ["\"When you say you don't feel right, can you explain more?\"",0,"Clarifying helps you understand what the patient means."],
+ ["Calling the patient \"sweetie\"",1,"Pet names fail to treat the patient as a person. Use Mr./Ms. or their preferred name."]
+]);
+
+T("Assertive or Aggressive?","Ch 8 – Communication", "Assertive", "Aggressive", [
+ ["\"I feel rushed when assignments change last minute. Can we plan earlier?\"",0,"A calm, honest \"I\" statement is assertive."],
+ ["Yelling at a coworker in front of patients",1,"An angry tone and belittling someone is aggressive."],
+ ["Admitting a mistake and taking responsibility",0,"Owning mistakes is part of being assertive."],
+ ["\"You always mess things up!\"",1,"Accusations and blame are aggressive."],
+ ["Asking for help when you need it",0,"Assertive nurses ask for help."],
+ ["Insisting on winning the argument no matter what",1,"\"Winning at all costs\" is the mark of aggression."]
+]);
+
+T("Cognitive or Psychomotor learning?","Ch 9 & 17–19 – Learning Domains", "Cognitive (knowing)", "Psychomotor (doing)", [
+ ["Patient lists three signs of low blood sugar",0,"Listing facts shows knowledge, so it's cognitive. Evaluate with teach-back."],
+ ["Patient demonstrates an insulin injection",1,"Performing a skill is psychomotor. Evaluate by watching them do it."],
+ ["Patient explains how exercise helps the heart",0,"Explaining is knowledge, so it's cognitive."],
+ ["Patient changes their own wound dressing correctly",1,"A hands-on skill, so it's psychomotor."],
+ ["Patient identifies when to call the provider",0,"Recalling information is cognitive."],
+ ["Patient uses a walker safely for 50 feet",1,"Physical performance is psychomotor."]
+]);
+
+T("Quantitative or Qualitative research?","Ch 2 – Research", "Quantitative (numbers)", "Qualitative (words)", [
+ ["Does a new pain strategy lower pain scores?",0,"It measures a number (pain scores), so it's quantitative."],
+ ["How do patients describe living with chronic pain?",1,"It collects experiences in people's own words, so it's qualitative."],
+ ["Comparing infection rates before and after a hand-washing program",0,"Rates are numbers, so it's quantitative."],
+ ["Interviewing new nurses about their first year",1,"Stories and feelings, so it's qualitative."],
+ ["Measuring how many falls happen per month",0,"Counting is quantitative."]
+]);
+
+T("Isotonic or Isometric exercise?","Ch 34 – Activity", "Isotonic (moves)", "Isometric (holds)", [
+ ["Jogging",0,"The muscles shorten and the body moves, so it's isotonic."],
+ ["Holding a plank",1,"The muscles tighten but nothing moves, so it's isometric."],
+ ["Walking to the bathroom",0,"Movement means isotonic."],
+ ["Holding a yoga pose",1,"A held contraction is isometric."],
+ ["Range-of-motion exercises done by the patient",0,"Active joint movement is isotonic."],
+ ["Tightening the thigh muscles while lying still in bed",1,"Contraction with no movement is isometric."]
+]);
+
+T("Abduction or Adduction?","Ch 34 – Activity", "Abduction (away)", "Adduction (toward)", [
+ ["Raising the arm out to the side",0,"Moving away from the midline is abduction (\"abduct\" = take away)."],
+ ["Bringing the arm back down against the body",1,"Moving toward the midline is adduction (\"add\" it back)."],
+ ["Spreading the legs apart",0,"Away from the midline is abduction."],
+ ["Squeezing the knees together",1,"Toward the midline is adduction."]
+]);
+
+T("Tachycardia or Bradycardia?","Ch 26 – Vital Signs", "Raises HR (tachycardia)", "Lowers HR (bradycardia)", [
+ ["Fever",0,"Fever speeds the heart up."],
+ ["Hypothermia",1,"Being cold slows the heart down."],
+ ["Pain or fear",0,"Stress, pain and fear raise the heart rate."],
+ ["A well-trained athlete at rest",1,"A conditioned heart pumps efficiently, so the resting HR is often lower."],
+ ["Low blood pressure",0,"The heart speeds up to make up for low BP."],
+ ["Sleep",1,"Heart rate is normally lower during sleep."],
+ ["Low oxygen levels",0,"The heart speeds up trying to deliver more oxygen."]
+]);
+
+T("Constipation or Diarrhea?","Ch 39 – Bowel Elimination", "Causes constipation", "Causes diarrhea", [
+ ["Opioids (like morphine)",0,"Opioids slow the bowel, so stool dries out."],
+ ["Antibiotics",1,"They kill normal gut bacteria, which can cause diarrhea (or C. diff)."],
+ ["Iron supplements",0,"Iron slows the bowel and darkens stool."],
+ ["Magnesium",1,"Magnesium pulls water into the bowel, which is why it's in some laxatives."],
+ ["Bedrest and immobility",0,"Not moving slows peristalsis."],
+ ["Sudden, acute anxiety",1,"Acute stress speeds up peristalsis."],
+ ["Low fluid intake",0,"With less water available, stool becomes hard and dry."],
+ ["Chronic worry",0,"Long-term stress tends to slow the bowel."]
+]);
+
+T("Upper or Lower GI bleeding?","Ch 39 – Bowel Elimination", "Upper GI", "Lower GI", [
+ ["Black, tarry stool (melena)",0,"Blood from high up gets digested on the way down and turns black."],
+ ["Bright red blood on the stool",1,"Blood from near the end of the GI tract stays bright red."],
+ ["Bleeding from hemorrhoids",1,"Hemorrhoids are at the rectum, so it's lower GI."],
+ ["Bleeding stomach ulcer",0,"The stomach is upper GI, so the stool would likely be black and tarry."]
+]);
+
+T("Correct charting or Charting error?","Ch 20 – Documentation", "Correct", "Error", [
+ ["0945 Patient rates pain 6/10, right lower quadrant.",0,"Factual, uses military time, and records the patient's report."],
+ ["0945 Morphine 2 mg will be given every 3 hours.",1,"Never document something before it's done."],
+ ["Patient appears to be exaggerating pain.",1,"That's a judgment, not a fact. Chart what you observe."],
+ ["Give 0.5 mg",0,"A leading zero is correct and prevents a 10× misread."],
+ ["Give 5.0 mg",1,"A trailing zero can be misread as 50 mg. Write 5 mg."],
+ ["Insulin 10 U",1,"\"U\" can look like 0 or 4. Write \"units.\""],
+ ["Single line through an error, \"error in charting,\" signed",0,"This is the correct way to fix a paper chart error."],
+ ["09:45 am",1,"Use military time (0945)."]
+]);
+
+T("Preoperative or Postoperative?","Ch 31 – Perioperative", "Preoperative", "Postoperative", [
+ ["Teaching how to use the incentive spirometer",0,"Teaching is done BEFORE surgery so the patient is ready."],
+ ["Teaching pain management",0,"Pain management is taught preoperatively. It's a true/false favorite."],
+ ["Checking airway and SpO₂ every 10–15 minutes in recovery",1,"Frequent checks happen right after surgery."],
+ ["Signing informed consent",0,"Consent must be done before surgery."],
+ ["Watching for dehiscence of the incision",1,"The incision can only open after surgery."],
+ ["Marking the surgical site",0,"Site marking happens before surgery to prevent wrong-site errors."],
+ ["Assessing the calf for signs of DVT",1,"Clots usually develop during recovery while mobility is low."]
+]);
+
+/* ---------------- APP ---------------- */
+const app = document.getElementById('app');
+const pick = document.getElementById('pick');
+let state = {}, keyH = null;
+
+function store(k, v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+const LET='ABCD';
+function pctColor(p){ return p>=75?'var(--good)':p>=60?'#d29a00':'var(--bad)'; }
+
+/* navigation */
+function setNav(v){ document.querySelectorAll('.topnav [data-go]').forEach(b=>b.classList.toggle('on', b.dataset.go===v)); }
+function examActive(){ return !!tick; }
+function guard(fn){
+  if(!examActive()) return fn();
+  const m=document.createElement('div'); m.className='modal';
+  m.innerHTML=`<div class="card"><h2>Leave the exam?</h2><p>Your timer is still running. If you leave now, this exam attempt and your answers will be lost.</p>
+   <div class="nav"><button class="btn ghost" id="mStay">Stay in exam</button><button class="btn" id="mLeave">Leave exam</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector('#mStay').onclick=()=>m.remove();
+  m.querySelector('#mLeave').onclick=()=>{ m.remove(); stopTimer(); fn(); };
+  m.querySelector('#mStay').focus();
+}
+document.querySelectorAll('.topnav [data-go]').forEach(b=>b.onclick=()=>{
+  const v=b.dataset.go;
+  if(v==='size'){ const big=document.documentElement.classList.toggle('big'); store('nsg_big',big); return; }
+  guard(()=>({home, chapters, tt:ttHome, mix:()=>startQuiz(mixed(40),'Practice quiz: 40 mixed questions',null), exam:examIntro})[v]());
+});
+if(store('nsg_big')) document.documentElement.classList.add('big');
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey) return; if(keyH) keyH(e); });
+
+function mixed(n){
+  const all=[]; CH.forEach((c,ci)=>c.qs.forEach(q=>all.push({...q, tag:c.title, ci})));
+  return shuffle(all).slice(0,n);
+}
+
+function home(){ stopTimer(); setNav('home'); keyH=null;
+  const total = CH.reduce((s,c)=>s+c.qs.length,0);
+  const bests = CH.map((_,i)=>store('nsg_best_'+i));
+  const done = bests.filter(b=>b!=null).length;
+  const avg = done ? Math.round(bests.filter(b=>b!=null).reduce((a,b)=>a+b,0)/done) : null;
+  const exb = store('nsg_exam_best'), last = store('nsg_last');
+  const weak = bests.map((b,i)=>[b,i]).filter(x=>x[0]!=null && x[0]<75).sort((a,b)=>a[0]-b[0]).slice(0,3);
+  app.innerHTML = `
+  ${last!=null && CH[last] ? `<button class="row" id="cont" style="border-color:var(--accent)"><span class="ic" style="font-size:1.4rem">▶️</span><span class="t"><b>Continue where you left off</b><small>${CH[last].title}</small></span></button>`:''}
+  <div class="card"><h2>What do you want to do?</h2>
+   <div class="modes">
+    <button class="mode main" data-m="chapters"><span class="ic">📚</span><span><b>Study a chapter</b><span>Read the plain-English review, then take that chapter's quiz.</span></span></button>
+    <button class="mode" data-m="tt"><span class="ic">⚖️</span><span><b>This or That</b><span>Fast two-choice drills, like "Subjective or Objective?"</span></span></button>
+    <button class="mode" data-m="mix"><span class="ic">🔀</span><span><b>Practice quiz</b><span>40 random questions with instant explanations.</span></span></button>
+    <button class="mode" data-m="exam"><span class="ic">⏱</span><span><b>Exam mode</b><span>All ${total} questions, 75 minutes, no hints until the end.</span></span></button>
+   </div></div>
+  <div class="card"><h2>Your progress</h2>
+   <div class="stats">
+    <div><div class="score">${done}/${CH.length}</div><span class="progress">chapters quizzed</span></div>
+    <div><div class="score">${avg!=null?avg+'%':'–'}</div><span class="progress">average best score</span></div>
+    <div><div class="score">${exb!=null?exb+'%':'–'}</div><span class="progress">best exam score</span></div>
+   </div>
+   ${weak.length?`<h3>Work on these next</h3>${weak.map(([b,i])=>`<button class="row" data-c="${i}"><span class="t">${CH[i].title}</span><span class="pct" style="color:${pctColor(b)}">${b}%</span></button>`).join('')}`
+     : done? '<p class="tip">🎉 No weak chapters so far. Try Exam mode to test everything at once.</p>' : '<p class="tip">💡 Start with any chapter. Your scores will show up here so you know what to review.</p>'}
+  </div>
+  <details class="card"><summary style="cursor:pointer;font-weight:600;color:var(--accent)">How to use this guide (tap to open)</summary>
+    <ol>
+      <li><b>Study a chapter:</b> read the Review tab first, then take the Quiz.</li>
+      <li>When you tap an answer, you'll see right away whether it's correct and <b>why</b>, plus why every other choice is right or wrong.</li>
+      <li>At the end, tap <b>Retry missed</b> until you get them all.</li>
+      <li><b>This or That</b> drills the comparisons that are easy to mix up.</li>
+      <li><b>Exam mode</b> is the dress rehearsal: every question, timed, with a full explanation review at the end.</li>
+      <li>On a computer you can answer with the keyboard: <b>1–4</b> or <b>A–D</b> to pick, <b>Enter</b> for next.</li>
+      <li>Tap <b>Aa</b> in the menu for bigger text.</li>
+    </ol>
+    <div class="tip">💡 Before you tap, say your answer out loud and why. Then check whether your reason matches the explanation. That's how it sticks.</div>
+  </details>`;
+  const go={chapters, tt:ttHome, mix:()=>startQuiz(mixed(40),'Practice quiz: 40 mixed questions',null), exam:examIntro};
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>go[b.dataset.m]());
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openCh(+b.dataset.c,'review'));
+  const c=document.getElementById('cont'); if(c) c.onclick=()=>openCh(last,'review');
+  window.scrollTo(0,0);
+}
+
+function chapters(){ stopTimer(); setNav('chapters'); keyH=null;
+  app.innerHTML = `<div class="card"><h2>📚 Chapters</h2><p class="progress">Tap a chapter to read its review and take its quiz. Your best score shows on the right.</p>
+   ${CH.map((c,i)=>{const b=store('nsg_best_'+i);return `<button class="row" data-c="${i}"><span class="t"><b>${c.title}</b><small>${c.qs.length} questions${b!=null&&b>=90?' · ✓ mastered':''}</small>
+      <div class="mini"><i style="width:${b||0}%;background:${b!=null?pctColor(b):'transparent'}"></i></div></span><span class="pct" style="color:${b!=null?pctColor(b):'var(--muted)'}">${b!=null?b+'%':'New'}</span></button>`;}).join('')}
+  </div>`;
+  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>openCh(+b.dataset.c,'review'));
+  window.scrollTo(0,0);
+}
+
+function openCh(i, tab){ stopTimer(); setNav('chapters'); keyH=null; store('nsg_last',i);
+  const c = CH[i];
+  app.innerHTML = `<button class="crumb" id="back">← All chapters</button><div class="card">
+    <div class="progress">Chapter ${i+1} of ${CH.length}</div>
+    <h2>${c.title}</h2>
+    <div class="tabs"><button class="tab ${tab==='review'?'on':''}" id="tR">📖 Review</button><button class="tab ${tab==='quiz'?'on':''}" id="tQ">✏️ Quiz (${c.qs.length})</button></div>
+    <div id="body"></div></div>
+    <div class="nav">${i>0?`<button class="btn ghost" id="pc">← ${CH[i-1].title.split('–')[0].trim()}</button>`:'<span></span>'}${i<CH.length-1?`<button class="btn ghost" id="nc">${CH[i+1].title.split('–')[0].trim()} →</button>`:'<span></span>'}</div>`;
+  document.getElementById('back').onclick=chapters;
+  document.getElementById('tR').onclick=()=>openCh(i,'review');
+  document.getElementById('tQ').onclick=()=>openCh(i,'quiz');
+  if(i>0) document.getElementById('pc').onclick=()=>openCh(i-1,'review');
+  if(i<CH.length-1) document.getElementById('nc').onclick=()=>openCh(i+1,'review');
+  if(tab==='review'){
+    document.getElementById('body').innerHTML = `<h3>The big ideas, in plain English</h3><ul class="review">${c.review.map(r=>`<li>${r}</li>`).join('')}</ul>
+    <div class="nav"><button class="btn" id="go">I've read it. Start the quiz →</button></div>`;
+    document.getElementById('go').onclick=()=>openCh(i,'quiz');
+  } else {
+    startQuiz(c.qs.map(q=>({...q})), c.title, i, document.getElementById('body'));
+  }
+  window.scrollTo(0,0);
+}
+
+function startQuiz(qs, title, ci, mount){ stopTimer(); if(!mount) setNav('mix');
+  state = {qs: shuffle(qs).map(q=>{ const order = q.o.length>2 ? shuffle(q.o.map((_,k)=>k)) : q.o.map((_,k)=>k); return {...q, order}; }),
+           idx:0, answers:{}, title, ci, mount};
+  if(!mount){ app.innerHTML = `<div class="card"><h2>${title}</h2><div id="body"></div></div>`; state.mount=document.getElementById('body'); window.scrollTo(0,0); }
+  renderQ();
+}
+
+function renderQ(){
+  const s=state, q=s.qs[s.idx], ans=s.answers[s.idx];
+  const done = ans!==undefined, nAns=Object.keys(s.answers).length, nRight=Object.values(s.answers).filter(a=>a.ok).length;
+  let html = `<div class="progress">Question ${s.idx+1} of ${s.qs.length} · ${nRight} right so far</div><div class="pbar"><i style="width:${Math.round(nAns/s.qs.length*100)}%"></i></div>`;
+  if(q.tag) html += `<span class="tag">${q.tag}</span>`;
+  html += `<div class="q">${q.q}</div>`;
+  q.order.forEach((k,pos)=>{
+    const [txt, why] = q.o[k];
+    let cls='opt'+(done?' done':'');
+    if(done && k===q.a) cls+=' right';
+    if(done && k===ans.pick && !ans.ok) cls+=' wrong';
+    const mark = done ? (k===q.a?'✓':(k===ans.pick?'✗':LET[pos])) : LET[pos];
+    html += `<button class="${cls}" data-k="${k}"><span class="key">${mark}</span>${txt}<span class="why">${why}</span></button>`;
+  });
+  if(done){
+    const right=q.o[q.a], mine=q.o[ans.pick];
+    html += ans.ok
+      ? `<div class="feedback good" id="fb"><b>✓ Correct!</b>${right[1]}</div>`
+      : `<div class="feedback bad" id="fb"><b>✗ Not quite. Here's why your answer is wrong:</b>${mine[1]}<br><br><b>The right answer is: ${right[0]}</b>${right[1]}</div>`;
+  }
+  html += `<div class="nav"><button class="btn ghost" id="prev" ${s.idx===0?'disabled':''}>← Back</button>
+    <button class="btn" id="next" ${!done?'disabled':''}>${s.idx===s.qs.length-1?'See my results':'Next →'}</button></div>
+    <div class="hint">Keyboard: 1–${q.order.length} or A–${LET[q.order.length-1]} to answer · Enter for next</div>`;
+  s.mount.innerHTML = html;
+  const pickK = k=>{ s.answers[s.idx]={pick:k, ok:k===q.a}; renderQ(); const f=document.getElementById('fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'nearest'}); };
+  const next = ()=>{ if(s.idx===s.qs.length-1) results(); else { s.idx++; renderQ(); s.mount.scrollIntoView({behavior:'smooth',block:'start'}); } };
+  if(!done) s.mount.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pickK(+b.dataset.k));
+  document.getElementById('prev').onclick=()=>{ s.idx--; renderQ(); };
+  document.getElementById('next').onclick=next;
+  keyH = e=>{ const n='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());
+    if(!done && n>=0 && n<q.order.length){ e.preventDefault(); pickK(q.order[n]); }
+    else if(done && (e.key==='Enter'||e.key==='ArrowRight')){ e.preventDefault(); next(); }
+    else if(e.key==='ArrowLeft' && s.idx>0){ s.idx--; renderQ(); } };
+}
+
+function results(){ keyH=null;
+  const s=state, n=s.qs.length, right=Object.values(s.answers).filter(a=>a.ok).length, pct=Math.round(right/n*100);
+  if(s.ci!=null){ const b=store('nsg_best_'+s.ci); if(b==null||pct>b) store('nsg_best_'+s.ci,pct); }
+  const missed = s.qs.filter((q,i)=>!s.answers[i]?.ok);
+  const ci = s.ci!=null ? s.ci : CH.findIndex(c=>c.title===s.title);
+  const msg = pct>=90?'Excellent! You really know this.':pct>=75?'Nice work. You passed! Review the misses below to lock it in.':pct>=60?'Getting there. Reread the Review tab, then retry your misses.':'Keep going. Read the Review tab again, then retry. Every miss is something you just learned.';
+  s.mount.innerHTML = `<div style="text-align:center"><div class="score">${right} / ${n} (${pct}%)</div><p>${msg}</p></div>
+   ${missed.length?`<h3>Questions you missed</h3><ul class="review">${missed.map(q=>`<li><b>${q.q}</b><br>✓ ${q.o[q.a][0]}<br><span style="color:var(--muted)">${q.o[q.a][1]}</span></li>`).join('')}</ul>`:''}
+   <div class="nav">${missed.length?`<button class="btn" id="retry">Retry missed (${missed.length})</button>`:''}<button class="btn ghost" id="again">Start over</button>
+   ${ci>=0&&ci<CH.length-1?`<button class="btn ghost" id="nextCh">Next chapter →</button>`:''}</div>`;
+  if(missed.length) document.getElementById('retry').onclick=()=>startQuiz(missed.map(q=>({...q})), s.title, null, s.mount);
+  document.getElementById('again').onclick=()=>{ ci>=0 ? openCh(ci,'quiz') : startQuiz(mixed(40),'Practice quiz: 40 mixed questions',null); };
+  const nc=document.getElementById('nextCh'); if(nc) nc.onclick=()=>openCh(ci+1,'review');
+  s.mount.scrollIntoView({behavior:'smooth'});
+}
+
+/* ---------------- THIS OR THAT UI ---------------- */
+let tt = {};
+function ttHome(){ stopTimer(); setNav('tt'); keyH=null;
+  const n = TT.reduce((s,t)=>s+t.items.length,0);
+  app.innerHTML = `<div class="card"><h2>⚖️ This or That</h2>
+   <p>Quick drills for the comparisons nurses mix up. You'll see one item, and you pick which side it belongs to. Every answer tells you why.</p>
+   <p class="progress">${TT.length} drills · ${n} items</p>
+   <button class="btn" id="ttMix" style="width:100%;margin-bottom:6px">Shuffle all drills together (25 random)</button>
+   ${TT.map((t,i)=>{const b=store('nsg_tt_'+i);return `<button class="row" data-i="${i}"><span class="t"><b>${t.title}</b><small>${t.ch} · ${t.items.length} items</small></span><span class="pct" style="color:${b!=null?pctColor(b):'var(--muted)'}">${b!=null?b+'%':'New'}</span></button>`;}).join('')}
+  </div>`;
+  document.getElementById('ttMix').onclick=()=>{ const all=[]; TT.forEach(t=>t.items.forEach(it=>all.push({it, a:t.a, b:t.b, tag:t.title}))); ttStart(shuffle(all).slice(0,25),'This or That: shuffle',null); };
+  app.querySelectorAll('.row[data-i]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i, t=TT[i]; ttStart(t.items.map(it=>({it,a:t.a,b:t.b,tag:null})), t.title, i); });
+  window.scrollTo(0,0);
+}
+function ttStart(list, title, ti){
+  tt = {list: shuffle(list), idx:0, ans:{}, title, ti};
+  app.innerHTML = `<div class="card"><h2>${title}</h2><div id="ttBody"></div></div>`;
+  tt.mount = document.getElementById('ttBody');
+  ttRender(); window.scrollTo(0,0);
+}
+function ttRender(){
+  const s=tt, x=s.list[s.idx], [stmt, correct, why]=x.it, ans=s.ans[s.idx], done=ans!==undefined;
+  const labels=[x.a,x.b];
+  let h = `<div class="progress">Item ${s.idx+1} of ${s.list.length} · ${Object.values(s.ans).filter(v=>v.ok).length} right so far</div><div class="pbar"><i style="width:${Math.round(Object.keys(s.ans).length/s.list.length*100)}%"></i></div>`;
+  if(x.tag) h += `<span class="tag">${x.tag}</span>`;
+  h += `<div class="progress" style="text-align:center;margin:8px 0 0">${x.a} <b>or</b> ${x.b}?</div><div class="stmt">${stmt}</div><div class="tt2">`;
+  labels.forEach((l,k)=>{ let c='ttb'; if(done&&k===correct)c+=' right'; if(done&&k===ans.pick&&!ans.ok)c+=' wrong';
+    h += `<button class="${c}" data-k="${k}" ${done?'disabled':''}>${done&&k===correct?'✓ ':done&&k===ans.pick?'✗ ':''}${l}</button>`; });
+  const ttPick = k=>{ s.ans[s.idx]={pick:k, ok:k===correct}; ttRender(); };
+  const ttNext = ()=>{ if(s.idx===s.list.length-1) ttResults(); else { s.idx++; ttRender(); } };
+  keyH = e=>{ if(!done && (e.key==='1'||e.key==='ArrowLeft')) ttPick(0); else if(!done && (e.key==='2'||e.key==='ArrowRight')) ttPick(1); else if(done && e.key==='Enter') ttNext(); };
+  h += `</div>`;
+  if(done) h += ans.ok ? `<div class="feedback good"><b>✓ Correct! It's ${labels[correct]}.</b>${why}</div>`
+                       : `<div class="feedback bad"><b>✗ Not quite. It's ${labels[correct]}, not ${labels[ans.pick]}.</b>${why}</div>`;
+  h += `<div class="nav"><button class="btn ghost" id="ttPrev" ${s.idx===0?'disabled':''}>← Back</button><button class="btn" id="ttNext" ${!done?'disabled':''}>${s.idx===s.list.length-1?'See my results':'Next →'}</button></div>
+        <div class="nav"><button class="btn ghost" id="ttAll" style="width:100%">← All This or That drills</button></div><div class="hint">Keyboard: 1 or ← for left, 2 or → for right · Enter for next</div>`;
+  s.mount.innerHTML = h;
+  if(!done) s.mount.querySelectorAll('.ttb').forEach(b=>b.onclick=()=>ttPick(+b.dataset.k));
+  document.getElementById('ttPrev').onclick=()=>{ s.idx--; ttRender(); };
+  document.getElementById('ttNext').onclick=ttNext;
+  document.getElementById('ttAll').onclick=ttHome;
+}
+function ttResults(){ keyH=null;
+  const s=tt, n=s.list.length, r=Object.values(s.ans).filter(v=>v.ok).length, pct=Math.round(r/n*100);
+  if(s.ti!=null){ const b=store('nsg_tt_'+s.ti); if(b==null||pct>b) store('nsg_tt_'+s.ti,pct); }
+  const missed = s.list.filter((x,i)=>!s.ans[i]?.ok);
+  s.mount.innerHTML = `<div style="text-align:center"><div class="score">${r} / ${n} (${pct}%)</div><p>${pct>=90?'You can tell these apart!':pct>=70?'Solid. Retry the misses to lock them in.':'Keep practicing. Each miss below shows the rule to remember.'}</p></div>
+   ${missed.length?`<h3>Ones you missed</h3><ul class="review">${missed.map(x=>`<li><b>${x.it[0]}</b> → ${[x.a,x.b][x.it[1]]}<br><span style="color:var(--muted)">${x.it[2]}</span></li>`).join('')}</ul>`:''}
+   <div class="nav">${missed.length?`<button class="btn" id="ttRetry">Retry missed (${missed.length})</button>`:'<span></span>'}<button class="btn ghost" id="ttBack">All drills</button></div>`;
+  if(missed.length) document.getElementById('ttRetry').onclick=()=>ttStart(missed, s.title, null);
+  document.getElementById('ttBack').onclick=ttHome;
+}
+
+/* ---------------- EXAM MODE ---------------- */
+let ex = {}, tick = null;
+const EXAM_SECS = 75*60;
+function stopTimer(){ if(tick){ clearInterval(tick); tick=null; } }
+function fmt(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+function examIntro(){
+  stopTimer(); setNav('exam'); keyH=null;
+  const n = CH.reduce((s,c)=>s+c.qs.length,0);
+  app.innerHTML = `<div class="card"><h2>⏱ Exam mode</h2>
+   <ul class="review">
+    <li><b>${n} questions</b> from every chapter, in random order.</li>
+    <li><b>75 minutes.</b> The timer runs at the top. When it hits 0:00, the exam submits automatically.</li>
+    <li><b>No hints during the exam</b>, just like the real thing. You can go back and change answers, and <b>flag</b> questions to revisit.</li>
+    <li>When you finish, you'll see your score and a full review of <b>every question with why each answer is right or wrong.</b></li>
+    <li>Pace: that's about 30 seconds a question. Answer what you know fast, flag the hard ones, and come back.</li>
+   </ul>
+   <div class="nav"><button class="btn ghost" id="exBack">Not yet</button><button class="btn" id="exGo">Start the 75-minute exam</button></div></div>`;
+  document.getElementById('exBack').onclick=home;
+  document.getElementById('exGo').onclick=examStart;
+  window.scrollTo(0,0);
+}
+function examStart(){
+  const all=[]; CH.forEach(c=>c.qs.forEach(q=>all.push({...q, tag:c.title})));
+  ex = {qs: shuffle(all).map(q=>({...q, order: q.o.length>2?shuffle(q.o.map((_,k)=>k)):q.o.map((_,k)=>k)})),
+        idx:0, ans:{}, flag:{}, left:EXAM_SECS, end: Date.now()+EXAM_SECS*1000, grid:false, confirm:false};
+  app.innerHTML = `<div class="timer" id="exTimer"><span>⏱ <span id="exClock">${fmt(EXAM_SECS)}</span></span><span id="exCount"></span></div><div class="card"><div id="exBody"></div></div>`;
+  stopTimer();
+  tick = setInterval(()=>{ ex.left = Math.max(0, Math.round((ex.end-Date.now())/1000));
+    const c=document.getElementById('exClock'); if(c) c.textContent=fmt(ex.left);
+    const t=document.getElementById('exTimer'); if(t) t.classList.toggle('low', ex.left<=300);
+    if(ex.left<=0){ stopTimer(); examSubmit(true); } }, 1000);
+  examRender(); window.scrollTo(0,0);
+}
+function examRender(){
+  const s=ex, q=s.qs[s.idx], pickd=s.ans[s.idx], answered=Object.keys(s.ans).length;
+  document.getElementById('exCount').textContent = `${answered}/${s.qs.length} answered`;
+  let h = `<div class="progress">Question ${s.idx+1} of ${s.qs.length}${s.flag[s.idx]?' · 🚩 flagged':''}</div><span class="tag">${q.tag}</span><div class="q">${q.q}</div>`;
+  q.order.forEach((k,pos)=>{ h += `<button class="opt${pickd===k?' sel':''}" data-k="${k}"><span class="key">${LET[pos]}</span>${q.o[k][0]}</button>`; });
+  h += `<div class="nav"><button class="btn ghost" id="exPrev" ${s.idx===0?'disabled':''}>← Back</button>
+        <button class="btn ghost" id="exFlag">${s.flag[s.idx]?'Unflag':'🚩 Flag'}</button>
+        <button class="btn" id="exNext">${s.idx===s.qs.length-1?'Review & submit':'Next →'}</button></div>
+        <div class="hint">Keyboard: 1–4 or A–D to answer · ← → to move · F to flag</div><div class="nav"><button class="btn ghost" id="exGrid" style="flex:1">${s.grid?'Hide':'Show'} question map</button><button class="btn ghost" id="exSub" style="flex:1">Submit exam</button></div>`;
+  if(s.confirm){ const un=s.qs.length-answered;
+    h += `<div class="feedback bad"><b>Submit now?</b>${un?`You have <b>${un} unanswered</b> question${un>1?'s':''}, and they'll count as wrong. `:''}You can't change answers after submitting.
+      <div class="nav"><button class="btn ghost" id="exNo">Keep working</button><button class="btn" id="exYes">Yes, submit</button></div></div>`; }
+  if(s.grid){ h += `<div class="grid">${s.qs.map((_,i)=>`<button class="${s.ans[i]!==undefined?'ans':''} ${s.flag[i]?'flag':''} ${i===s.idx?'cur':''}" data-j="${i}">${i+1}</button>`).join('')}</div>
+     <p class="progress">Blue = answered · Yellow = flagged · Outline = current</p>`; }
+  const m=document.getElementById('exBody'); m.innerHTML=h;
+  const exPick = k=>{ s.ans[s.idx]=k; if(s.idx<s.qs.length-1){ s.idx++; } examRender(); };
+  m.querySelectorAll('.opt').forEach(b=>b.onclick=()=>exPick(+b.dataset.k));
+  keyH = e=>{ if(s.confirm) return; const n='1234'.indexOf(e.key)>=0?'1234'.indexOf(e.key):'abcd'.indexOf(e.key.toLowerCase());
+    if(n>=0 && n<q.order.length){ e.preventDefault(); exPick(q.order[n]); }
+    else if(e.key==='ArrowRight' && s.idx<s.qs.length-1){ s.idx++; examRender(); }
+    else if(e.key==='ArrowLeft' && s.idx>0){ s.idx--; examRender(); }
+    else if(e.key.toLowerCase()==='f'){ s.flag[s.idx]=!s.flag[s.idx]; examRender(); } };
+  m.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{ s.idx=+b.dataset.j; examRender(); });
+  document.getElementById('exPrev').onclick=()=>{ s.idx--; examRender(); };
+  document.getElementById('exNext').onclick=()=>{ if(s.idx===s.qs.length-1){ s.confirm=true; } else s.idx++; examRender(); };
+  document.getElementById('exFlag').onclick=()=>{ s.flag[s.idx]=!s.flag[s.idx]; examRender(); };
+  document.getElementById('exGrid').onclick=()=>{ s.grid=!s.grid; examRender(); };
+  document.getElementById('exSub').onclick=()=>{ s.confirm=true; examRender(); };
+  if(s.confirm){ document.getElementById('exNo').onclick=()=>{ s.confirm=false; examRender(); };
+                 document.getElementById('exYes').onclick=()=>{ stopTimer(); examSubmit(false); }; }
+}
+function examSubmit(timeUp){ keyH=null;
+  const s=ex, n=s.qs.length, used=EXAM_SECS-s.left;
+  const res=s.qs.map((q,i)=>({q, pick:s.ans[i], ok:s.ans[i]===q.a}));
+  const right=res.filter(r=>r.ok).length, pct=Math.round(right/n*100), blank=res.filter(r=>r.pick===undefined).length;
+  const best=store('nsg_exam_best'); if(best==null||pct>best) store('nsg_exam_best',pct);
+  const byCh={}; res.forEach(r=>{ const t=r.q.tag; byCh[t]=byCh[t]||[0,0]; byCh[t][1]++; if(r.ok) byCh[t][0]++; });
+  const weak=Object.entries(byCh).map(([t,[a,b]])=>[t,Math.round(a/b*100),a,b]).sort((x,y)=>x[1]-y[1]);
+  let filter='wrong';
+  const draw=()=>{
+    const list = res.filter(r=> filter==='all' ? true : !r.ok);
+    document.getElementById('exRev').innerHTML = list.length ? list.map(r=>{
+      const q=r.q, mine=r.pick!==undefined?q.o[r.pick]:null, ok=r.ok;
+      return `<div class="card" style="margin:10px 0"><span class="tag">${q.tag}</span><div class="q">${q.q}</div>
+        ${q.order.map(k=>`<div class="opt done ${k===q.a?'right':''} ${k===r.pick&&!ok?'wrong':''}">${k===q.a?'✓ ':k===r.pick?'✗ ':''}${q.o[k][0]}<span class="why">${q.o[k][1]}</span></div>`).join('')}
+        ${ok?`<div class="feedback good"><b>✓ You got it right.</b>${q.o[q.a][1]}</div>`
+            : mine?`<div class="feedback bad"><b>✗ Why your answer is wrong:</b>${mine[1]}<br><br><b>The right answer is: ${q.o[q.a][0]}</b>${q.o[q.a][1]}</div>`
+                  :`<div class="feedback bad"><b>You didn't answer this one. The right answer is: ${q.o[q.a][0]}</b>${q.o[q.a][1]}</div>`}
+      </div>`;}).join('') : '<p>No missed questions. Perfect score! 🎉</p>';
+  };
+  app.innerHTML = `<div class="card"><h2>Exam results</h2>
+    ${timeUp?'<div class="feedback bad"><b>⏱ Time is up!</b>Your exam was submitted automatically.</div>':''}
+    <div style="text-align:center;margin:12px 0"><div class="score">${right} / ${n} (${pct}%)</div>
+    <p class="progress">Time used: ${fmt(used)} · Unanswered: ${blank}${best!=null?` · Previous best: ${best}%`:''}</p>
+    <p>${pct>=90?'Outstanding. You\'re exam-ready!':pct>=75?'Passing! Review your misses below to push higher.':pct>=60?'Close. Focus on your weakest chapters below, then try again.':'Keep studying. Start with the weakest chapters below, use their Review tabs, then retake.'}</p></div>
+    <h3>Your score by chapter (weakest first)</h3>
+    ${weak.map(([t,p,a,b])=>`<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:.9rem"><span>${t}</span><b>${a}/${b}</b></div>
+      <div style="background:var(--line);border-radius:6px;height:8px"><div style="width:${p}%;height:8px;border-radius:6px;background:${p>=75?'var(--good)':p>=60?'#d29a00':'var(--bad)'}"></div></div></div>`).join('')}
+    <h3>Review every question</h3>
+    <div class="tabs"><button class="tab on" id="fW">Missed (${n-right})</button><button class="tab" id="fA">All ${n}</button></div>
+    <div id="exRev"></div>
+    <div class="nav"><button class="btn ghost" id="exHome">Home</button><button class="btn" id="exAgain">Retake exam</button></div></div>`;
+  document.getElementById('fW').onclick=()=>{ filter='wrong'; document.getElementById('fW').classList.add('on'); document.getElementById('fA').classList.remove('on'); draw(); };
+  document.getElementById('fA').onclick=()=>{ filter='all'; document.getElementById('fA').classList.add('on'); document.getElementById('fW').classList.remove('on'); draw(); };
+  document.getElementById('exHome').onclick=home;
+  document.getElementById('exAgain').onclick=examIntro;
+  draw(); window.scrollTo(0,0);
+}
+
+home();
+</script>
+</body>
+</html>
