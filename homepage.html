@@ -3,9 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Valdyr Pierre | Computer Science Graduate</title>
+<title>Valdyr Pierre | IT Support &amp; Cybersecurity</title>
 <meta name="description" content="Valdyr Pierre — Computer Science graduate in Greater Boston. Store Lead at uBreakiFix, CompTIA A+, builder of web apps with real users, fluent in English, French, and Haitian Creole.">
 <meta name="theme-color" content="#131A3A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valdyr Pierre | IT Support &amp; Cybersecurity">
+<meta property="og:description" content="Store Lead at uBreakiFix, Harvard Extension cybersecurity student, and builder of secure web apps with real users. Fluent in English, French, and Haitian Creole.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
@@ -18,6 +21,7 @@
     <a class="mark" href="#top" aria-label="Back to top">VP</a>
     <ul class="nav">
       <li><a href="#projects">Projects</a></li>
+      <li class="wide"><a href="#security">Security</a></li>
       <li><a href="#experience">Experience</a></li>
       <li class="wide"><a href="#credentials">Skills</a></li>
       <li class="wide"><a href="#education">Education</a></li>
@@ -53,7 +57,7 @@
       <li><b>26</b><span>teams run their season on my league app</span></li>
       <li><b>3</b><span>languages: English, French, Haitian Creole</span></li>
       <li><b>4&times;</b><span>Dean's List at Curry College</span></li>
-      <li><b>A+</b><span>CompTIA certified, Network+ next</span></li>
+      <li><b>A+</b><span>CompTIA certified, studying cybersecurity at Harvard Extension</span></li>
     </ul>
   </div>
 </div>
@@ -74,6 +78,22 @@
       <p class="use"><strong>How it helps me:</strong> keeping a live app running for real people is the same work I do at my job. When someone can't log in or sees the wrong result, I track down the cause and fix it. It taught me to test changes before they go live and to treat admin access seriously, since one bad login could change a whole league's season.</p>
       <a class="link" href="https://donesoccerleague.github.io/d-one-2026/homepage.html">Visit the league site</a>
     </article>
+    <article class="project wide">
+      <span class="tag">In daily use at work</span>
+      <h3>Parts Tracker</h3>
+      <p class="stack">Built for my uBreakiFix store, 2026. HTML, CSS, JavaScript, Supabase</p>
+      <p>Our remote techs pick up repair parts each day before driving to other stores. They now scan each part out by SKU on their phone, and the app compares what was taken with what comes back, so I can verify what was used and catch missing inventory right away. Techs sign in with a phone number I add for them and only ever see the scan screen; the inventory records and history are visible to me alone.</p>
+      <p class="use"><strong>How it helps me:</strong> the store now has a clear record of where every part goes. Building it also taught me to design access around roles: every user should see only what their job needs.</p>
+    </article>
+    <article class="project">
+      <figure class="shot"><img src="portfoliofinance.jpg" alt="A hand with a stylus reviewing budget charts on a tablet" width="1200" height="667" loading="lazy"></figure>
+      <h3>Wage &amp; Budget Tracker</h3>
+      <p class="stack">Supabase, PostgreSQL, JavaScript, Chart.js, Google Gemini</p>
+      <p>An app for tracking hours, pay, and spending. I clock in and out live, it calculates overtime automatically, and it compares what I've earned against my budget with charts. A built-in AI assistant answers questions like "Can I afford a $15 subscription?" using only the signed-in user's own data.</p>
+      <p>Row-level security keeps each user's financial data private. The AI runs in a server-side Supabase Edge Function, so the API key never reaches the browser, every request is checked for a valid login, and a daily limit prevents abuse.</p>
+      <p class="use"><strong>How it helps me:</strong> I work more than one job, and tracking hours and pay by hand wasn't working. Now I can see what I've earned across jobs at any moment, check that my paychecks are right, and plan my spending before the money comes in.</p>
+      <a class="link" href="https://valdyrpierre.github.io/wage/homepage.html">Open the tracker</a>
+    </article>
     <article class="project">
       <h3>Project New Hope</h3>
       <p class="stack">Junior Business Analyst / Front-End Developer, Fall 2025 – Spring 2026. Academic project</p>
@@ -88,18 +108,26 @@
       <p class="use"><strong>How it helps me:</strong> I built Nutrio for myself. I use it to track what I eat and how I train for soccer, so I can see whether my routine is actually working instead of guessing.</p>
       <a class="link" href="https://valdyrpierre.github.io/Nutrio/homepage.html">Open Nutrio</a>
     </article>
+  </div>
+</section>
+
+<section id="security" aria-labelledby="h-sec">
+  <div class="head">
+    <h2 id="h-sec">How I secure my apps</h2>
+    <p>Every app above handles real logins or personal data. These are the protections I build in.</p>
+  </div>
+  <div class="projects">
     <article class="project">
-      <figure class="shot"><img src="portfoliofinance.jpg" alt="A hand with a stylus reviewing budget charts on a tablet" width="1200" height="667" loading="lazy"></figure>
-      <h3>Wage &amp; Budget Tracker</h3>
-      <p class="stack">Supabase, PostgreSQL, JavaScript, Chart.js</p>
-      <p>An app for tracking hours, pay, and spending. I clock in and out live, it calculates overtime automatically, and it compares what I've earned against my budget with charts. Database-level security policies keep each user's financial data private.</p>
-      <p class="use"><strong>How it helps me:</strong> I work more than one job, and tracking hours and pay by hand wasn't working. Now I can see what I've earned across jobs at any moment, check that my paychecks are right, and plan my spending before the money comes in.</p>
-      <a class="link" href="https://valdyrpierre.github.io/wage/homepage.html">Open the tracker</a>
+      <h3>Strong, role-based logins</h3>
+      <p>D-One and Project New Hope require two-factor authentication for admins, so a stolen password alone can't change league results or pantry stock. In the Parts Tracker, techs only get the scan screen, while inventory records stay admin-only.</p>
     </article>
-    <article class="project wide">
-      <h3>Card Deck Shuffler</h3>
-      <p class="stack">C#</p>
-      <p>A C# program that builds a deck of playing cards and shuffles it into a random order each time it runs.</p>
+    <article class="project">
+      <h3>Private data for each user</h3>
+      <p>The Wage &amp; Budget Tracker uses row-level security in PostgreSQL, so the database itself only returns the rows that belong to the signed-in user, even if the front end were bypassed.</p>
+    </article>
+    <article class="project">
+      <h3>Safe AI integration</h3>
+      <p>The finance assistant's API key lives in a server-side Edge Function, never in the browser. Every request needs a valid login, a daily limit blocks abuse, and replies are added to the page as plain text, never as HTML, to prevent cross-site scripting (XSS).</p>
     </article>
   </div>
 </section>
@@ -117,6 +145,7 @@
         <li>Promoted from IT Technician to lead the repair team while continuing to perform hands-on hardware and software diagnostics.</li>
         <li>Oversee asset and inventory management for parts and customer devices, maintaining accurate records and accountability for every item in the store.</li>
         <li>Own escalated customer issues from triage to resolution, identifying root causes, documenting outcomes, and communicating clearly under pressure.</li>
+        <li>Recover lost or inaccessible data from damaged and failing devices, protecting customer files throughout the repair process.</li>
         <li>Perform secure data wipes on customer devices following data-handling procedures that protect customer privacy.</li>
         <li>Help customers regain access to BitLocker-encrypted drives by locating and applying their recovery keys.</li>
       </ul>
@@ -162,7 +191,7 @@
     <div class="box">
       <h3 class="box-title">Skills</h3>
       <dl class="skills">
-        <div><dt>Support and ticketing</dt><dd>Microsoft 365, Zendesk, Jira, RepairShopr, Slack, ticket triage, incident management, escalation, password resets, virus and malware removal, secure data wipes, BitLocker recovery</dd></div>
+        <div><dt>Support and ticketing</dt><dd>Microsoft 365, Zendesk, Jira, RepairShopr, Slack, ticket triage, incident management, escalation, password resets, virus and malware removal, data recovery, secure data wipes, BitLocker recovery</dd></div>
         <div><dt>Operating systems</dt><dd>Windows, macOS, Linux</dd></div>
         <div><dt>Networking</dt><dd>Active Directory, Azure, TCP/IP, LAN/WAN, VLANs, Cisco Meraki</dd></div>
         <div><dt>Hardware</dt><dd>Desktops, laptops, smartphones, tablets, gaming consoles, printers, scanners, projectors</dd></div>
@@ -183,7 +212,7 @@
         <p class="where">Harvard Extension School, Cambridge, MA</p>
       </div>
       <ul class="facts">
-        <li class="gold">In progress</li>
+        <li class="gold">Beginning Spring 2027</li>
       </ul>
     </div>
   </div>
